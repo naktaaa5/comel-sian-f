@@ -267,11 +267,10 @@
 /* 구독 유도 — 같은 흰 면 안 (12/24 낙타: 네 안 중 C 「조용한 서문」 + 「PC 문단 사이 여백이 너무 적다, '그래서 저는…'은 한 줄 띄우고」)
    640px 단, 왼쪽 정렬: 흐린 글 두 문단(사이 = 줄높이 한 줄) → 큰 여백 → 큰 제목 → 버튼. 모바일은 폭 가득 버튼.
    여백은 문단 사이 한 줄(줄높이와 같은 1.85em)·--s2(제목→버튼)·--s3(구역 위아래·글→제목) 세 값만. 비교 시안: sian/cta_sian.html */
-.rk118 .cta{--s2:72px;--s3:clamp(120px,12vw,176px);padding:var(--s3) var(--m) calc(var(--s3) + 56px);color:var(--w-ink)}
+.rk118 .cta{--s2:72px;--s3:clamp(120px,12vw,176px);padding:var(--s3) var(--m);color:var(--w-ink)}
 .rk118 .cta-col{max-width:640px;margin:0 auto}
-.rk118 .cta-sub{font-size:17px;line-height:1.85;font-weight:500;letter-spacing:-.012em;color:var(--w-dim);word-break:normal;overflow-wrap:break-word}
+.rk118 .cta-sub{font-size:17px;line-height:1.85;font-weight:500;letter-spacing:-.012em;color:var(--w-dim);word-break:keep-all;text-wrap:pretty}
 .rk118 .cta-sub p{margin:0}
-.rk118 .cta-sub span{display:block;white-space:nowrap}
 .rk118 .cta-sub p+p{margin-top:1.85em}
 .rk118 .cta-title{margin:var(--s3) 0 0;font-size:clamp(36px,3.9vw,52px);line-height:1.2;font-weight:500;letter-spacing:-.03em;color:var(--w-ink);word-break:keep-all;text-wrap:balance}
 .rk118 .cta-title span{display:inline-block}
@@ -341,9 +340,9 @@
  .rk118 .list-free{gap:12px}
  .rk118 .poster__tt>span{font-size:19px}
  .rk118 .poster__ov{padding:0 16px 20px}
- .rk118 .cta{--s2:40px;--s3:88px}
- .rk118 .cta-sub{font-size:16px;line-height:1.8}
- .rk118 .cta-sub span{display:inline;white-space:normal}
+ .rk118 .cta{--s2:40px;--s3:88px;padding-bottom:calc(var(--s3) + 56px)}
+ .rk118 .cta-sub{font-size:var(--fit,13px);line-height:1.8}
+ .rk118 .cta-sub span{display:block;width:max-content;white-space:nowrap}
  .rk118 .cta-sub p+p{margin-top:1.8em}
  .rk118 .cta-title{margin-top:var(--s2);font-size:30px}
  .rk118 .cta-actions{justify-content:flex-end}
@@ -497,5 +496,6 @@ ms.forEach(function(m){io.observe(m)})})();</script>
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})});f.forEach(function(e){io.observe(e)})})();</script><!--/ill-js-->
 <script>(function(){var b=document.querySelector(".rk118 .btn-move");if(!b)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){b.classList.add("tg-on");return}var t=null,on=false;function step(){on=!on;b.classList.toggle("tg-on",on);t=setTimeout(step,on?2600:900)}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(t===null){on=false;b.classList.remove("tg-on");t=setTimeout(step,500)}}else{clearTimeout(t);t=null}},{threshold:.6});o.observe(b)})();</script>
 <script>(function(){var m=/[?&]lead=([12])/.exec(location.search);if(m){var r=document.querySelector(".rk118");if(r)r.classList.add("lead-"+m[1])}})();</script>
+<script>(function(){var b=document.querySelector(".rk118 .cta-sub");if(!b)return;var mq=matchMedia("(max-width:767px)");function fit(){if(!mq.matches){b.style.removeProperty("--fit");return}b.style.setProperty("--fit","16px");var w=0;b.querySelectorAll("span").forEach(function(s){w=Math.max(w,s.getBoundingClientRect().width)});var a=b.clientWidth;if(w>0&&a>0)b.style.setProperty("--fit",Math.max(10,Math.min(16,Math.floor(16*a/w*100)/100))+"px")}fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
 </body>
 </html>
