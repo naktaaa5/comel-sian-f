@@ -263,7 +263,7 @@
    여백은 문단 사이 한 줄(줄높이와 같은 1.85em)·--s2(제목→버튼)·--s3(구역 위아래·글→제목) 세 값만. 비교 시안: sian/cta_sian.html */
 .rk118 .cta{--s2:72px;--s3:clamp(120px,12vw,176px);padding:var(--s3) var(--m);color:var(--w-ink)}
 .rk118 .cta-col{max-width:640px;margin:0 auto}
-.rk118 .cta-sub{font-size:17px;line-height:1.85;font-weight:500;letter-spacing:-.012em;color:var(--w-dim);word-break:keep-all;text-wrap:pretty}
+.rk118 .cta-sub{font-size:17px;line-height:1.85;font-weight:500;letter-spacing:-.012em;color:var(--w-dim);word-break:normal;overflow-wrap:break-word}
 .rk118 .cta-sub p{margin:0}
 .rk118 .cta-sub p+p{margin-top:1.85em}
 .rk118 .cta-title{margin:var(--s3) 0 0;font-size:clamp(36px,3.9vw,52px);line-height:1.2;font-weight:500;letter-spacing:-.03em;color:var(--w-ink);word-break:keep-all;text-wrap:balance}
@@ -338,7 +338,8 @@
  .rk118 .cta-sub{font-size:16px;line-height:1.8}
  .rk118 .cta-sub p+p{margin-top:1.8em}
  .rk118 .cta-title{margin-top:var(--s2);font-size:30px}
- .rk118 .cta-actions .btn-move{flex:1;justify-content:space-between;height:56px;padding-left:24px}
+ .rk118 .cta-actions{justify-content:flex-end}
+ .rk118 .cta-actions .btn-move{flex:0 0 54%;justify-content:space-between;height:56px;padding-left:22px}
 }
 @media (prefers-reduced-motion:reduce){
  .rk118 *,.rk118 *::before,.rk118 *::after{transition:none!important}
