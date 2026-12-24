@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO:KIT 118 — 돌아오지 않은 비행기</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css');
+/* ══ 코멜 새 메인(main-f) 톤 — 2판(12/24 낙타 결정) ══
+   머리·본문 = 어두운 #050505 / 끝(관련 CO:KIT·구독) = 위 모서리 둥근 흰 면 #f5f6f7.
+   라임 #DFF000은 면으로만(형광펜·결제한 사람·삽화 물칠·버튼). 삽화는 누끼(밝은 선 + 물칠 마스크). */
+.rk118{--dk:#050505;--dfg:#ededed;--g1:#8a8a8d;--g2:#a3a3a6;--g3:#6d6d70;--lime:#DFF000;--ink:#0b0b0a;
+  --sans:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.19,1,.22,1);
+  --m:28px;--col:680px;--rad:28px;
+  /* 본문 면(어두운 판 확정 12/24) */
+  --s-bg:#050505;--s-fg:rgba(237,237,237,.8);--s-ink:#ededed;--s-dim:#a3a3a6;--s-faint:#6d6d70;
+  --s-face:#121213;--s-face2:#050505;--s-line:#242426;--s-pp:#38383b;--s-num:#5a5a5e;
+  --s-bub:#1d1d1f;--s-bubfg:#ededed;--s-wt:400;--s-lh:1.86;
+  /* 끝 구역(흰 면) */
+  --w-bg:#f5f6f7;--w-ink:#0b0b0a;--w-dim:#6d6d70;
+  position:relative;background:var(--dk);color:var(--dfg);font-family:var(--sans);font-weight:500;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;
+  margin-inline:calc(50% - 50vw + var(--sbw,0px) / 2)}
+.rk118,.rk118 *{box-sizing:border-box}
+.rk118 a{color:inherit;text-decoration:none}
+.rk118 h1,.rk118 h2,.rk118 h3,.rk118 p,.rk118 figure{margin:0}
+.rk118 ul,.rk118 ol{list-style:none;margin:0;padding:0}
+.rk118 img{max-width:100%}
+.rk118 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.rk118 .inner{max-width:1440px;margin:0 auto;padding-inline:var(--m)}
+.rk118 .sqm{display:inline-block;flex:none;width:.42em;height:.66em;background:currentColor}
+@keyframes rk118blinkSq{50%{opacity:0}}
+.rk118 [data-blink]{animation:rk118blinkSq 1.1s steps(1) infinite}
+
+/* ── 상단 바 ── */
+.rk118 .tb2{max-width:1440px;margin:0 auto;padding:22px var(--m) 0;display:flex;justify-content:flex-end;align-items:center}
+.rk118 .tb2 a,.rk118 .tb2 button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 -8px;padding:0;border:0;background:none;border-radius:99px;color:var(--g2);cursor:pointer;transition:color .3s}
+.rk118 .tb2 a:hover,.rk118 .tb2 button:hover{color:var(--lime)}
+.rk118 .tb2 button.is-done{color:var(--lime)}
+.rk118 .tb2 svg{width:20px;height:20px}
+.rk118 .tb2 .tb2-back{display:none}
+
+/* ── 머리(어두운 구역) ── */
+.rk118 .art-head{padding:clamp(56px,9vw,120px) 0 clamp(40px,4.4vw,60px)}
+.rk118 .hd-kicker{display:flex;align-items:center;gap:10px;margin:0 0 clamp(22px,2.4vw,30px);font-size:15px;line-height:1;font-weight:500;letter-spacing:-.008em;color:var(--dfg)}
+.rk118 .hd-badge{display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 4px;background:var(--dfg);color:var(--dk);font-size:12.5px;font-weight:600;letter-spacing:0}
+.rk118 .art-title{max-width:15em;font-size:clamp(40px,6.2vw,92px);line-height:1.06;font-weight:800;letter-spacing:-.045em;color:var(--dfg);word-break:keep-all}
+.rk118 .rv{display:block;clip-path:inset(0 -.6em 0 -.6em);padding-bottom:.16em;margin-bottom:-.16em}
+.rk118 .rv>span{display:block;transition:transform 1.25s var(--ease)}
+.rk118 .rv+.rv>span{transition-delay:.1s}
+.rk118.fx-on .rv:not(.in)>span{transform:translateY(118%)}
+.rk118.fx-on .end .rv:not(.in)>span{transform:none}
+.rk118 .hd-date{display:block;margin-top:14px;text-align:right;font-family:var(--mono);font-size:12.5px;line-height:1;letter-spacing:.02em;color:var(--g1)}
+.rk118 .art-hero{overflow:hidden;background:#121213}
+.rk118 .art-hero img{display:block;width:100%;height:auto;aspect-ratio:1232/520;object-fit:cover;object-position:50% 26%;filter:saturate(.95) brightness(.94)}
+
+/* ── 본문 면: 위 모서리만 둥근 면이 올라와 덮는다 ── */
+.rk118 .sheet{position:relative;z-index:1;margin-top:clamp(56px,7vw,96px);padding:clamp(72px,8vw,112px) 0 clamp(260px,46vh,520px);background:var(--s-bg);color:var(--s-fg);border-radius:var(--rad) var(--rad) 0 0}
+.rk118 .art-col{max-width:var(--col);margin:0 auto}
+.rk118 .art-col p{margin:0 0 1.75em;font-size:17.5px;line-height:var(--s-lh);font-weight:var(--s-wt);letter-spacing:-.012em;color:var(--s-fg);word-break:normal;overflow-wrap:break-word;text-align:justify;text-justify:inter-character}
+.rk118 .art-col p strong{font-weight:700;color:var(--s-ink)}
+/* 형광펜 = 메인 .mark: 낱말 뒤 라임 면, 글자는 잉크 */
+.rk118 mark.hl-orange{background:var(--lime);color:var(--ink);font-weight:600;padding:0 .08em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* 받은 말풍선 — 평평한 면, 꼬리 유지 */
+.rk118 .msg{position:relative;display:flex;align-items:flex-end;gap:14px;margin:0 0 44px 12px}
+.rk118 .msg__av{flex:none;width:32px;height:32px}
+.rk118 .art-col p.msg__b{position:relative;max-width:min(78%,460px);margin:0;padding:10px 16px 11px;border-radius:20px;background:var(--s-bub);color:var(--s-bubfg);font-size:17px;line-height:1.45;font-weight:500;text-align:left;letter-spacing:-.015em;transform-origin:0 100%}
+.rk118 .art-col p.msg__b::before{content:'';position:absolute;bottom:0;left:-7px;width:20px;height:20px;background:var(--s-bub);border-bottom-right-radius:15px}
+.rk118 .art-col p.msg__b::after{content:'';position:absolute;bottom:0;left:-10px;width:10px;height:20px;background:var(--s-bg);border-bottom-right-radius:10px}
+.rk118 .msg__typing{position:absolute;left:46px;bottom:0;display:none;gap:4px;padding:12px 14px;border-radius:20px;background:var(--s-bub)}
+.rk118 .msg__typing i{width:7px;height:7px;border-radius:50%;background:var(--s-faint);animation:rk118dot 1.1s infinite ease-in-out}
+.rk118 .msg__typing i:nth-child(2){animation-delay:.15s}.rk118 .msg__typing i:nth-child(3){animation-delay:.3s}
+@keyframes rk118dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.rk118 .msg.is-wait .msg__av{opacity:0;transform:scale(.6)}
+.rk118 .msg.is-wait .msg__b{opacity:0;transform:scale(.7) translateY(6px)}
+.rk118 .msg.is-typing .msg__av{opacity:1;transform:none}
+.rk118 .msg.is-typing .msg__typing{display:flex}
+.rk118 .msg__av,.rk118 .art-col p.msg__b{transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+
+/* 괄호 주석 — 작은 글씨·흐린 색, 앞에 메인의 작은 세로 네모 */
+.rk118 .art-col p.art-note{position:relative;margin:-.2em 0 3em;padding-left:34px;font-size:15px;line-height:1.75;color:var(--s-dim);text-align:left;word-break:keep-all}
+.rk118 .art-col p.art-note::before{content:'';position:absolute;left:14px;top:.62em;width:5px;height:8px;background:var(--s-faint)}
+
+/* 섹션 번호(원고의 —) — 큰 굵은 숫자 + 작은 네모, 마스크 안에서 올라옴 */
+.rk118 .art-sec{display:flex;align-items:flex-end;gap:10px;margin:clamp(84px,10vw,128px) 0 26px;overflow:hidden;padding-bottom:.1em}
+.rk118 .art-sec__num{display:block;font-size:clamp(52px,6vw,72px);line-height:.9;font-weight:800;letter-spacing:-.05em;color:var(--s-num);transition:transform 1.1s var(--ease)}
+.rk118 .art-sec__sq{flex:none;width:clamp(8px,.75vw,10px);height:clamp(12px,1.15vw,15px);margin:0 0 clamp(5px,.55vw,8px) clamp(8px,1vw,14px);background:var(--s-faint);transition:opacity .4s .5s}
+.rk118.fx-on .art-sec:not(.is-in) .art-sec__num{transform:translateY(110%)}
+.rk118.fx-on .art-sec:not(.is-in) .art-sec__sq{opacity:0}
+
+/* 큰 핵심 문장 — 메인 큰 문장 문법(500·자간 -.025em), 위에서 아래로 걷히며 나타남 */
+.rk118 .art-col p.art-punch{margin:clamp(52px,6vw,72px) 0 clamp(56px,6.5vw,80px);font-size:clamp(28px,3.1vw,40px);line-height:1.3;font-weight:600;letter-spacing:-.03em;color:var(--s-ink);text-align:left;word-break:keep-all;transition:opacity 1s var(--ease),filter 1s var(--ease)}
+.rk118.fx-on .art-col p.art-punch:not(.is-in){opacity:0;filter:blur(6px)}
+
+/* 삽화 — 누끼: 밝은 펜선(알파 PNG) + 물칠(농도 마스크에 그림마다 원래 물칠 색). 비행기는 총탄 구멍 안만 */
+.rk118 .art-ill{position:relative;margin:56px auto 64px;max-width:660px}
+.rk118 .art-ill{--wash-c:var(--wash-orig)}
+.rk118 .art-ill__in{position:relative;display:block}
+.rk118 .art-ill__wash{position:absolute;inset:0;background:var(--wash-c);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.rk118 .art-ill img{position:relative;display:block;width:100%;height:auto}
+.rk118 .art-ill__fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.rk118 .art-ill__fx .fx-wash{fill:var(--wash-c)}
+.rk118 .art-ill__fx stop{stop-color:#ededed}
+/* ── 삽화 art-ill (117 여백) + 부분 애니메이션(114편 fx 그대로 — 프로펠러·자국 세기·고개·발자국·끄덕임·철판 반짝임) ── */
+.rk118 .art-ill__fx .fx-blink{opacity:0;animation-name:rk118blink;animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes rk118blink{0%,89.9%{opacity:0}90%,97.9%{opacity:1}98%,100%{opacity:0}}
+.rk118 .art-ill__fx .fx-prop{animation:rk118prop .34s linear infinite}
+@keyframes rk118prop{0%{transform:scaleX(1)}25%{transform:scaleX(.12)}50%{transform:scaleX(-1)}75%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+.rk118 .art-ill__fx .fx-count{transform-origin:1345px 376px;animation:rk118count 2.4s ease-in-out infinite}
+@keyframes rk118count{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(0)}45%{transform:rotate(-9deg)}60%{transform:rotate(0)}}
+.rk118 .art-ill__fx .fx-look{transform-origin:956px 405px;animation:rk118look 3s ease-in-out infinite}
+@keyframes rk118look{0%,100%{transform:rotate(0)}25%,55%{transform:rotate(-13deg)}75%{transform:rotate(3deg)}}
+.rk118 .art-ill__fx .fx-step{animation:rk118step 2.7s ease-out infinite}
+@keyframes rk118step{0%,8%{opacity:1}22%,80%{opacity:0}100%{opacity:1}}
+.rk118 .art-ill__fx .fx-nod{transform-origin:675px 394px;animation:rk118nod 2.2s ease-in-out infinite}
+@keyframes rk118nod{0%,100%{transform:rotate(0)}20%{transform:rotate(8deg)}40%{transform:rotate(0)}60%{transform:rotate(6deg)}80%{transform:rotate(0)}}
+.rk118 .art-ill__fx .fx-glint{animation:rk118glint 2.6s ease-in-out infinite}
+@keyframes rk118glint{0%,15%{transform:skewX(-14deg) translateX(-40px)}60%,100%{transform:skewX(-14deg) translateX(230px)}}
+/* 화면 밖이면 멈춤. 각 동작의 animation 단축 속성이 play-state를 running으로 되돌리므로(113·114편 실측 함정) :not(.is-live)+!important로 누른다 */
+.rk118 .art-ill:not(.is-live) .art-ill__fx *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.rk118 .art-ill__fx *{animation:none!important}.rk118 .art-ill__fx .fx-step{opacity:0}}
+
+/* ── 인포그래픽 c7 (12/24 낙타 레퍼런스 8~14: 가는 흰 선·도형 두 개의 대비·라벨 한 줄·넓은 여백) ──
+   큰 원(문의 10명) → 작은 원(문의 3명). 원 넓이 = 문의 수, 원 안 점 = 사람, 결제한 사람만 라임으로 채움.
+   깨끗한 기하 선(삽화의 손그림 선과 구분). 등장: 원이 그려짐 → 점이 찍힘 → 결제한 점이 채워짐 → 라벨이 올라옴, 오른쪽 원으로 이어짐. 한 번 재생 */
+.rk118 .dg.c7{margin:88px 0 96px}
+.rk118 .c7__scene{position:relative;max-width:560px;margin:0 auto}
+.rk118 .c7__scene+.c7__scene{margin-top:84px}
+.rk118 .c7__svg{display:block;width:100%;height:auto;overflow:visible}
+.rk118 .c7__svg *{vector-effect:non-scaling-stroke}
+.rk118 .c7__ring{fill:none;stroke:#ededed;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) var(--d)}
+.rk118 .c7__dot{fill:transparent;stroke:#ededed;stroke-width:1.25;transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--d),opacity .2s ease var(--d),fill .4s ease var(--f),stroke .4s ease var(--f)}
+.rk118 .c7__dot.is-buy{fill:var(--lime);stroke:var(--lime)}
+.rk118 .c7__lead,.rk118 .c7__conn{fill:none;stroke:#6d6d70;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s ease var(--d)}
+.rk118 .c7__conn{stroke:#8a8a8d;stroke-dasharray:1}
+.rk118 .c7__labs{position:relative;height:74px;margin-top:12px}
+.rk118 .c7__lab{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap;text-align:center;transition:opacity .6s ease var(--d),transform .8s var(--ease) var(--d)}
+.rk118 .c7__l1{font-size:12.5px;line-height:1.2;font-weight:500;letter-spacing:.01em;color:#8a8a8d}
+.rk118 .c7__l2{font-size:14px;line-height:1.2;font-weight:500;color:#a3a3a6}
+.rk118 .c7__l3{font-size:15px;line-height:1.2;font-weight:700;color:#ededed}
+.rk118.fx-on .dg:not(.is-in) .c7__ring{stroke-dashoffset:1}
+.rk118.fx-on .dg:not(.is-in) .c7__dot{opacity:0;transform:scale(0)}
+.rk118.fx-on .dg:not(.is-in) .c7__dot.is-buy{fill:transparent;stroke:#ededed}
+.rk118.fx-on .dg:not(.is-in) .c7__lead,.rk118.fx-on .dg:not(.is-in) .c7__conn{stroke-dashoffset:1}
+.rk118.fx-on .dg:not(.is-in) .c7__lab{opacity:0;transform:translate(-50%,10px)}
+
+/* ── 인포그래픽 D(d8): 왼쪽 작은 원(문의 3명) → 오른쪽 큰 원(문의 10명). 결제율 줄은 흐리게(내려감), 결제 줄은 밝고 크게(늘어남), 좌우 같은 줄.
+   등장 ~3.5초: 작은 원 그려짐·점·채움 → 화살표 → 큰 원 그려짐·점·채움 → 결제율 줄 → 결제 줄이 마지막에 강조 */
+.rk118 .dg.d8{margin:88px 0 96px}
+.rk118 .d8__grid{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;justify-items:center;max-width:560px;margin:0 auto;row-gap:0}
+.rk118 .d8__grid .l{grid-column:1}.rk118 .d8__grid .r{grid-column:3}
+.rk118 .d8__q{grid-row:1;font-size:13px;line-height:1;font-weight:500;color:#8a8a8d;margin-bottom:6px}
+.rk118 .d8__c{grid-row:2;width:100%;max-width:240px}
+.rk118 .d8__svg{display:block;width:100%;height:auto;overflow:visible}
+.rk118 .d8__svg *,.rk118 .d8__arw *{vector-effect:non-scaling-stroke}
+.rk118 .d8__mid{grid-row:2;grid-column:2;width:56px}
+.rk118 .d8__arw{display:block;width:100%;height:auto;overflow:visible}
+.rk118 .d8__ring{fill:none;stroke:#ededed;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1) var(--d)}
+.rk118 .d8__dot{fill:transparent;stroke:#ededed;stroke-width:1.25;transform-box:fill-box;transform-origin:50% 50%;transition:transform .4s cubic-bezier(.3,1.6,.5,1) var(--d),opacity .2s ease var(--d),fill .35s ease var(--f),stroke .35s ease var(--f)}
+.rk118 .d8__dot.is-buy{fill:var(--lime);stroke:var(--lime)}
+.rk118 .d8__conn{fill:none;stroke:#8a8a8d;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .4s ease var(--d)}
+.rk118 .d8__rate,.rk118 .d8__res,.rk118 .d8__to{white-space:nowrap}
+.rk118 .d8__rate{grid-row:3;margin-top:22px;font-size:15px;line-height:1;font-weight:500;color:#8a8a8d;transition:opacity .5s ease 2.35s,transform .7s var(--ease) 2.35s}
+.rk118 .d8__to{grid-column:2;display:block;line-height:0;color:#6d6d70}
+.rk118 .d8__to svg{display:block}
+.rk118 .d8__to.t1{grid-row:3;margin-top:22px;transition:opacity .5s ease 2.35s}
+.rk118 .d8__to.t2{grid-row:4;margin-top:14px;color:#a3a3a6;transition:opacity .5s ease 2.75s}
+.rk118 .d8__res{grid-row:4;margin-top:14px;display:inline-flex;align-items:baseline;gap:6px;font-size:17px;line-height:1;font-weight:700;color:#ededed;transition:opacity .45s ease 2.75s,transform .6s cubic-bezier(.3,1.5,.5,1) 2.75s}
+.rk118 .d8__res b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:.9}
+.rk118 .d8__res i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);align-self:center;margin-right:2px}
+.rk118 .d8__key{grid-row:5;grid-column:1 / -1;display:flex;gap:18px;margin-top:34px;font-size:12px;line-height:1;font-weight:500;color:#6d6d70;transition:opacity .5s ease 3.05s}
+.rk118 .d8__key span{display:inline-flex;align-items:center;gap:6px}
+.rk118 .d8__key i{display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px #ededed}
+.rk118 .d8__key i.on{background:var(--lime);box-shadow:none}
+.rk118.fx-on .dg:not(.is-in) .d8__ring,.rk118.fx-on .dg:not(.is-in) .d8__conn{stroke-dashoffset:1}
+.rk118.fx-on .dg:not(.is-in) .d8__dot{opacity:0;transform:scale(0)}
+.rk118.fx-on .dg:not(.is-in) .d8__dot.is-buy{fill:transparent;stroke:#ededed}
+.rk118.fx-on .dg:not(.is-in) .d8__q{opacity:0}
+.rk118 .d8__q{transition:opacity .5s ease .1s}
+.rk118 .d8__q.r{transition-delay:1.15s}
+.rk118.fx-on .dg:not(.is-in) .d8__rate{opacity:0;transform:translateY(8px)}
+.rk118.fx-on .dg:not(.is-in) .d8__res{opacity:0;transform:scale(.8)}
+.rk118.fx-on .dg:not(.is-in) .d8__to,.rk118.fx-on .dg:not(.is-in) .d8__key{opacity:0}
+
+/* ── 인포그래픽 E(e9): 빼기. 도형 둘 + 바로 아래 가운데 라벨. 글자 스타일 한 가지(15px·500·#ededed), 흰색 하나.
+   등장 ~3초: 왼쪽 원이 그려지고 점 3개가 차례로 채워짐 → 라벨 → 오른쪽 원·점 10개 → 윗줄 5개 채움 → 라벨 */
+.rk118 .dg.e9{margin:112px 0 120px}
+.rk118 .e9__grid{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;column-gap:clamp(48px,9vw,110px)}
+.rk118 .e9__col{display:flex;flex-direction:column;align-items:center}
+.rk118 .e9__svg{display:block;width:100%;height:auto;overflow:visible}
+.rk118 .e9__svg *{vector-effect:non-scaling-stroke}
+.rk118 .e9__ring{fill:none;stroke:#ededed;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .75s cubic-bezier(.65,0,.35,1) var(--d)}
+.rk118 .e9__dot{fill:transparent;stroke:#ededed;stroke-width:1.25;transform-box:fill-box;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .2s ease var(--d),fill .3s ease var(--f)}
+.rk118 .e9__dot.is-buy{fill:#ededed}
+.rk118 .e9__lab{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:18px;font-size:15px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#ededed;white-space:nowrap;transition:opacity .6s ease var(--d)}
+.rk118.fx-on .dg:not(.is-in) .e9__ring{stroke-dashoffset:1}
+.rk118.fx-on .dg:not(.is-in) .e9__dot{opacity:0;transform:scale(0)}
+.rk118.fx-on .dg:not(.is-in) .e9__dot.is-buy{fill:transparent}
+.rk118.fx-on .dg:not(.is-in) .e9__lab{opacity:0}
+
+/* ── 인포그래픽 F(f10): 점만(원 없음). 글자 스타일은 보통 하나(15px·500) + 퍼센트 큰 글자 하나(SUIT 800). 흰색만.
+   등장 ~3초: 왼쪽 점 3개 → 「문의 3명」「100%」 → 오른쪽 점 10개·5개 채움 → 「문의 10명」「50%」 → 「결제 3명」「결제 5명」 동시에 */
+.rk118 .dg.f10{margin:112px 0 120px}
+.rk118 .f10__grid{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center;column-gap:clamp(48px,9vw,110px)}
+.rk118 .f10__col{display:flex;flex-direction:column;align-items:center}
+.rk118 .f10__dots{display:grid;gap:10px;justify-content:center;align-content:end;height:58px;margin-bottom:26px}
+.rk118 .f10__dots.line{grid-auto-flow:column;align-content:center}
+.rk118 .f10__dots.rows{grid-template-columns:repeat(5,16px)}
+.rk118 .f10__dots i{display:block;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.25px #ededed;background:transparent;transition:transform .35s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .2s ease var(--d),background-color .3s ease var(--f)}
+.rk118 .f10__dots i.on{background:#ededed}
+.rk118 .f10__t{display:block;font-size:15px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#ededed;white-space:nowrap;transition:opacity .6s ease var(--d)}
+.rk118 .f10__big{display:block;margin:8px 0 10px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.045em;color:#ededed;white-space:nowrap;transition:opacity .6s ease var(--d)}
+.rk118 .f10__stack{display:flex;flex-direction:column;gap:26px;width:max-content;max-width:100%;margin:0 auto}
+.rk118 .f10__row{display:flex;align-items:center;gap:22px}
+.rk118 .f10__row .f10__dots{height:auto;margin:0;justify-content:start}
+.rk118.fx-on .dg:not(.is-in) .f10__dots i{opacity:0;transform:scale(0)}
+.rk118.fx-on .dg:not(.is-in) .f10__dots i.on{background:transparent}
+.rk118.fx-on .dg:not(.is-in) .f10__t,.rk118.fx-on .dg:not(.is-in) .f10__big{opacity:0}
+
+/* ── 인포그래픽 G(g11): 두 줄 왼쪽 정렬, 열 맞춤 [점] [문의 N명] [선] [퍼센트]. 글자 크기 하나(15px), 굵기 둘(500·800), 흰색만.
+   등장 ~3초: 윗줄 점 3개 → 문의 3명·선·100% → 아랫줄 점 10개·5개 채움 → 문의 10명·선·50% */
+.rk118 .dg.g11{margin:112px 0 120px}
+.rk118 .g11__grid{display:grid;grid-template-columns:auto auto 44px auto;align-items:center;column-gap:20px;row-gap:26px;width:max-content;max-width:100%;margin:0 auto}
+.rk118 .g11__dots{display:flex;gap:10px}
+.rk118 .g11__dots i{display:block;flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.25px #ededed;background:transparent;transition:transform .35s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .2s ease var(--d),background-color .3s ease var(--f)}
+.rk118 .g11__dots i.on{background:#ededed}
+.rk118 .g11__q,.rk118 .g11__p{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:-.01em;color:#ededed;white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .6s ease var(--d)}
+.rk118 .g11__p{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.rk118 .g11--end .g11__p{justify-self:end}
+.rk118 .g11__ln{display:block;width:100%;height:1px;background:#ededed;transform-origin:0 50%;transition:transform .5s cubic-bezier(.65,0,.35,1) var(--d)}
+.rk118.fx-on .dg:not(.is-in) .g11__dots i{opacity:0;transform:scale(0)}
+.rk118.fx-on .dg:not(.is-in) .g11__dots i.on{background:transparent}
+.rk118.fx-on .dg:not(.is-in) .g11__q,.rk118.fx-on .dg:not(.is-in) .g11__p{opacity:0}
+.rk118.fx-on .dg:not(.is-in) .g11__ln{transform:scaleX(0)}
+
+/* ── 끝(흰 면): 본문 뒤 어두운 여백(여운) → 어두운 본문 면이 바닥에 붙어 멈추고(sticky) 흰 면이 아래에서 올라와 덮는다(메인 CO:KIT 면 문법).
+   배치는 1판 그대로(제목 줄 + 가로로 넘기는 포스터 줄), 바뀐 것은 흰 바탕과 나타나는 방식 ── */
+.rk118 .end{position:relative;z-index:2;background:var(--w-bg);color:var(--w-ink);border-radius:var(--rad) var(--rad) 0 0;padding-top:clamp(96px,10vw,140px);overflow:hidden}
+.rk118 .rel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3vw,44px)}
+.rk118 .rel-title{font-size:clamp(40px,4.4vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.04em;color:var(--w-ink)}
+.rk118 .small-link{display:inline-flex;align-items:center;gap:.45em;margin-bottom:.4em;font-size:15px;line-height:1;font-weight:500;letter-spacing:-.008em;color:var(--w-ink);white-space:nowrap;transition:opacity .3s}
+.rk118 .small-link:hover{opacity:.5}
+.rk118 .list-free{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);padding-inline:var(--m);scrollbar-width:none;cursor:grab;list-style:none;margin:0}
+.rk118 .list-free::-webkit-scrollbar{display:none}
+.rk118 .list-free>li{flex:0 0 min(320px,64vw);scroll-snap-align:start}
+.rk118 .poster{position:relative;display:block;aspect-ratio:420/595;overflow:hidden}
+.rk118 .poster>img,.rk118 .poster>.poster__ov,.rk118 .poster>.poster__tag{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease) calc(var(--o,0) * .12s),transform 1.6s var(--ease) calc(var(--o,0) * .12s)}
+.rk118 .poster img{display:block;width:100%;height:100%;object-fit:cover;background:#1b1a17;transform:scale(1)}
+.rk118 .poster:hover img{transform:scale(1.035)}
+.rk118 .poster__ov{position:absolute;left:0;right:0;bottom:0;height:62%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 22px 26px;background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,.55) 45%,rgba(5,5,5,.86) 100%);color:#fff}
+.rk118 .poster__no{font-size:12px;line-height:1;font-weight:600;letter-spacing:.06em;opacity:.8}
+.rk118 .poster__tt{display:block;clip-path:inset(0 -.4em 0 -.4em);padding-bottom:.12em;margin-bottom:-.12em}
+.rk118 .poster__tt>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:22px;line-height:1.26;font-weight:800;letter-spacing:-.04em;word-break:keep-all;white-space:pre-line;transition:transform 1.1s var(--ease) calc(.35s + var(--o,0) * .12s)}
+.rk118 .poster__tag{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:2px;background:rgba(5,5,5,.6);color:#ededed;font-size:12px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 본문 면 고정(JS가 높이를 재서 top을 넣는다 — 바닥이 화면 바닥에 닿으면 멈춤) */
+.rk118 .sheet.is-pin{position:sticky}
+
+/* 구독 유도 — 같은 흰 면 안 (12/24 낙타: 네 안 중 C 「조용한 서문」 + 「PC 문단 사이 여백이 너무 적다, '그래서 저는…'은 한 줄 띄우고」)
+   640px 단, 왼쪽 정렬: 흐린 글 두 문단(사이 = 줄높이 한 줄) → 큰 여백 → 큰 제목 → 버튼. 모바일은 폭 가득 버튼.
+   여백은 문단 사이 한 줄(줄높이와 같은 1.85em)·--s2(제목→버튼)·--s3(구역 위아래·글→제목) 세 값만. 비교 시안: sian/cta_sian.html */
+.rk118 .cta{--s2:72px;--s3:clamp(120px,12vw,176px);padding:var(--s3) var(--m);color:var(--w-ink)}
+.rk118 .cta-col{max-width:640px;margin:0 auto}
+.rk118 .cta-sub{font-size:17px;line-height:1.85;font-weight:500;letter-spacing:-.012em;color:var(--w-dim);word-break:keep-all;text-wrap:pretty}
+.rk118 .cta-sub p{margin:0}
+.rk118 .cta-sub p+p{margin-top:1.85em}
+.rk118 .cta-title{margin:var(--s3) 0 0;font-size:clamp(36px,3.9vw,52px);line-height:1.2;font-weight:500;letter-spacing:-.03em;color:var(--w-ink);word-break:keep-all;text-wrap:balance}
+.rk118 .cta-title span{display:inline-block}
+.rk118 .cta-actions{display:flex;margin-top:var(--s2)}
+.rk118 .btn-move{display:inline-flex;align-items:center;gap:14px;height:50px;padding:0 7px 0 22px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;line-height:1;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:transform .4s var(--ease)}
+.rk118 .btn-move:hover{transform:translateY(-2px)}
+.rk118 .btn-tg{position:relative;display:inline-block;flex:none;width:58px;height:36px;border-radius:99px;background:#2a2a2c;transition:background-color .35s}
+.rk118 .btn-move.tg-on .btn-tg,.rk118 .btn-move:hover .btn-tg{background:var(--lime)}
+.rk118 .btn-tg i{position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:#8a8a8d;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.4,.5,1),background-color .35s}
+.rk118 .btn-move.tg-on .btn-tg i,.rk118 .btn-move:hover .btn-tg i{transform:translateX(22px);background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.rk118 .btn-tg i{transition:none}}
+.rk118 .btn-circ{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);font-size:16px}
+.rk118 .cta .small-link{margin:0;color:var(--w-dim)}
+
+/* ── 모바일 ── */
+@media (max-width:767px){
+ .rk118{--m:20px;--rad:22px}
+ .rk118 .tb2{justify-content:space-between}
+ .rk118 .tb2 .tb2-back{display:inline-flex}
+ .rk118 .art-head{padding-top:40px}
+ .rk118 .art-title{font-size:clamp(34px,10vw,44px);line-height:1.1}
+ .rk118 .art-hero{margin-inline:calc(var(--m) * -1)}
+ .rk118 .hd-date{font-size:11.5px;margin-top:12px}
+ .rk118 .art-hero img{object-position:50% 22%}
+ .rk118 .art-col p{font-size:17px}
+ .rk118 .art-col p.art-note{font-size:14.5px;padding-left:28px;margin-bottom:2.6em}
+ .rk118 .art-col p.art-note::before{left:10px}
+ .rk118 .msg{margin-left:6px;gap:12px}
+ .rk118 .msg__av{width:30px;height:30px}
+ .rk118 .msg__typing{left:42px}
+ .rk118 .art-ill{margin:40px -6px 48px}
+ .rk118 .dg.c7{margin:64px 0 72px}
+ .rk118 .dg.d8{margin:64px 0 72px}
+ .rk118 .dg.e9{margin:80px 0 88px}
+ .rk118 .dg.f10{margin:80px 0 88px}
+ .rk118 .dg.g11{margin:80px 0 88px}
+ .rk118 .g11__grid{column-gap:12px;row-gap:20px;grid-template-columns:auto auto 26px auto}
+ .rk118 .g11__dots{gap:5px}
+ .rk118 .g11__dots i{width:10px;height:10px}
+ .rk118 .g11__q{font-size:13.5px}
+ .rk118 .g11__p{font-size:16px}
+ .rk118 .f10__grid{column-gap:28px}
+ .rk118 .f10__dots{gap:6px;height:40px;margin-bottom:18px}
+ .rk118 .f10__dots.rows{grid-template-columns:repeat(5,11px)}
+ .rk118 .f10__dots i{width:11px;height:11px}
+ .rk118 .f10__dots.line{gap:5px}
+ .rk118 .f10__dots.line i{width:10px;height:10px}
+ .rk118 .f10__t{font-size:13.5px}
+ .rk118 .f10__big{font-size:32px;margin:6px 0 8px}
+ .rk118 .f10__row{gap:14px}
+ .rk118 .e9__grid{column-gap:36px}
+ .rk118 .e9__lab{font-size:13.5px;margin-top:12px}
+ .rk118 .d8__grid{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}
+ .rk118 .d8__mid{width:34px}
+ .rk118 .d8__q{font-size:12px}
+ .rk118 .d8__rate,.rk118 .d8__to{font-size:13px}
+ .rk118 .d8__res{font-size:14px;gap:4px}
+ .rk118 .d8__res b{font-size:30px}
+ .rk118 .d8__key{font-size:11px;gap:14px;margin-top:26px}
+ .rk118 .c7__scene+.c7__scene{margin-top:56px}
+ .rk118 .c7__labs{height:64px;margin-top:8px}
+ .rk118 .c7__l1{font-size:11px}
+ .rk118 .c7__l2{font-size:12px}
+ .rk118 .c7__l3{font-size:13px}
+ .rk118 .c7__lab{gap:4px}
+ .rk118 .sheet{padding-bottom:clamp(200px,32vh,320px)}
+ .rk118 .list-free{gap:12px}
+ .rk118 .poster__tt>span{font-size:19px}
+ .rk118 .poster__ov{padding:0 16px 20px}
+ .rk118 .cta{--s2:40px;--s3:88px}
+ .rk118 .cta-sub{font-size:16px;line-height:1.8}
+ .rk118 .cta-sub p+p{margin-top:1.8em}
+ .rk118 .cta-title{margin-top:var(--s2);font-size:30px}
+ .rk118 .cta-actions .btn-move{flex:1;justify-content:space-between;height:56px;padding-left:24px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rk118 *,.rk118 *::before,.rk118 *::after{transition:none!important}
+ .rk118 [data-blink],.rk118 .msg__typing i{animation:none!important}
+ .rk118.fx-on .rv:not(.in)>span,.rk118.fx-on .art-sec:not(.is-in) .art-sec__num{transform:none}
+ .rk118.fx-on .art-col p.art-punch:not(.is-in){opacity:1;filter:none}
+ .rk118.fx-on .list-free:not(.is-in) .poster>img,.rk118.fx-on .list-free:not(.is-in) .poster>.poster__ov,.rk118.fx-on .list-free:not(.is-in) .poster>.poster__tag{clip-path:none}
+ .rk118.fx-on .list-free:not(.is-in) .poster img{transform:none}
+ .rk118.fx-on .list-free:not(.is-in) .poster .poster__tt>span{transform:none}
+ .rk118.fx-on .dg:not(.is-in) *{opacity:1!important;transform:none!important}
+ .rk118.fx-on .dg:not(.is-in) .c7__dot.is-buy{fill:var(--lime);stroke:var(--lime)}
+ .rk118.fx-on .dg:not(.is-in) .c7__ring,.rk118.fx-on .dg:not(.is-in) .c7__lead,.rk118.fx-on .dg:not(.is-in) .c7__conn{stroke-dashoffset:0}
+ .rk118.fx-on .dg:not(.is-in) .d8__ring,.rk118.fx-on .dg:not(.is-in) .d8__conn{stroke-dashoffset:0}
+ .rk118.fx-on .dg:not(.is-in) .d8__dot.is-buy{fill:var(--lime);stroke:var(--lime)}
+ .rk118.fx-on .dg:not(.is-in) .e9__ring{stroke-dashoffset:0}
+ .rk118.fx-on .dg:not(.is-in) .e9__dot.is-buy{fill:#ededed}
+ .rk118.fx-on .dg:not(.is-in) .f10__dots i.on{background:#ededed}
+ .rk118.fx-on .dg:not(.is-in) .g11__dots i.on{background:#ededed}
+ .rk118.fx-on .dg:not(.is-in) .g11__ln{transform:none}
+}
+</style>
+</head>
+<body style="margin:0;background:#050505">
+
+<div class="rk118">
+<script>/* 첫 그림 전에 등장 전 상태를 걸어 둔다(나중에 걸면 지연값 때문에 보였다 사라지는 깜빡임이 생김) */(function(r){if(!r||!('IntersectionObserver' in window))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('fx-on')})(document.currentScript&&document.currentScript.parentNode);</script>
+
+  <nav class="tb2">
+    <a class="tb2-back" href="/REcontent" aria-label="CO:KIT 전체 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="tb2-share" type="button" data-share aria-label="공유하기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M4 11v4.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+
+  <header class="art-head">
+    <div class="inner">
+      <p class="hd-kicker"><span>CO:KIT</span><span class="hd-badge">118</span></p>
+      <h1 class="art-title"><span class="rv" data-rv><span>돌아오지 않은 비행기</span></span></h1>
+    </div>
+  </header>
+
+  <div class="inner">
+    <figure class="art-hero"><img src="hero.jpg" alt="CO:KIT 118 히어로" loading="eager"></figure>
+    <p class="hd-date">2026.12.28</p>
+  </div>
+
+  <main class="sheet">
+    <div class="inner">
+      <article class="art-col" id="artCol">
+
+        <div class="msg"><svg class="msg__av" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rk118av1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a9b3"/><stop offset="1" stop-color="#868a93"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#rk118av1)"/><circle cx="20" cy="15.5" r="6.6" fill="#fff"/><path d="M7.6 33.2c2.3-5.6 7.1-8.4 12.4-8.4s10.1 2.8 12.4 8.4A19.9 19.9 0 0 1 20 40a19.9 19.9 0 0 1-12.4-6.8z" fill="#fff"/></svg><span class="msg__typing" aria-hidden="true"><i></i><i></i><i></i></span><p class="msg__b">컨설팅받고 확 달라진 사람들은, 방법이 뭐였어요?</p></div>
+        <p>얼마 전 국내에서 가장 큰 강의 플랫폼의 대표를 만났을 때 받은 질문입니다. 제게 무언가 확실한 답을 원하는 듯했죠. 그래야 강의로 만들어서 팔 수 있을 테니까요.</p>
+        <p>그러나 저는 대답을 하지 못했습니다. 그리고 이 질문은 컨설팅을 문의하는 사람들에게도, DM으로도 자주 듣는 질문이기도 하죠. 하지만 이 경우에도 ‘이거다’라는 답을 하지 못합니다. 각자가 모두 달랐기 때문입니다.</p>
+        <p class="art-note">제 코킷을 보는 분들이라면 상황에 맞지 않는 조언이 상황을 더 악화시킨다는 사례들을 수없이 봤을 거예요. 저는 코킷을 통해 제 사업과 다양한 고객들의 상황과 문제, 해결 방식에 대해 기록하고 있습니다.</p>
+        <p>누구는 인스타 프로필에 걸어둔 링크를 바꿨습니다. 누구는 그 링크를 누르면 나오는 목록의 순서를 바꿨고, 누구는 랜딩페이지(광고나 링크를 누른 사람이 도착하는 페이지)를 바꿨어요. 누구는 광고를 시작했고, 누구는 당근을, 누구는 자사몰을 손봤습니다. 상품을 바꾼 사람도 있고, 회사를 바꾼 사람도 있고, 인스타 릴스 하나로 달라진 사람도 있어요.</p>
+        <p>그 외 시딩을 주력으로 브랜드로 키우던 사람에게는 정리하는 스킬을, 하루에 20개가 넘는 제품을 공구하는 사람에게는 대시보드를, 매일 경쟁사 리서치를 자동화해서 광고 카피를 만들 수 있게 도와줬죠.</p>
+        <p>복잡해 보이던 문제가 아주 단순하게 풀린 경우들입니다. 그러나 이 중에서도 인스타 프로필 링크를 바꿔서 매출이 달라진 사람은, 링크가 문제였던 사람뿐입니다. 하지만 대개 우리는 내 사업에서 어디가 문제인지는 잘 보이지 않아요. (저도 마찬가지)</p>
+        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">01</span><i class="art-sec__sq"></i></div>
+        <p>2차 세계대전에서 미국은 폭격기로 독일의 공장을 부수려 했습니다. 폭격기 한 대에는 열 명이 탔어요. 한 대가 돌아오지 못하면 비행기 한 대와 함께 훈련된 사람 열 명을 잃는 겁니다.</p>
+        <p>1943년 10월 14일 하루에만 291대가 출격해서 60대가 돌아오지 못했습니다. 600명이 넘는 승무원이 죽거나 포로가 됐어요. 이런 날이 이어지면 비행기를 만드는 속도도, 사람을 훈련시키는 속도도 잃는 속도를 따라갈 수 없습니다. 전쟁을 이어갈 수 있느냐가 걸린 문제였어요.</p>
+        <p>그래서 돌아온 비행기의 총탄 자국을 조사했습니다. 격추되는 비행기를 줄이려면 철판을 덧대야 하는데, 어디에 대야 할지 알아내려던 거예요.</p>
+        <p>전부 다 덧대면 좋겠지만, 그러면 비행기가 무거워져서 제대로 날지 못합니다. 꼭 필요한 곳을 골라야 했어요.</p>
+        <p>돌아온 비행기들을 보니 날개와 동체에는 총탄 자국이 많았고, 엔진 쪽에는 드물었습니다. 그렇다면 가장 많이 맞는 날개와 동체에 철판을 대는 게 당연해 보이죠.</p>
+        <figure class="art-ill" style="--wash-orig:rgb(214, 224, 233)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_1_wash.png);mask-image:url(ill_1_wash.png)"></span><img class="art-ill__line" src="ill_1_line.png" alt="날개와 꼬리에는 총알 자국이 가득하지만 엔진에는 자국이 없는 폭격기와, 자국을 세는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_1_wash.png" width="1600" height="900"/></mask><clipPath id="rk118p0"><rect x="563" y="240" width="66" height="28"/><rect x="657" y="240" width="66" height="28"/></clipPath><clipPath id="rk118p1"><rect x="857" y="240" width="66" height="28"/><rect x="951" y="240" width="66" height="28"/></clipPath><clipPath id="rk118h1"><circle cx="1346" cy="343" r="31"/></clipPath></defs><rect x="563" y="240" width="66" height="28" fill="#050505"/><rect x="657" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:643px 253px;animation-delay:0.0s"><g clip-path="url(#rk118p0)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><rect x="857" y="240" width="66" height="28" fill="#050505"/><rect x="951" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:937px 253px;animation-delay:0.07s"><g clip-path="url(#rk118p1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><circle cx="1346" cy="343" r="30" fill="#050505"/><g class="fx-count"><g clip-path="url(#rk118h1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.4s;animation-delay:0.6s"><circle cx="1334" cy="344" r="3.5" fill="#050505"/><path d="M1330.5,344 Q1334,346.4 1337.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="1342" cy="344" r="3.5" fill="#050505"/><path d="M1338.5,344 Q1342,346.4 1345.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g></svg></span></figure>
+        <p>통계학자 에이브러햄 왈드가 주목한 건 <mark class="hl-orange">조사할 수 없었던 비행기</mark>였습니다. 엔진에 맞은 비행기는 기지까지 돌아오지 못했고, 그러니 돌아온 비행기를 아무리 많이 살펴봐도 엔진에 난 총탄 자국은 좀처럼 볼 수 없었던 겁니다.</p>
+        <p><mark class="hl-orange">보강해야 할 곳은 총알 자국이 없던 엔진이었습니다.</mark></p>
+        <p>이렇듯 가장 중요한 문제는 우리 눈에 보이지 않는 경우가 많습니다. 그리고 그 문제를 알아차릴 때쯤에는 이미 수많은 비행기를 잃은 뒤일 거예요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">02</span><i class="art-sec__sq"></i></div>
+        <p>온라인에서 교육을 파는 한 사람은 요즘 매출이 줄었다면서 인스타 계정과 콘텐츠 방향에 대한 고민을 털어놨습니다. 그리고 제가 제안한 건 하나였어요. 프로필의 링크요.</p>
+        <p>인스타 프로필이든 홈페이지든, 링크를 누르면 전부 카카오톡 채널 상담으로 이어졌습니다. 예전에 받은 컨설팅에서 그렇게 들었다고 해요. 교육 상품은 금액대가 높으니 일단 상담으로 들어오게 하고, 그 뒤에 설득하면 된다고요. 1:1로 문의를 해야 설득할 기회가 생긴다고.</p>
+        <p>틀린 말은 아닙니다. 그렇게 하면 문의한 사람 중에 결제하는 사람의 비율은 늘 수 있어요. 그런데 문의하는 사람 자체가 줄어든다면요?</p>
+        <!--dg:1--><figure class="dg g11 g11--end" aria-label="문의 3명은 결제율 100%, 문의 10명은 결제율 50%이지만 결제한 사람은 3명과 5명"><div class="dg__vis g11__grid" aria-hidden="true"><span class="g11__dots"><i class="on" style="--d:0.00s;--f:0.08s"></i><i class="on" style="--d:0.10s;--f:0.18s"></i><i class="on" style="--d:0.20s;--f:0.28s"></i></span><span class="g11__q" style="--d:0.45s">문의 3명</span><span class="g11__ln" style="--d:0.57s"></span><span class="g11__p" style="--d:0.75s">100%</span><span class="g11__dots"><i class="on" style="--d:1.05s;--f:1.60s"></i><i class="on" style="--d:1.10s;--f:1.67s"></i><i class="on" style="--d:1.15s;--f:1.74s"></i><i class="on" style="--d:1.20s;--f:1.81s"></i><i class="on" style="--d:1.25s;--f:1.88s"></i><i class="" style="--d:1.30s;--f:1.95s"></i><i class="" style="--d:1.35s;--f:2.02s"></i><i class="" style="--d:1.40s;--f:2.09s"></i><i class="" style="--d:1.45s;--f:2.16s"></i><i class="" style="--d:1.50s;--f:2.23s"></i></span><span class="g11__q" style="--d:2.05s">문의 10명</span><span class="g11__ln" style="--d:2.17s"></span><span class="g11__p" style="--d:2.35s">50%</span></div><div class="sr"><table><thead><tr><th scope="col"></th><th scope="col">결제율</th><th scope="col">결제</th></tr></thead><tbody><tr><th scope="row">문의 3명</th><td>100%</td><td>3명</td></tr><tr><th scope="row">문의 10명</th><td>50%</td><td>5명</td></tr></tbody></table></div></figure><!--/dg:1-->
+        <p>요즘 사람들은 방문 상담은커녕 전화하는 것도, 카톡으로 문의하는 것도 귀찮아합니다. 묻기 전에 내가 궁금한 모든 질문과 고민의 답을 먼저 알고 싶어 해요. 알아볼 인내심은 없고, 다른 선택지는 너무나 많습니다.</p>
+        <figure class="art-ill" style="--wash-orig:rgb(250, 236, 188)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_2_wash.png);mask-image:url(ill_2_wash.png)"></span><img class="art-ill__line" src="ill_2_line.png" alt="닫힌 문 앞에서 턱을 괴고 망설이다 발걸음을 돌리는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_2_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h2"><circle cx="973" cy="343" r="68"/></clipPath></defs><circle cx="973" cy="343" r="67" fill="#050505"/><g class="fx-look"><g clip-path="url(#rk118h2)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm2)"/><image href="ill_2_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.2s;animation-delay:0.3s"><circle cx="932" cy="328" r="7" fill="#050505"/><path d="M925.5,328 Q932,330.4 938.5,328" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="985" cy="345" r="7" fill="#050505"/><path d="M978.5,345 Q985,347.4 991.5,345" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><ellipse class="fx-step" style="animation-delay:0.0s" cx="768" cy="704" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.45s" cx="814" cy="716" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.9s" cx="860" cy="705" rx="20" ry="12" fill="#050505"/></svg></span></figure>
+        <p>문의한 사람이 결제하는 비율은 그대로인데 매출이 줄었다면, 문의까지 온 사람이 줄어든 겁니다. 이걸 보지 않고 ‘요즘 조회수가 떨어져서 그런가 보다’ 하면 비행기의 엉뚱한 곳에 철판을 덧대는 꼴이 되는 거겠죠. 비행기는 무거워져서 더 날지 못하고, 돌아오지 않는 비행기를 보며 도대체 왜!!!! 냐고 답답해하게 됩니다.</p>
+        <p>그럼 그 문의는 왜 그렇게 귀찮을까요? 그 수고를 들일 만큼 당신을 알지 못해서입니다. 이름난 강사라면 사람들은 카톡 문의라도 해요.</p>
+        <p class="art-punch">왜냐하면 당신에게는 브랜드가 없으니까요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">03</span><i class="art-sec__sq"></i></div>
+        <p>릴스를 터뜨리고, 인스타 계정을 키우고, 시딩 제안을 하고, 메타 광고를 하고, 네이버에 배너 광고를 거는 일. 우리가 온 힘을 기울이는 이 일들은 결국 하나를 위한 것입니다. 사람을 우리의 판매 페이지로 데려와서, 거기서 설득하고, 사게 하는 것이요. 누군가 우리를 처음 알게 된 순간부터 사기까지 이어지는 이 길을 마케팅에서는 퍼널이라고 부릅니다.</p>
+        <p>퍼널은 형식을 넘어, 고객의 질문이 달라지는 과정이에요. 릴스를 본 사람이 궁금한 것과, 프로필 링크를 누른 사람이 궁금한 것과, 결제 버튼 앞에 선 사람이 궁금한 것은 다릅니다.</p>
+        <p>그 단계에 도착한 사람은 무엇을 궁금해할까. 어떻게 해야 사기로 마음먹을까. 단계마다 그 답이 준비되어 있어야 합니다.</p>
+        <p>퍼널을 제대로 갖춰야 하는 가장 강한 이유가 이겁니다.  당신에게 브랜드가 없어서요. 브랜드가 있는 사람에게는 사람들이 알아서 찾아오고 알아서 묻습니다. 브랜드가 없는 사람은 묻기 전에 준비하고 레드카펫을 깔아두고 극진히 대접해야 하죠. 어디서 불편해할까? 를 초조하게 지켜보고 캐치하면서요. (사람들이 어디에서 이탈하는가, CTR은 높은데 왜 ROAS는 이 모양이지? = 사람들이 일단 가게에 들어오긴 하는데... 왜 아무것도 안 사고 나가지?)</p>
+        <p>앞에서 말한 사람들이 바꾼 것도 결국 이것이었습니다. 누구는 프로필 링크에서, 누구는 랜딩페이지에서, 누구는 자사몰에서 그 답이 비어 있었어요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">04</span><i class="art-sec__sq"></i></div>
+        <p>그런데 단계마다 답을 준비하려면 먼저 정해져 있어야 하는 것들이 있습니다. 당신이 누구이고, 왜 이걸 만들었는지. 당신의 타겟 고객은 누구이며 그 고객의 문제는 무엇인지. 수많은 대안 중에 왜 이걸 사야 하는지.</p>
+        <p>그게 주로 제가 하는 브랜드 전략이라는 일입니다.</p>
+        <p>그리고 이걸 갖춰가는 것이 당신이 브랜드가 되어가는 과정, 브랜딩이에요. 당신이 브랜딩이라고 알고 있는 건 대다수가 디자인이고, 바이럴(입소문이 난 것처럼 퍼뜨리는 홍보)이고, SNS 계정 세팅입니다. 그 셋은 고객의 어떤 질문에도 답하지 않아요.</p>
+        <p>그날 제가 대답하지 못한 이유도 같습니다. 이 답은 사업마다 다르고, 비어 있는 자리도 사업마다 다르니까요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">05</span><i class="art-sec__sq"></i></div>
+        <p>그리고 비어 있는 자리가 하나뿐인 사업은 없습니다. 실제 컨설팅을 하다보면 고칠 곳이 다섯 개, 여섯 개씩 보여요. 그리고 화면 너머에서 혼란스러운 표정을 늘 보죠. 그러나 비행기 전체에 철판을 덧댈 수 없듯이 전부를 한 번에 고칠 수는 없습니다. 일단 당장 출격해야 하니, 가장 핵심 문제부터 이야기해줍니다.</p>
+        <p>그리고 2차 세계대전의 폭격기처럼, 우리가 가장 먼저 들여다봐야 할 곳은 눈에 보이지 않아요. 정말 그렇더라구요.</p>
+        <p>다음 코킷에서는 릴스가 60만 회 가까이 나오고 광고에 석 달 동안 5,400만 원을 쓰고도, 정작 엔진은 보지 못했던 한 브랜드의 이야기를 하려고 합니다.</p>
+        <figure class="art-ill" style="--wash-orig:rgb(212, 221, 199)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_3_wash.png);mask-image:url(ill_3_wash.png)"></span><img class="art-ill__line" src="ill_3_line.png" alt="철판 한 장을 들고 비행기 엔진에 대려는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm3" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_3_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h3"><circle cx="677" cy="328" r="69"/></clipPath><clipPath id="rk118pl"><polygon points="838,353 933,350 890,492 800,488"/></clipPath><linearGradient id="rk118gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="677" cy="328" r="68" fill="#050505"/><g class="fx-nod"><g clip-path="url(#rk118h3)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm3)"/><image href="ill_3_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.6s;animation-delay:0.9s"><circle cx="698" cy="330" r="6" fill="#050505"/><path d="M692,330 Q698,332.4 704,330" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="740" cy="327" r="6" fill="#050505"/><path d="M734,327 Q740,329.4 746,327" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><g clip-path="url(#rk118pl)"><rect class="fx-glint" x="820" y="340" width="70" height="170" fill="url(#rk118gl)" transform="skewX(-14)"/></g></svg></span></figure>
+        <p>당신의 엔진은 무엇인가요?</p>
+
+
+      </article>
+    </div>
+  </main>
+
+  <section class="end">
+    <div class="inner rel-head">
+      <h2 class="rel-title"><span class="rv" data-rv><span>같이 보면 좋은</span></span><span class="rv" data-rv><span>콘텐츠</span></span></h2>
+      <a class="small-link" href="/REcontent">전체 보기 <i class="sqm" aria-hidden="true"></i></a>
+    </div>
+    <ul class="list-free">
+      <li><a class="poster" href="/rekit117"><img src="https://pub-df7c5d3e703845768a1b37d329b42e95.r2.dev/rekit117/hero.jpg" alt="" loading="lazy" draggable="false"><span class="poster__tag">마케팅</span><span class="poster__ov"><span class="poster__no">NO.117</span><span class="poster__tt"><span>하루가 아니라
+장기적으로 살아남는 법.</span></span></span></a></li>
+      <li><a class="poster" href="/rekit115"><img src="https://pub-df7c5d3e703845768a1b37d329b42e95.r2.dev/rekit115/hero.jpg" alt="" loading="lazy" draggable="false"><span class="poster__tag">브랜딩</span><span class="poster__ov"><span class="poster__no">NO.115</span><span class="poster__tt"><span>브랜딩이 없이
+마케팅을 하려면</span></span></span></a></li>
+      <li><a class="poster" href="/rekit104"><img src="https://pub-df7c5d3e703845768a1b37d329b42e95.r2.dev/rekit104/hero.jpg" alt="" loading="lazy" draggable="false"><span class="poster__tag">마케팅</span><span class="poster__ov"><span class="poster__no">NO.104</span><span class="poster__tt"><span>콘텐츠 잘 만들고 싶다는데,
+자꾸 다른 얘기를 하는 이유.</span></span></span></a></li>
+      <li><a class="poster" href="/rekit103"><img src="https://i.pinimg.com/736x/a3/c1/51/a3c1518944cbe0b79d4ff96f3a50aa4d.jpg" alt="" loading="lazy" draggable="false"><span class="poster__tag">마케팅</span><span class="poster__ov"><span class="poster__no">NO.103</span><span class="poster__tt"><span>진짜, 제발. '랜딩페이지'
+성과 무조건 날 테니까 믿어봐요.</span></span></span></a></li>
+      <li><a class="poster" href="/rekit114"><img src="https://pub-df7c5d3e703845768a1b37d329b42e95.r2.dev/rekit114/meta_hero.jpg" alt="" loading="lazy" draggable="false"><span class="poster__tag">마케팅</span><span class="poster__ov"><span class="poster__no">NO.114</span><span class="poster__tt"><span>돈 넣고 돈 먹는다는
+메타 광고.</span></span></span></a></li>
+    </ul>
+    <div class="cta" id="subscribe">
+      <div class="cta-col">
+        <div class="cta-sub"><p>그동안 수많은 브랜드와 사람들을 만나면서 잘못된 실행으로 돈과 시간과 기회를 날린 사업자들을 너무 많이 봐 왔습니다. 상황에 맞지 않은 답은 상황을 더 악화시키니까요.</p><p>그래서 저는 제 사업과 다양한 고객들의 상황과 문제, 해결 방식을 기록하고 있습니다.</p></div>
+        <h2 class="cta-title"><span>이 편으로 아쉽다면,</span> <span>구독하고 전부 읽어보세요.</span></h2>
+        <div class="cta-actions"><a class="btn-move" href="/shop_view?idx=8">월 구독 9,900원 <span class="btn-tg" aria-hidden="true"><i></i></span></a></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>(function(){var root=document.querySelector('.rk118');if(!root)return;
+[].forEach.call(root.querySelectorAll('.list-free .poster'),function(el,i){el.style.setProperty('--o',i)});
+function sb(){root.style.setProperty('--sbw',Math.max(0,window.innerWidth-document.documentElement.clientWidth)+'px')}sb();addEventListener('resize',sb);
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm||!('IntersectionObserver' in window))return;
+root.classList.add('fx-on');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add(t.hasAttribute('data-rv')?'in':'is-in');io.unobserve(t)})},{rootMargin:'0px 0px -12% 0px',threshold:.15});
+root.querySelectorAll('[data-rv],.art-sec,.art-punch,.dg,.list-free').forEach(function(el){io.observe(el)});
+/* 본문 면 고정: 바닥이 화면 바닥에 닿으면 멈추고 흰 면이 올라와 덮는다 */
+var sheet=root.querySelector('.sheet');function pin(){if(!sheet)return;sheet.classList.add('is-pin');sheet.style.top=Math.min(0,innerHeight-sheet.offsetHeight)+'px'}
+pin();addEventListener('resize',pin);addEventListener('load',pin);if('ResizeObserver' in window)new ResizeObserver(pin).observe(sheet);
+
+})();</script>
+<script>(function(){document.querySelectorAll('.rk118 [data-share]').forEach(function(el){el.addEventListener('click',function(){var u=location.href,ti=document.title;if(navigator.share){navigator.share({title:ti,url:u}).catch(function(){});return}if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){el.classList.add('is-done');el.setAttribute('aria-label','링크 복사됨');setTimeout(function(){el.classList.remove('is-done');el.setAttribute('aria-label','공유하기')},1600)})}})})})();</script>
+<script>(function(){var ms=document.querySelectorAll('.rk118 .msg');if(!ms.length||!('IntersectionObserver' in window))return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+ms.forEach(function(m){m.classList.add('is-wait')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var m=e.target;io.unobserve(m);
+m.classList.add('is-typing');setTimeout(function(){m.classList.remove('is-typing','is-wait')},550)})},{rootMargin:'0px 0px -18% 0px'});
+ms.forEach(function(m){io.observe(m)})})();</script>
+<!--ill-js--><script>(function(){var f=document.querySelectorAll('.rk118 .art-ill');if(!f.length)return;if(!('IntersectionObserver' in window)){f.forEach(function(e){e.classList.add('is-live')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})});f.forEach(function(e){io.observe(e)})})();</script><!--/ill-js-->
+<script>(function(){var b=document.querySelector(".rk118 .btn-move");if(!b)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){b.classList.add("tg-on");return}var t=null,on=false;function step(){on=!on;b.classList.toggle("tg-on",on);t=setTimeout(step,on?2600:900)}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(t===null){on=false;b.classList.remove("tg-on");t=setTimeout(step,500)}}else{clearTimeout(t);t=null}},{threshold:.6});o.observe(b)})();</script>
+</body>
+</html>
