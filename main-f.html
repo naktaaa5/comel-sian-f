@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comel — 진단하고, 설계하고, 구축합니다. 그리고 기록합니다.</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+<!-- 별도 시안 F — pin 970525788468455303 레퍼런스 (2026-12-23). 시작 화면 뒤~CO:KIT 앞(키워드 꼬리표 + 가운데 카드 + 문장)만 교체, CO:KIT 이하·헤더·하단·푸터는 시안 E(20번째 판) 그대로 -->
+<style>
+/* ---------- 전역: 1rem = 100vw/128 (데스크톱, 최소 9px) · 100vw/36 (모바일) ---------- */
+:root{
+  --m:12px;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --io:cubic-bezier(.65,0,.35,1);
+  --bg:#050505;
+  --fg:#ededed;
+  --gray:#8a8a8d;
+  --gray-2:#a3a3a6;
+  --dim:#6d6d70;
+  --lime:#DFF000;
+  --sans:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  /* 열 위치 (1305폭 실측 → rem) */
+  --col-2:32.47rem;   /* 331px */
+  --col-3:43.45rem;   /* 443px */
+  --col-r:75.03rem;   /* 765px */
+  --col-soc:85.04rem; /* 867px */
+}
+html{font-size:calc(100vw / 128)}
+@media (min-width:768px){html{font-size:max(9px, calc(100vw / 128))}}
+@media (max-width:767px){html{font-size:calc(100vw / 36)}}
+html{scrollbar-width:none;background:var(--bg)}
+html::-webkit-scrollbar{width:0}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:500;
+  font-synthesis:none;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+h1,h2,p{margin:0;padding:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+@keyframes blink{50%{opacity:0}}
+[data-blink]{animation:blink 1.1s steps(1) infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 줄 올라오기 (마스크 안에서 아래→위) */
+.rv{display:block;clip-path:inset(0 -.6em 0 -.6em);padding-bottom:.16em;margin-bottom:-.16em}
+.rv>span{display:block;transform:translateY(118%);transition:transform 1.25s var(--ease)}
+.in .rv>span,.rv.in>span{transform:none}
+
+/* ---------- 헤더 ---------- */
+/* 헤더 색: --hc(글자)·--hk(반대색). 라임 히어로 위에서는 어둡게, 검은 구간에서는 밝게 — 스크롤 진행도로 JS가 바꾼다 */
+.hdr{--hc:#fff;--hk:#050505;--pill:0;transition:color .35s;position:fixed;left:0;top:0;width:100%;height:0;z-index:50;font-size:1.0667rem;line-height:1;font-weight:500;letter-spacing:-.008em;color:var(--hc)}
+.hdr>*{position:absolute;top:24px}
+.hdr-nav{left:var(--m);display:flex;gap:.9rem;align-items:center}
+.hdr-link{display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+.hdr-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.32rem;height:1.18rem;padding:0 .22rem;background:var(--hc);color:var(--hk);transition:background-color .35s,color .35s;font-size:.88rem;font-weight:600;letter-spacing:0;line-height:1}
+.hdr-sq{display:inline-block;flex:none;width:.45rem;height:.6rem;background:currentColor;transform:scale(0);transform-origin:50% 50%;transition:transform .45s var(--ease)}
+@media (hover:hover){.hdr-link:hover .hdr-sq{transform:none}.hdr-soc a:hover{opacity:.5}}
+.hdr-logo{left:50%;top:15px;transform:translateX(-50%);display:block;perspective:240px}
+.hdr-word{display:block;font-weight:800;font-size:2.15rem;line-height:1;letter-spacing:-.045em;color:var(--hc);transition:color .35s;transform-origin:50% 60%;will-change:transform}
+.hdr-soc{right:calc(var(--m) + 7rem + 20px);display:flex;gap:.7rem}   /* 위치·시각 칸을 뺀 뒤: 왼쪽 메뉴 · 가운데 로고 · 오른쪽 「Instagram 구독하기」 한 묶음 */
+.hdr-soc a{transition:opacity .3s}
+/* 「구독하기」: 라임 히어로 위에서는 검정 알약(글자 흰색), 검은 구간에서는 원래 글자+사각형 — --pill(1→0)로 섞인다 */
+.hdr-cta{right:var(--m);display:flex;align-items:center;gap:.45rem;white-space:nowrap;color:#fff;
+  top:calc(24px - 13px * var(--pill));height:calc(1em + 26px * var(--pill));padding:0 calc(16px * var(--pill));border-radius:99px;background:rgba(11,11,10,var(--pill));transition:background-color .35s,top .35s var(--ease),height .35s var(--ease),padding .35s var(--ease)}
+.hdr-cta .sq{display:inline-block;width:.42rem;height:.66rem;background:currentColor}
+
+/* ---------- 프리로더 ---------- */
+/* 시작 화면 — 흰 면 + 어두운 워드마크. 워드마크가 사라진 뒤, 아래 가장자리가 큰 원호인 흰 면이 위로 빠져나간다 */
+.pre{position:fixed;inset:0;z-index:100;display:none;pointer-events:none;overflow:hidden}
+.js .pre{display:block}
+.pre.is-gone{display:none}
+.pre-sheet{position:absolute;left:-30vw;width:160vw;top:0;height:calc(100vh + 30vh);background:#f5f6f7;border-radius:0 0 50% 50% / 0 0 30vh 30vh;
+  transition:transform .63s cubic-bezier(.76,0,.24,1);will-change:transform}   /* 10판: 1.05s → .63s(60%) */
+.pre.is-up .pre-sheet{transform:translateY(calc(-100% - 2px))}
+.pre-word{position:absolute;left:50%;top:50vh;transform:translate(-50%,-50%);font-weight:800;font-size:4.2rem;line-height:1;letter-spacing:-.045em;color:#121212;transition:opacity .21s ease,filter .21s ease}   /* 10판: .35s → .21s */
+.pre.is-fade .pre-word{opacity:0;filter:blur(4px)}
+
+/* ---------- 히어로 F (pin 970525788468455303) ----------
+   어두운 바탕 + 흩어진 키워드 꼬리표(CO:KIT 제목·분류) + 가운데 흰 카드.
+   스크롤(고정 구간): 카드가 화면 전체로 커짐 → 흰 화면 가운데 문장, 꼬리표는 크기별로 다른 속도로 가운데로 모이며 옅어짐 →
+   둘째 문장 → CO:KIT 면이 아래에서 올라와 덮음. 위치·크기는 JS가 transform·opacity로만 바꾼다(스크롤 중 레이아웃 재계산 없음). */
+.hero-wrap{position:relative;height:660vh}   /* 21판: 635 → 660vh(「우리는…」 뒤 CO:KIT 25vh 늦춤) */
+.hero{position:sticky;top:0;height:100vh;min-height:30rem;overflow:hidden;background:#161616}
+.f-card{position:absolute;left:0;top:0;width:100px;height:100px;background:#f5f6f7;border-radius:2px;transform-origin:0 0;z-index:2;will-change:transform}
+.f-sq{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;z-index:2;box-sizing:border-box;border:1px solid #fff;background:transparent;will-change:transform}   /* 11판: 색 채움 없이 얇은 흰 테두리 */
+.f-cin{position:absolute;left:0;top:0;z-index:5;margin:0;font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:#0b0b0a;will-change:transform,opacity}
+.f-cin span,.f-hd span{display:block;width:max-content}
+.js .f-done .f-cin{transition:none}   /* 처음 나타난 뒤에는 스크롤 값만 따른다 */
+.f-ar{position:absolute;left:0;top:0;z-index:3;font-size:15px;line-height:1;color:#0b0b0a;will-change:transform,opacity}
+/* 꼬리표: 바깥(.tg)은 스크롤 이동·투명도, 안쪽(b)은 처음 톡톡 나타나는 모션 */
+.f-tags{position:absolute;inset:0;z-index:3}
+.f-tags.mg{z-index:4}   /* 낱말에 합쳐지는 꼬리표: 카피 글자 뒤(카피 층이 DOM에서 뒤라 위에 그려짐) */
+.f-blk{display:flex;flex-direction:column;align-items:flex-start}   /* 머리말 + 네 줄 = 한 덩어리, 가장 긴 줄 폭으로 가로 가운데 */
+.mw{position:relative;z-index:0}
+.mwb{position:absolute;left:-.06em;right:-.06em;top:calc(50% - .56em);height:1.12em;border-radius:2px;z-index:-1;visibility:hidden;pointer-events:none}   /* 낱말 뒤 바탕(레이아웃 불변) */
+.tg b i{display:inline-block;font-style:normal}
+.tg{position:absolute;left:0;top:0;will-change:transform,opacity}
+.tg b{display:block;white-space:nowrap;border-radius:2px;font-weight:600;color:#1a1a1a;letter-spacing:-.005em;line-height:1}
+.tg b{font-size:12px;padding:5px 7px}   /* 26판: 모든 꼬리표 한 크기(옛 가운데 단계 s2 값) */
+.tg.dk b{color:#ececec}
+.js .tg b,.js .f-card,.js .f-sq,.js .f-cin,.js .f-ar{opacity:0}
+.js .tg b{transform:scale(.86);transition:opacity .22s ease,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.js .f-in .tg b{opacity:1;transform:none}
+.js .f-card,.js .f-sq,.js .f-cin,.js .f-ar{transition:opacity .5s ease}
+.js .f-in .f-card,.js .f-in .f-sq,.js .f-in .f-cin,.js .f-in .f-ar{opacity:1}
+/* 문장 */
+.f-st{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--m);text-align:left;pointer-events:none;will-change:transform,opacity}
+.js .f-st{opacity:0}
+/* 머리말 자리: 카드 안 「COMEL / is」가 이 자리로 옮겨 온다(자리만 잡고 보이지 않음 — 움직임 줄이기에서만 보임). 카드 글자와 같은 서체·굵기·색·크기 */
+.f-hd{display:block;margin:0 0 22px;font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:#0b0b0a;visibility:hidden}
+
+.f-h{margin:0;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#0b0b0a;word-break:keep-all}
+.f-h .l{display:block;width:max-content;white-space:nowrap}
+.f-h .l.gap{margin-top:1.26em}   /* 2줄과 3줄 사이 빈 줄 하나 */
+.f-h .l2{display:inline-block}
+/* 기록 장면(12판): 흰 바탕 위 어두운 글자로 혼자 뜬다(9판 방식) */
+.f-s3 .f-h{position:relative;z-index:1}
+/* 20판 기록 장면: 문장 두 줄(카드 위) + 레퍼런스 영상 한 장 크기의 카드(4:5) 안에서만 달 목록이 흐른다.
+   카드 안 치수는 모두 카드 폭(--cw) 비율 — 낙타 캡처(632×791 카드) 실측: 행 .13W, 글자 .07W, 안쪽 여백 .02W, 모서리 .028W,
+   썸네일 폭 .187W·높이 .125W·간격 .019W, 작은 번호 .014W, 초점 행 윗선 .244H. 색: 카드 #ebebed, 접힌 글자 #9f9fa1(대비 2.22), 선 #dcdcde, 초점 행 윗선 #c4c3c6 */
+.f-rec{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden}
+.rhd{position:absolute;left:0;top:0;margin:0;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#0b0b0a;will-change:transform,opacity;opacity:0}
+.rhd span{display:block;width:max-content;white-space:nowrap}
+.rcard{position:absolute;left:0;top:0;width:var(--cw);height:var(--chh);background:#ebebed;border-radius:calc(var(--cw) * .028);overflow:hidden;will-change:transform,opacity;opacity:0;isolation:isolate}
+.rl{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rw{position:relative;margin:0;font-size:calc(var(--cw) * .07);font-weight:400;letter-spacing:-.01em;line-height:1;color:#9f9fa1;transition:color .1s linear}
+.rw::before{content:"";position:absolute;left:calc(var(--cw) * .02);right:calc(var(--cw) * .02);top:0;height:1px;background:#dcdcde}
+.rw.on::before{background:#c4c3c6}
+.rw .rlb{display:block;height:calc(var(--cw) * .13);line-height:calc(var(--cw) * .13);padding:0 calc(var(--cw) * .02);white-space:nowrap}
+.rw.on{color:#0b0b0a}
+.rw .rn{position:absolute;right:calc(var(--cw) * .02);top:calc(var(--cw) * .03);font-size:max(7px,calc(var(--cw) * .014));line-height:1;letter-spacing:0;font-weight:400}
+.rs{height:0;overflow:hidden;transition:height .1s linear}
+.rt{display:flex;gap:calc(var(--cw) * .019);padding-left:calc(var(--cw) * .02);width:max-content;will-change:transform}
+.th{flex:none;width:calc(var(--cw) * .187);margin:0}
+.th .tb{display:block;width:100%;height:calc(var(--cw) * .125);background:#dedfe1;overflow:hidden}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th img.x{visibility:hidden}
+.th figcaption{display:flex;justify-content:space-between;gap:3px;margin-top:calc(var(--cw) * .016);font-size:max(6px,calc(var(--cw) * .0105));line-height:1.1;font-weight:500;letter-spacing:.02em;color:#0b0b0a;white-space:nowrap;overflow:hidden}
+.th figcaption span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.th figcaption span:first-child{flex:none}
+.nolb .th figcaption span:last-child{display:none}   /* 카드가 작아 캡션이 넘치면 번호만 */
+.f-p2{margin:0;max-width:920px;text-wrap:balance;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#0b0b0a;word-break:keep-all}   /* 12판: 흰 바탕 위 어두운 글자(10판 값)로 되돌림 */
+.f-p2 b{font-weight:700}
+.f-p2 .l{display:block;width:max-content;white-space:nowrap}   /* 세 줄 고정 */
+
+/* ---------- 소개 ---------- */
+/* ---------- 다음 구간 제목 ---------- */
+.work-title{font-size:5.4rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:var(--fg)}
+
+
+/* ---------- 1. 코킷 모션 (main-d 포스터 격자 이식 — 값·render 식 그대로, 바탕만 #050505) ---------- */
+.work{position:relative;z-index:2;margin-top:-100vh;padding:30rem var(--m) 0;background:var(--bg);border-radius:28px 28px 0 0}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;padding:0 calc(var(--pw-edge,12px) - var(--m))}
+.small-link{display:inline-flex;align-items:center;gap:.45rem;font-size:1.0667rem;line-height:1;font-weight:500;letter-spacing:-.008em;color:#fff;white-space:nowrap;transition:color .3s}
+.small-link .sq,.sqm{display:inline-block;flex:none;width:.42rem;height:.66rem;background:currentColor}
+@media (hover:hover){.small-link:hover{color:var(--lime)}}
+.work-head .small-link{margin-bottom:.5rem}
+.pw{--f-sans:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,sans-serif;--f-mono:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,sans-serif;scroll-margin-top:0}
+.pw__frame{margin:4.4rem 0 0}
+.pw-stage{position:relative;overflow:hidden;background:var(--bg);--u:1px;contain:strict;font-family:var(--f-sans);line-height:normal;letter-spacing:normal}
+.pw-col{position:absolute;top:0;left:0;width:calc(420*var(--u));will-change:transform}
+.pw-col[hidden]{display:none}
+.pw-card{position:absolute;left:0;width:calc(420*var(--u));height:calc(595*var(--u));overflow:hidden}
+.pw-card:focus-visible{outline-offset:-4px}
+.pw-card.pw-photo{background-color:#1b1a17;background-size:cover;background-position:center}
+/* 표지 위 번호·제목 */
+.pw-ov{position:absolute;left:0;right:0;bottom:0;height:62%;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(10*var(--u));
+  padding:0 calc(28*var(--u)) calc(34*var(--u));
+  background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,.55) 45%,rgba(5,5,5,.86) 100%);color:#fff}
+.pw-no{font-family:var(--f-mono);font-weight:600;font-size:calc(var(--pw-nf,16)*var(--u));letter-spacing:.06em;line-height:1;opacity:.8}
+.pw-tt{font-weight:700;font-size:calc(var(--pw-tf,36)*var(--u));line-height:1.24;letter-spacing:-.04em;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 위아래 흐림: 흐림 띠(가장자리로 갈수록 강해지게 mask) + 그 위에 배경색 그라데이션 */
+.pw-blur,.pw-shade{position:absolute;left:0;right:0;height:16%;pointer-events:none}
+.pw-blur{z-index:2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pw-blur--t{top:0;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.pw-blur--b{bottom:0;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.pw-shade{z-index:3}
+.pw-shade--t{top:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,.72) 35%,rgba(5,5,5,0) 100%)}
+.pw-shade--b{bottom:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(5,5,5,.72) 35%,rgba(5,5,5,0) 100%)}
+
+/* 글자 카드 */
+.pw-card.pw-letter{background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
+.pw-card.pw-letter span{font-weight:700;font-size:calc(412*var(--u));line-height:1;
+  transform:translateY(calc(-1*var(--u)));white-space:nowrap}
+
+/* 빨간 포스터 */
+.pw-card.pw-red{background:#e60000;color:#fff}
+.pw-red .pw-mark{position:absolute;right:calc(22*var(--u));top:calc(20*var(--u));
+  font-size:calc(26*var(--u));font-style:italic;font-weight:500;letter-spacing:-.01em}
+.pw-red .pw-row{position:absolute;left:0;right:0;height:calc(117*var(--u));
+  border-top:calc(1*var(--u)) solid rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:calc(22*var(--u));
+  font-weight:800;font-size:calc(104*var(--u));letter-spacing:-.04em;white-space:nowrap;line-height:1}
+.pw-red .pw-row i{display:inline-block;width:calc(210*var(--u));height:calc(9*var(--u));background:#fff;
+  margin-left:calc(22*var(--u));transform:translateY(calc(34*var(--u)))}
+.pw-red .pw-tiny{position:absolute;left:calc(276*var(--u));top:calc(252*var(--u));
+  font-size:calc(9*var(--u));letter-spacing:.04em;text-align:center;line-height:2.1}
+
+/* 로고 카드 */
+.pw-card.pw-logo{background:#141414;color:#fff}
+.pw-logo .pw-mk{position:absolute;left:0;right:0;top:calc(262*var(--u));height:calc(72*var(--u));}
+.pw-logo .pw-mk b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-style:italic;font-size:calc(58*var(--u));letter-spacing:-.03em;line-height:1;
+  will-change:transform,clip-path}
+
+/* 타이핑 포스터 */
+.pw-card.pw-type{background:#000;color:#fff;font-weight:500;font-size:calc(37*var(--u));line-height:1.08;
+  letter-spacing:-.01em}
+.pw-type div{position:absolute;white-space:nowrap}
+.pw-type .pw-t1{left:calc(25*var(--u));top:calc(40*var(--u))}
+.pw-type .pw-acc{left:calc(25*var(--u));top:calc(160*var(--u))}
+.pw-type .pw-arr{left:calc(240*var(--u));top:calc(160*var(--u))}
+.pw-type .pw-mid{left:calc(25*var(--u));top:calc(262*var(--u))}
+.pw-type .pw-tiny{left:calc(140*var(--u));top:calc(397*var(--u));font-size:calc(8*var(--u));
+  letter-spacing:.03em;opacity:.85}
+.pw-type .pw-tiny2{left:calc(140*var(--u));top:calc(550*var(--u));font-size:calc(8*var(--u));
+  letter-spacing:.03em;line-height:1.3;opacity:.85}
+.pw-type .pw-bl{left:calc(75*var(--u));top:calc(468*var(--u))}
+.pw-type .pw-br{right:calc(-58*var(--u));top:calc(505*var(--u));text-align:right}
+
+/* 선 카드 */
+.pw-card.pw-lines{background:#f8f8f8}
+.pw-lines svg{position:absolute;inset:0;width:100%;height:100%}
+.pw-lines .pw-cap{position:absolute;left:0;right:0;top:calc(530*var(--u));text-align:center;
+  font-size:calc(8*var(--u));letter-spacing:.05em;color:#111}
+
+/* 고정 라벨: 흰 글자를 차이 합성으로 얹는다(흰 카드 위 검정, 검은 카드 위 흰색, 빨강 위 청록). */
+.pw-lab{position:absolute;z-index:4;color:#fff;mix-blend-mode:difference;font-weight:500;line-height:1;
+  font-size:calc(16.5*var(--u));letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.pw-lab.pw-brand{left:calc(56*var(--u));top:calc(52*var(--u));font-size:calc(30*var(--u));
+  font-weight:700;letter-spacing:.01em}
+.pw-lab.pw-tr{right:calc(56*var(--u));top:calc(58*var(--u))}
+.pw-lab.pw-bl{left:calc(56*var(--u));bottom:calc(58*var(--u))}
+.pw-lab.pw-bc{left:50%;transform:translateX(-50%);bottom:calc(58*var(--u))}
+.pw-lab.pw-br{right:calc(56*var(--u));bottom:calc(58*var(--u))}
+
+/* ---------- 2. 문장 한 장면 (22판) ----------
+   위쪽 문장(「우리는…」)과 같은 글자: 42px/21px·500·자간 -.025em·줄높이 1.26, 왼쪽 정렬·덩어리 가로 가운데. 어두운 바탕이라 #ededed.
+   화면 가운데에 붙어 약 30vh 머문다(구간 높이 130vh, 무대 100vh sticky). 아래에서 14px 올라오며 나타나고, 떠날 때 위로 물러나며 옅어진다 */
+.another{position:relative;height:175vh;margin-bottom:-34vh}   /* 30판: 화면 가운데에 머무는 구간 30vh → 75vh */
+.rsn-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 var(--m)}
+.rsn{margin:0;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#ededed;will-change:transform,opacity}
+.rsn span{display:block;width:max-content;white-space:nowrap}
+.rsn > span{height:1.26em}   /* 28판 보정: 잡음 글자(모노)가 섞여도 줄 높이 고정 */
+.js .rsn{opacity:0}
+/* 23판: 디코드 다시 적용(21판 방식) — 글자마다 어두운 자리 → 회색 잡음 글자(모노) → 제 글자. 글자 폭은 제 글자 폭으로 고정해 줄 폭이 흔들리지 않는다 */
+.rsn .lm-c{display:inline-block;text-align:center;transition:color .25s}
+.js .rsn .lm-c{color:#6d6d70}   /* 30판: 아직 안 풀린 글자도 어두운 제 글자로 읽힘 */
+.js .rsn .lm-c.is-s{color:#8a8a8d;font-family:var(--mono);font-weight:400;font-size:.82rem;letter-spacing:0}   /* 30판: 예전 시안 잡음 글자(.82rem·400), 색만 조금 올림 */
+.js .rsn .lm-c.is-d{color:inherit}
+
+/* ---------- 3. comel / comel works. ---------- */
+.duo{position:relative;overflow-x:clip;height:100vh;min-height:36rem;display:flex;align-items:center;padding:0 var(--pw-edge,12px);margin-top:12rem}
+.duo-row{position:relative;width:100%;display:flex;align-items:baseline;justify-content:center;gap:.62em;font-size:9rem}
+.duo-big{display:block;font-size:9rem;line-height:1;font-weight:700;letter-spacing:-.045em;color:var(--fg);white-space:nowrap;transition:color .3s}
+a.duo-big:focus-visible{outline-offset:6px}
+@media (hover:hover){a.duo-big:hover{color:var(--lime)}}
+/* 가운데 「그리고」: 두 낱말보다 작고 흐린 글자, 기준선 맞춤 */
+.duo-mid{margin:0;display:inline-flex;align-items:center;gap:.45rem;font-size:1.0667rem;line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--dim);white-space:nowrap}   /* 23판: 헤더 「구독하기」와 같은 글자 크기 + 같은 깜빡이는 네모 */
+.duo-mid .sq{display:inline-block;width:.42rem;height:.66rem;background:currentColor}
+.js .duo-l,.js .duo-r{opacity:0;transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+.js .duo-l{transform:translateX(-4rem)}
+.js .duo-r{transform:translateX(4rem)}
+.js .duo-mid{opacity:0;transition:opacity .9s .35s}
+.js .duo.in .duo-l,.js .duo.in .duo-r{opacity:1;transform:none}
+.js .duo.in .duo-mid{opacity:1}
+
+/* ---------- 5. 푸터 ---------- */
+.ft{position:relative;margin-top:6rem;padding:0 var(--m);overflow:hidden}
+.ft-cols{position:relative;height:8rem;font-size:1.0667rem;line-height:1.55;font-weight:500;letter-spacing:-.008em}
+.ft-cols ul{list-style:none;margin:0;padding:0;position:absolute;top:0}
+.ft-cols a{display:inline-flex;align-items:center;gap:.45rem;transition:opacity .3s}
+@media (hover:hover){.ft-cols a:hover{opacity:.5}}
+.ft-c1{left:0}
+.ft-c2{left:calc(var(--col-2) - var(--m))}
+.ft-c3{left:calc(var(--col-r) - var(--m))}
+.ft-mark{display:block;margin:3.2rem 0 0;font-size:46rem;line-height:.76;font-weight:800;letter-spacing:-.05em;color:var(--fg);white-space:nowrap;text-align:left}
+.js .ft-cols{opacity:0;transform:translateY(1rem);transition:opacity .9s,transform .9s var(--ease)}
+.js .ft.in .ft-cols{opacity:1;transform:none}
+
+
+/* ---------- 5. 하단 구간 (abdulsamad 하단 배치, 색만 뒤집음) ---------- */
+.end-old .end{display:none}
+html:not(.end-old) .next{display:none}
+/* 29판 끝 구간: 문장만 또렷하게, 히어로 꼬리표들이 한 줄로 줄줄이 따라다니다(레퍼런스 핀 970525788468455303 뒷부분) 문장 아래에 모여 라임 버튼이 된다. 고정 무대 100vh, 구간 220vh */
+.end{position:relative;height:220vh;margin-top:-25vh;margin-bottom:calc(18rem - 50vh + 120px)}
+.end-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.etags{position:absolute;inset:0;z-index:5;pointer-events:none}   /* 행렬은 문장 글자 층 위(문장을 지날 때 가리지 않게 경로는 여백으로) */
+.etags .tg{will-change:transform}
+.etags .tg b,.emg .tg b{opacity:1;transform:none;transition:none}
+.emg .tg{transition:opacity .25s}
+.emg{position:absolute;inset:0;z-index:3;pointer-events:none}
+.etext{position:absolute;inset:0;z-index:4;pointer-events:none}
+.einner{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+.eh{margin:0;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#ededed;will-change:transform,opacity}
+.eh>span{display:block;white-space:nowrap}
+.eh .el2{margin-top:1.26em}
+.ew{position:relative;z-index:0;transition:color .2s}
+.ewb{position:absolute;left:-.06em;right:-.06em;top:calc(50% - .56em);height:1.12em;border-radius:2px;z-index:-1;visibility:hidden}
+.ew.on{color:#0b0b0a}
+.ew.on .ewb{visibility:visible}
+.end .einner .ebtn{margin-top:50px;align-self:flex-end}
+.end .ebtn{visibility:hidden}   /* 30판: 문장 아래 오른쪽(문장 오른끝에 맞춤), 위 간격 PC 50px·모바일 28px. 행렬이 모여 합쳐진 뒤에 나타남(JS) */
+.end .ebtn.show{visibility:visible}
+.end .ebtn .bt{display:inline-flex;align-items:center;gap:.42em;white-space:nowrap}
+.next{overflow-x:clip;padding:24rem var(--m) 18rem;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;justify-items:start;text-align:left}   /* 24판: 왼쪽 정렬, 덩어리 가로 가운데(위 문장들과 같은 규칙) */
+.next-title{margin:0;font-size:42px;line-height:1.26;font-weight:500;letter-spacing:-.025em;color:#ededed;word-break:keep-all}   /* 24판: 위 문장과 같은 글자 */
+/* 25판: 위 한 줄은 왼쪽, 빈 줄 하나(히어로 첫 카피와 같은 간격), 아래 두 줄은 오른쪽 — 문장 폭을 가장 긴 줄보다 --ctaoff만큼 넓게 잡아 위아래가 어긋나 보이게 */
+.nt1{white-space:nowrap}
+.nt2{text-align:right;margin-top:1.26em}
+.nt2>span{white-space:nowrap}
+/* 형광펜 띠: 숫자 전체 높이 — 숫자 전체가 #0b0b0a */
+.nt1{display:block}
+.nt2{display:block}
+.nt2>span{display:block}
+.js .nt1,.js .nt2>span{opacity:0}   /* 23판: 스크롤로 줄마다 등장(Cta). 27판: 버튼은 불투명도 1 그대로 화면 밖에서 떠 온다 */
+/* 24판: 「33,000명」 — 히어로 낱말 바탕과 같은 라임 상자(모서리 2px). 스크롤에 따라 왼쪽에서 오른쪽으로 채워지고(--mk 0→1),
+   채워진 자리의 글자만 어두운 색이 된다(글자색을 같은 경계의 그라데이션으로 칠함) */
+.mark{position:relative;z-index:0;--mk:0}
+.mk-in{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(to right,#0b0b0a calc(var(--mk) * 100%),#ededed calc(var(--mk) * 100%))}
+.mark::before{content:"";position:absolute;left:-.06em;right:-.06em;top:calc(50% - .56em);height:1.12em;border-radius:2px;background:#DFF000;z-index:-1;
+  clip-path:inset(0 calc((1 - var(--mk)) * 100%) 0 0)}
+.mark-t{display:inline-grid;font-variant-numeric:tabular-nums}
+.mark-t>span{grid-area:1/1;text-align:right}
+.mt-g{visibility:hidden}   /* 최종 숫자 폭만큼 자리를 잡는 유령 — 카운트업 중에도 띠 폭이 출렁이지 않고, 그보다 넓어지지도 않는다 */
+/* 26판: 버튼은 히어로 꼬리표와 같은 모양 규칙 — 납작한 라임 면, 모서리 2px, 굵기 600·자간 -.005em, 안쪽 여백 꼬리표 비율(.42em .58em),
+   어두운 글자, 테두리·그림자 없음. 꼬리표(12px)보다 한 단계 큰 23px(높이 약 42px). 모바일 17px. 화살표는 얇게. 위치는 아래 덩어리 오른끝 */
+.next .btn-move,.end .btn-move{position:relative;margin-top:0;justify-self:end;height:auto;padding:.42em .58em;border-radius:2px;background:#DFF000;color:#0b0b0a;font-size:15px;line-height:1;font-weight:600;letter-spacing:-.005em;gap:.42em;box-shadow:none;will-change:transform}   /* 27판: 꼬리표 큰 단계 값(PC 15px·모바일 13px) */
+.next .btn-move::after,.end .btn-move::after{content:"";position:absolute;left:-6px;right:-6px;top:calc(50% - 22px);bottom:calc(50% - 22px)}   /* 누르는 영역: 보이는 면보다 넓게, 높이 44px */
+@keyframes arnudge{50%{transform:translateX(.3em)}}
+.next .btn-move.nudge .ar,.end .btn-move.nudge .ar{animation:arnudge .26s ease}
+@media (hover:hover){.next .btn-move:hover .ar,.end .btn-move:hover .ar{animation:arnudge .26s ease}}
+.next .btn-circ,.end .btn-circ{width:auto;height:auto;border-radius:0;background:transparent;color:inherit}
+.next .btn-circ .ar,.end .btn-circ .ar{width:.78em;height:.78em}
+.next .btn-circ .ar path,.end .btn-circ .ar path{stroke-width:1.15}
+
+.btn-move{display:inline-flex;align-items:center;gap:12px;height:46px;margin-top:84px;padding:0 6px 0 20px;border-radius:99px;background:var(--lime);color:#0b0b0a;
+  font-size:14px;line-height:1;font-weight:500;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 22px 44px -14px rgba(223,240,0,.28);transition:transform .4s var(--ease),box-shadow .4s}
+.btn-circ{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0b0b0a;color:var(--lime);font-size:15px;letter-spacing:0}
+@media (hover:hover){.btn-move:hover{transform:translateY(-2px);box-shadow:0 26px 50px -14px rgba(223,240,0,.36)}}
+.next-rule{display:block;height:1px;margin:0 var(--m);border:0;background:#1c1c1c}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:767px){
+  .hdr-nav,.hdr-soc{display:none}
+  .hdr-word{font-size:2.3rem}
+  .hdr-cta{font-size:1.15rem}
+  .hero{height:100svh}
+  .f-h,.f-p2{font-size:21px;line-height:1.36}
+  .rhd{font-size:21px;line-height:1.36}
+  .f-hd{margin-bottom:16px}
+  .f-cin,.f-hd{font-size:15px}
+  .f-h .l.gap{margin-top:1.36em}
+  .f-sq{width:12px;height:12px;margin:-6px 0 0 -6px}
+  .tg b{font-size:11px;padding:4px 7px}
+  .work{border-radius:22px 22px 0 0}
+  .work{padding-top:9rem}
+  .work-title{font-size:4.2rem}
+  .work-head .small-link{font-size:1.15rem}
+  .pw-lab.pw-brand,.pw-lab.pw-tr{display:none}
+  .pw__frame{margin-top:2.4rem}
+  .rsn{font-size:21px;line-height:1.36}
+  .rsn > span{height:1.36em}
+  .eh{font-size:21px;line-height:1.36}
+  .end .einner .ebtn{margin-top:28px}
+  .eh .el2{margin-top:1.36em}
+  .end{margin-top:-10vh;margin-bottom:calc(10rem - 50vh + 75px)}   /* 모바일: 버튼~푸터 간격을 27판(약 150px)과 맞춤 */
+   /* 모바일 「우리는…」과 같은 줄높이 */
+  .another{margin-bottom:-14vh}
+  .duo{height:auto;min-height:0;padding:16rem var(--pw-edge,12px) 4rem;margin-top:0}
+  .duo-row{flex-direction:column;align-items:flex-start;gap:2.4rem;font-size:1rem}
+  .duo-big{font-size:5.6rem}
+  .duo-r{align-self:flex-end}
+  .duo-mid{align-self:center;font-size:1.15rem;transform:translateX(12vw)}   /* 23판: 모바일은 가운데에서 화면 폭의 12%만큼 오른쪽으로 */
+  .ft{margin-top:4rem}
+  .next{padding:60vh var(--m) 10rem}   /* 22판: 「진단하고…」 구간이 빠져 위 여백을 늘림(duo 다음 33,000 문장까지 화면 높이의 약 .65배) */
+  .next-title{font-size:21px;line-height:1.36}   /* 24판: 모바일 위 문장과 같은 값 */
+  .nt2{margin-top:1.36em}
+  .btn-move{margin-top:44px}
+  .next .btn-move,.end .btn-move{font-size:13px}
+  .ft-cols{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;font-size:1.15rem}
+  .ft-cols ul{position:static}
+  .js .ft-cols{opacity:1;transform:none;transition:none}
+}
+@media (max-width:640px){
+  .pw-stage{--pw-tf:50;--pw-nf:24}
+  .pw-lab{font-size:max(10px,calc(16.5*var(--u)))}
+  .pw-lab.pw-brand{font-size:max(15px,calc(30*var(--u)))}
+}
+@media (prefers-reduced-motion:reduce){
+  /* 움직임 줄이기: 흰 화면에 꼬리표와 첫 문장이 정지, 둘째 문장은 그 아래 흰 면에 */
+  .hero-wrap{height:auto}
+  .hero{position:relative;height:auto;background:#f5f6f7}
+  .f-scene{position:relative;height:100vh}
+  .f-card,.f-sq,.f-cin,.f-ar{display:none}
+  .f-hd{visibility:visible}
+  .js .f-st{opacity:1}
+  .f-st.f-s2{position:relative;padding:16vh var(--m)}
+  .f-rec{position:relative;inset:auto;height:100vh;visibility:visible}
+  .rhd,.rcard{opacity:1}
+  .work{margin-top:0}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv>span{transform:none}
+  .js .duo-l,.js .duo-r,.js .duo-mid,.js .ft-cols{opacity:1;transform:none}
+  .js .rsn{opacity:1}
+  .js .nt1,.js .nt2>span{opacity:1}
+  .end .ebtn{visibility:visible}
+  .etags{display:none}
+  .next .btn-move.nudge .ar,.next .btn-move:hover .ar{animation:none}
+  .mark{--mk:1}
+  .js .rsn .lm-c{color:inherit}
+}
+</style>
+</head>
+<body>
+<script>
+document.documentElement.classList.add('js');
+document.documentElement.classList.add('hero-dark');   /* 히어로는 검은 바탕 */
+(function(){var q=location.search;if(/[?&]nopre\b/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-pre');})();
+</script>
+<style>.no-pre .pre{display:none!important}</style>
+
+<div class="pre" aria-hidden="true"><div class="pre-sheet"></div><span class="pre-word">comel</span></div>
+
+<header class="hdr">
+  <nav class="hdr-nav" aria-label="주 메뉴">
+    <a class="hdr-link" href="https://refeeel.com/REcontent"><i class="hdr-sq" aria-hidden="true"></i>CO:KIT <span class="hdr-badge" data-max-n>117</span></a>
+    <a class="hdr-link" href="https://refeeel.com/about"><i class="hdr-sq" aria-hidden="true"></i>코멜이란?</a>
+    <a class="hdr-link" href="#"><i class="hdr-sq" aria-hidden="true"></i>무료 인사이트</a>
+  </nav>
+  <a class="hdr-logo" href="#top" aria-label="comel 처음으로"><span class="hdr-word">comel</span></a>
+  <div class="hdr-soc"><a href="#">Instagram</a></div>
+  <a class="hdr-cta" href="https://refeeel.com/shop_view?idx=8">구독하기 <i class="sq" data-blink aria-hidden="true"></i></a>
+</header>
+
+<main>
+  <div class="hero-wrap" id="top">
+  <section class="hero" aria-label="코멜">
+    <div class="f-scene">
+      <i class="f-card" aria-hidden="true"></i>
+      <i class="f-sq" aria-hidden="true"></i><i class="f-sq" aria-hidden="true"></i><i class="f-sq" aria-hidden="true"></i><i class="f-sq" aria-hidden="true"></i>
+      <p class="f-cin" aria-hidden="true"><span>COMEL</span><span>is</span></p>
+      <span class="f-ar" aria-hidden="true">↓</span>
+      <div class="f-tags" aria-hidden="true"></div>
+      <div class="f-tags mg" aria-hidden="true"></div>
+      <div class="f-st f-s1">
+        <div class="f-blk">
+        <p class="f-hd" aria-hidden="true"><span>COMEL</span><span>is</span></p>
+        <h1 class="f-h"><span class="l">당신의 성장을 가로막는</span> <span class="l"><span class="mw"><i class="mwb" aria-hidden="true"></i>문제를 진단</span>하고</span> <span class="l gap">브랜드와 상품, 마케팅,</span> <span class="l">퍼널 구조를 <span class="mw"><i class="mwb" aria-hidden="true"></i>설계</span>하고 <span class="mw"><i class="mwb" aria-hidden="true"></i>구축</span>합니다.</span></h1>
+        </div>
+      </div>
+    </div>
+    <div class="f-s3 f-rec">
+      <p class="rhd"><span>그리고 그 모든 과정을</span><span>여기에 기록합니다</span></p>
+      <div class="rcard" aria-hidden="true"><div class="rl"></div></div>
+    </div>
+    <div class="f-st f-s2" id="about-scene">
+      <p class="f-p2"><span class="l">우리는 <b>작은 회사들</b>이</span> <span class="l">겪는 수많은 <b>시행착오</b>를</span> <span class="l">줄이고 싶었습니다</span></p>
+    </div>
+  </section>
+  </div>
+
+  <section class="work pw" id="kits" aria-label="CO:KIT">
+    <div class="work-head">
+      <h2 class="work-title" data-rv><span class="rv"><span>CO:KIT</span></span></h2>
+      <a class="small-link" href="https://refeeel.com/REcontent">전체 보기 <i class="sq" aria-hidden="true"></i></a>
+    </div>
+    <div class="pw__frame">
+      <div class="pw-stage" id="pwStage">
+        <div class="pw-col"></div>
+        <div class="pw-col"></div>
+        <div class="pw-col"></div>
+        <div class="pw-col"></div>
+        <i class="pw-blur pw-blur--t" aria-hidden="true"></i>
+        <i class="pw-blur pw-blur--b" aria-hidden="true"></i>
+        <i class="pw-shade pw-shade--t" aria-hidden="true"></i>
+        <i class="pw-shade pw-shade--b" aria-hidden="true"></i>
+        <div class="pw-lab pw-brand" aria-hidden="true">comel</div>
+        <div class="pw-lab pw-tr" aria-hidden="true">CO:KIT 1—<span data-max-n>117</span></div>
+        <div class="pw-lab pw-bl" aria-hidden="true">CO:KIT</div>
+        <div class="pw-lab pw-bc" aria-hidden="true">WEEKLY</div>
+        <div class="pw-lab pw-br" aria-hidden="true">ARCHIVE</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="another" aria-label="사업마다 성장하지 못하는 이유는 당연히 각자가 다릅니다">
+    <div class="rsn-stage"><p class="rsn" aria-hidden="true"><span>사업마다 성장하지 못하는 이유는</span><span>당연히 각자가 다릅니다</span></p></div>
+  </section>
+
+  <section class="duo" aria-label="comel 그리고 comel works.">
+    <div class="duo-row">
+      <p class="duo-big duo-l">comel</p>
+      <span class="duo-mid">그리고 <i class="sq" data-blink aria-hidden="true"></i></span>
+      <a class="duo-big duo-r" href="#" data-todo="comelworks-url">comel works.</a>
+    </div>
+  </section>
+
+  <section class="next" aria-label="CO:KIT 구독">
+    <h2 class="next-title" aria-label="매월 33,000명의 사람들이 다양한 사업자들의 상황과 문제, 해결 방식을 읽고 있습니다."><span class="nt1" aria-hidden="true">매월 <span class="mark"><span class="mk-in"><span class="mark-t" data-count="33000"><span class="mt-g">33,000</span><span class="mt-v">33,000</span></span>명</span></span>의 사람들이</span> <span class="nt2" aria-hidden="true"><span>다양한 사업자들의 상황과</span> <span>문제, 해결 방식을 읽고 있습니다.</span></span></h2>
+    <a class="btn-move" href="https://refeeel.com/shop_view?idx=8">코킷 구독하기 <span class="btn-circ" aria-hidden="true"><svg class="ar" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h11.5M9.2 3.6 13.6 8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  </section>
+  <section class="end" aria-label="매월 33,000명의 사람들이 다양한 사업자들의 상황과 문제, 해결 방식을 읽고 있습니다.">
+    <div class="end-stage">
+      <div class="etags" aria-hidden="true"></div>
+      <div class="emg" aria-hidden="true"></div>
+      <div class="etext"><div class="einner">
+        <p class="eh" aria-hidden="true"><span class="el1">매월 <span class="ew"><i class="ewb"></i>33,000명</span>의 사람들이</span><span class="el2">다양한 사업자들의 상황과</span><span class="el3">문제, 해결 방식을 읽고 있습니다.</span></p>
+        <a class="btn-move ebtn" href="https://refeeel.com/shop_view?idx=8"><span class="bt">코킷 구독하기 <span class="btn-circ" aria-hidden="true"><svg class="ar" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h11.5M9.2 3.6 13.6 8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a>
+      </div></div>
+    </div>
+  </section>
+  <hr class="next-rule">
+</main>
+
+<footer class="ft">
+  <div class="ft-cols">
+    <ul class="ft-c1">
+      <li><a href="https://refeeel.com/REcontent">CO:KIT</a></li>
+      <li><a href="https://refeeel.com/about">코멜이란?</a></li>
+      <li><a href="https://refeeel.com/REcontent#free">무료 인사이트</a></li>
+      <li><a href="https://refeeel.com/faq">FAQ</a></li>
+      <li><a href="https://refeeel.com/shop_view?idx=8">구독하기 <i class="sqm" aria-hidden="true"></i></a></li>
+    </ul>
+    <ul class="ft-c2">
+      <li><a href="https://refeeel.com/counsel">1:1 컨설팅</a></li>
+      <li><a href="https://refeeel.com/216">브랜딩 시리즈</a></li>
+      <li><a href="#" data-todo="comelworks-url">COMEL works. <i class="sqm" aria-hidden="true"></i></a></li>
+    </ul>
+    <ul class="ft-c3">
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </div>
+  <p class="ft-mark" aria-label="comel"><span aria-hidden="true">comel</span></p>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = document, H = D.documentElement;
+  var $ = function (s, r) { return (r || D).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.min(b == null ? 1 : b, Math.max(a == null ? 0 : a, v)); };
+  var easeIO = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var END_MODE = /[?&]end=old\b/.test(location.search) ? 'old' : 'a';   /* 29판: 기본 = 꼬리표 행렬이 버튼이 됨, ?end=old = 27판 비교용 */
+  document.documentElement.classList.add('end-' + END_MODE);
+  var NOPRE = H.classList.contains('no-pre');
+  var mob = function () { return innerWidth < 768; };
+  /* 8×8 베이어 행렬 — 0..63 */
+  var BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+  var bayer = function (x, y) { return (BAYER[(y & 7) * 8 + (x & 7)] + .5) / 64; };
+
+  /* ---------- 데이터: CO:KIT 최신 회차 ---------- */
+  try {
+    var eps = window.EPISODES || [], maxN = 0;
+    for (var e = 0; e < eps.length; e++) if (+eps[e].n > maxN) maxN = +eps[e].n;
+    if (maxN) $$('[data-max-n]').forEach(function (el) { el.textContent = maxN; });
+  } catch (err) {}
+
+  /* ---------- 줄 올라오기: [data-rv] ---------- */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin: '0px 0px -12% 0px'});
+  $$('[data-rv]').forEach(function (el) { io.observe(el); });
+
+  var hero = $('.hero'), heroWrap = $('.hero-wrap');
+  var DARKV = false, hdr = $('.hdr');
+  /* ======================================================================
+     히어로 F — 꼬리표 내용은 아래 TAGS_PC·TAGS_MO 배열(「타겟이 겪는 문제」 키워드). 장식이라 링크·낭독 없음.
+     배치: 폭마다 정해진 씨앗으로 「가장 멀리 떨어진 후보」를 골라 흩는다(겹침 없음, 가운데 카드·문장 자리와 헤더 줄은 비움).
+     스크롤: 고정 구간 진행도 P를 CO:KIT 면이 올라오기 시작하는 지점이 0.8이 되게 q로 바꿔 쓴다.
+       q 0~.25 카드가 화면 전체로 · .2~.6 첫 문장, 꼬리표가 크기별 다른 속도로 가운데로 모이며 옅어짐 · .6~.8 둘째 문장 · .8~ CO:KIT 면.
+     ====================================================================== */
+  var F = (function () {
+    var scene = $('.f-scene'), box = $('.f-tags'), box2 = $('.f-tags.mg'), mws = $$('.f-s1 .mw'), card = $('.f-card'), sqs = $$('.f-sq'), cin = $('.f-cin'), ar = $('.f-ar');
+    var s1 = $('.f-s1'), s2 = $('.f-s2'), s3 = $('.f-s3'), work = $('.work');
+    var BRAND = /[?&]tag=brand\b/.test(location.search);
+    /* 18판 기록 목록 → 20판 카드: 코킷 발행 달(최신부터 12개 달, 발행 없는 달은 건너뜀), 행 글은 영어 달 이름. data.js는 읽기만 */
+    var rl = $('.rl', s3), rhd = $('.rhd', s3), rcard = $('.rcard', s3), RM = [], R = {rh: 0, F: 0, E: 0, cw: 0, open: -2, x: 0, t: 0};
+    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    (function () {
+      var by = {};
+      (window.EPISODES || []).forEach(function (e) { if (typeof e.n !== 'number' || !/^\d{4}-\d{2}/.test(e.d || '')) return; var k = e.d.slice(0, 7); (by[k] = by[k] || []).push(e); });
+      Object.keys(by).sort().reverse().slice(0, 12).forEach(function (k) {
+        var y = k.slice(0, 4), mo = k.slice(5, 7), eps = by[k].sort(function (a, b) { return a.n - b.n; });
+        var row = D.createElement('div'); row.className = 'rw rm';
+        var lb = D.createElement('span'); lb.className = 'rlb'; lb.textContent = MON[+mo - 1];
+        var no = D.createElement('span'); no.className = 'rn'; no.textContent = '(' + mo + '/' + y.slice(2) + ')';
+        var rs = D.createElement('div'); rs.className = 'rs'; var rt = D.createElement('div'); rt.className = 'rt';
+        eps.forEach(function (e) {
+          var f = D.createElement('figure'); f.className = 'th';
+          var tb = D.createElement('span'); tb.className = 'tb';
+          if (e.img) { var im = D.createElement('img'); im.loading = RM.length < 6 ? 'eager' : 'lazy';   /* 21판: 차례로 펼쳐질 6개 달은 미리 불러와 펼칠 때 빈 칸이 없게 */ im.decoding = 'async'; im.alt = ''; im.onerror = function () { im.classList.add('x'); }; im.src = e.img; tb.appendChild(im); }
+          var cap = D.createElement('figcaption'), c1 = D.createElement('span'), c2 = D.createElement('span');
+          c1.textContent = 'NO.' + e.n; c2.textContent = e.lb || ''; cap.appendChild(c1); cap.appendChild(c2);
+          f.appendChild(tb); f.appendChild(cap); rt.appendChild(f);
+        });
+        rs.appendChild(rt); row.appendChild(lb); row.appendChild(no); row.appendChild(rs); rl.appendChild(row);
+        RM.push({el: row, rs: rs, rt: rt, k: k, n: eps.length});
+      });
+    })();
+    var REC_OPEN = 6;   /* 차례로 펼쳐지는 달 수(December → July) */
+    /* 배치: 헤더 아래 ~ 화면 아래 여백 사이에 「문장 두 줄 + 한 줄 간격 + 카드」 한 덩어리를 세로 가운데. 카드는 가로 가운데, 문장 왼끝 = 카드 왼끝 */
+    /* 21판 배치: 문장이 주인공 — 문장 첫 줄 윗변을 헤더 아래 약 .14H(1305×807에서 약 100px)에, 카드는 문장 아래 한 줄 높이의 1.4배 띄워서.
+       카드는 20판의 78%(PC 높이 .5H, 모바일 폭 .72W), 4:5. 카드 아랫변~화면 아랫변 최소 32px(모바일 24px) — 안 들어가면 카드를 줄인다(문장 위치 우선).
+       덩어리(문장·카드 중 넓은 쪽) 가로 가운데, 문장 왼끝 = 카드 왼끝 */
+    function fitRec() {
+      var hb = $('.hdr-cta') ? $('.hdr-cta').getBoundingClientRect().bottom : 48, bot = M ? 24 : 32;
+      rhd.style.transform = ''; var sh = rhd.offsetHeight, sw = rhd.offsetWidth, lh = sh / 2, gap = Math.round(lh * 1.4);
+      var yh = Math.round(hb + Math.max(40, Math.min(120, Hh * .14))), room = Hh - bot - (yh + sh + gap);
+      var ch, cw;
+      if (M) { cw = W * .72; ch = cw * 1.25; } else { ch = Hh * .64 * .78; cw = ch * .8; }
+      if (ch > room) { ch = room; cw = ch * .8; }
+      ch = Math.max(160, Math.round(ch)); cw = Math.round(cw);
+      var gw = Math.max(sw, cw), x0 = Math.round((W - gw) / 2);
+      s3.style.setProperty('--cw', cw + 'px'); s3.style.setProperty('--chh', ch + 'px');
+      R.pos = {x: x0, yh: yh, yc: yh + sh + gap}; R.cw = cw; R.ch = ch;
+      R.rh = rl.firstElementChild.offsetHeight;
+      R.E = cw * .174;                  /* 펼친 띠 높이: 레퍼런스 110/632(썸네일 .125W + 캡션·여백) */
+      R.F0 = Math.round(ch * .122);     /* 21판: 시작 때 December 윗변 = 20판(.244H)의 절반 */
+      R.Fb = R.F0 + R.rh * .8;          /* 초점 판정: 펼쳐진 행 윗변이 (Fb-행높이, Fb] — 카드 높이의 약 .10~.21 */
+      R.open = -2; setOpen(0); R.x = 0;
+      /* 캡션이 썸네일 폭을 넘치면 분류명은 숨기고 번호만 */
+      s3.classList.remove('nolb'); if ($$('.rw figcaption span:last-child', s3).some(function (e) { return e.scrollWidth > e.clientWidth + .5; })) s3.classList.add('nolb');
+      placeRec(0, 0, 0);
+    }
+    function placeRec(a, a2, b) {
+      rhd.style.left = R.pos.x + 'px'; rhd.style.top = R.pos.yh + 'px'; rcard.style.left = R.pos.x + 'px'; rcard.style.top = R.pos.yc + 'px';
+      if (REDUCE) return;
+      rhd.style.opacity = (a * (1 - b)).toFixed(3); rhd.style.transform = 'translate3d(0,' + (14 * (1 - a) - 24 * b).toFixed(1) + 'px,0)';
+      rcard.style.opacity = (a2 * (1 - b)).toFixed(3); rcard.style.transform = 'translate3d(0,' + (14 * (1 - a2) - 24 * b).toFixed(1) + 'px,0)';
+      var f = b > .01 && b < 1 ? 'blur(' + (6 * b).toFixed(2) + 'px)' : ''; rhd.style.filter = f; rcard.style.filter = f;
+    }
+    function setOpen(k) {
+      if (k === R.open) return; R.open = k; R.x = 0;
+      RM.forEach(function (m, i) { var on = i === k; m.el.classList.toggle('on', on); m.rs.style.height = on ? R.E.toFixed(1) + 'px' : '0px'; m.rt.style.transform = ''; });
+    }
+    /* 진행(vh): 187.5~232.5 문장(아래에서 14px) → 197.5~242.5 카드(December가 펼쳐진 채) → 250~390 카드 안 목록만 일정 속도로 위로, 달 6개 차례로(전환 .1초)
+       → 390~417 문장·카드가 함께 위로 24px 물러나며 옅어짐 */
+    function applyRec(u) {
+      var a = sm((u - 187.5) / 45), a2 = sm((u - 197.5) / 45), b = sm((u - 390) / 27), v = Math.max(a, a2) * (1 - b);
+      s3.style.visibility = v < .003 ? 'hidden' : 'visible';
+      placeRec(a, a2, b);
+      var off = R.Fb - R.F0, sc = ((REC_OPEN - 1) * R.rh + (R.rh - off) - 1) * clamp((u - 250) / 140), k = Math.min(REC_OPEN - 1, Math.floor((off + sc) / R.rh));
+      setOpen(k);
+      rl.style.transform = 'translate3d(0,' + (R.F0 - sc).toFixed(1) + 'px,0)';
+    }
+    /* 펼친 띠는 시간으로 천천히 왼쪽으로(레퍼런스 .0148W/초, W=카드 폭), 띠가 카드보다 길 때만, 끝에서 멈춤 */
+    function driftRec(now) {
+      var dt = R.t ? Math.min(64, now - R.t) : 0; R.t = now;
+      if (REDUCE || R.open < 0 || s3.style.visibility === 'hidden') return;
+      var m = RM[R.open], over = m.rt.scrollWidth - R.cw; if (over <= 0) return;
+      R.x = Math.max(-over, R.x - .0148 * R.cw * dt / 1000); m.rt.style.transform = 'translate3d(' + R.x.toFixed(2) + 'px,0,0)';
+    }
+    /* ★ 꼬리표 문구 — 여기만 고치면 꼬리표가 바뀜 (PC용·모바일용). 「~하기 전에」(2026-12-23). 앞의 아홉 개는 낙타 원문, 나머지는 지휘 세션 초안. 26판: 모든 꼬리표 한 크기 */
+    var TAGS_PC = ['광고를 집행하기 전에', '브랜드를 리뉴얼하기 전에', '자사몰을 구축하기 전에', '새로운 상품을 출시하기 전에', '직원을 채용하기 전에',
+                   '시딩을 제안하기 전에', '채널을 확장하기 전에', '상품을 기획하기 전에', '플랫폼에 입점하기 전에',
+                   '대행사를 바꾸기 전에', '상세페이지를 다시 만들기 전에', '가격을 내리기 전에', '인플루언서를 섭외하기 전에', '로고를 바꾸기 전에',
+                   '광고비를 늘리기 전에', '콘텐츠를 외주 주기 전에', '매장을 하나 더 내기 전에', '홈페이지를 리뉴얼하기 전에', '패키지를 바꾸기 전에',
+                   '공동구매를 진행하기 전에', '체험단을 모집하기 전에', '타겟을 넓히기 전에', '라인업을 늘리기 전에', 'AI를 도입하기 전에',
+                   '업무를 자동화하기 전에', '팝업스토어를 열기 전에', '해외에 진출하기 전에', '프로모션을 시작하기 전에'];
+    var TAGS_MO = ['광고를 집행하기 전에', '브랜드를 리뉴얼하기 전에', '자사몰을 구축하기 전에', '새로운 상품을 출시하기 전에', '직원을 채용하기 전에',
+                   '시딩을 제안하기 전에', '채널을 확장하기 전에', '상품을 기획하기 전에', '플랫폼에 입점하기 전에',
+                   '대행사를 바꾸기 전에', '가격을 내리기 전에', '광고비를 늘리기 전에', '로고를 바꾸기 전에', '인플루언서를 섭외하기 전에', 'AI를 도입하기 전에', '해외에 진출하기 전에',
+                   '타겟을 넓히기 전에', '라인업을 늘리기 전에', '패키지를 바꾸기 전에', '체험단을 모집하기 전에', '업무를 자동화하기 전에', '팝업스토어를 열기 전에', '공동구매를 진행하기 전에', '매장을 하나 더 내기 전에'];   /* 26판: 모바일 16 → 24(PC 목록 문구에서) */
+    var PAL = ['#F07A2E', '#D6F27A', '#6CC8F0', '#B58CCB', '#C9E9F7', '#D6C9A3', '#F2F4DE', '#F7F05A', '#BDF0C8', '#E3A6F2', '#F6CDBE', '#CCC8F7', '#F08AC8', '#8EDB7E'];
+    var BR = [['#DFF000', ''], ['#FFFFFF', ''], ['#2a2a2a', 'dk']];
+    var tags = [], made = '', W, Hh, M, C0, HD = {x: 0, y: 0}, MG = [], CA = null, last = -1;
+    /* 8판 — 꼬리표가 낱말(진단·설계·구축)에 합쳐지며 그 바탕색이 글자색이 된다.
+       9판: 글자색은 그대로 두고, 낱말 뒤에 꼬리표와 같은 바탕이 번져 깔린다(낱말이 꼬리표가 된 것처럼).
+       후보: 흰 바탕과 구분되는 색(대비 1.08 이상) 중, 그 위 어두운 글자 대비가 3:1 이상인 꼬리표. 세 낱말은 서로 다른 색
+       (?tag=brand 는 쓸 수 있는 색이 라임뿐이라 같은 색 허용). ?merge=off 는 비교용으로 효과를 끈다 */
+    var MERGE_OFF = /[?&]merge=off\b/.test(location.search);
+    var SEOL_TAG = '대행사를 바꾸기 전에', ORANGE = '#F07A2E', SWAPPED = '';
+    var GUCHUK_TAG = '채널을 확장하기 전에', GUCHUK_COL = '#DFF000', LIME_LIKE = '#D6F27A';   /* 19판: 「구축」에는 「채널을 확장하기 전에」, 색은 코멜 라임으로 모든 폭 고정(낙타 지정). 「광고비를 늘리기 전에」는 보통 꼬리표로 */   /* 10판: 낙타 지정 — 「설계」에는 주황 「대행사를 바꾸기 전에」 */
+    function lum(hex) { var v = [1, 3, 5].map(function (i) { var c = parseInt(hex.substr(i, 2), 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
+    function onWhite(hex) { var a = lum(hex), b = lum('#f5f6f7'); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
+    function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function build(mobile) {
+      box.textContent = ''; box2.textContent = ''; tags = []; MG = [];   /* 26판: 합쳐지던 꼬리표(box2)도 비운다 — 폭 구간이 바뀌어 다시 만들 때 옛 꼬리표가 남아 중복·겹침이 생기던 원인 */
+      var list = (mobile ? TAGS_MO : TAGS_PC).map(function (t, i) { return {t: t, orig: i < 9}; });   /* 앞 9개 = 낙타 원문 */
+      var r = rng(mobile ? 11 : 7);
+      /* 섞기(고정 씨앗) */
+      for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = list[i]; list[i] = list[j]; list[j] = x; }
+      list.forEach(function (o, k) {
+        var sz = 's2';   /* 26판: 크기 단계 없음(모인 속도도 한 가지) */
+        var el = D.createElement('span'), b = D.createElement('b');
+        el.className = 'tg';
+        if (BRAND) { var c = BR[k % 3]; b.style.background = c[0]; if (c[1]) el.classList.add(c[1]); }
+        else b.style.background = PAL[k % PAL.length];
+        var it = D.createElement('i'); it.textContent = o.t; b.appendChild(it); b.style.transitionDelay = (.12 + k * .03).toFixed(2) + 's';
+        el.appendChild(b); box.appendChild(el);
+        tags.push({el: el, sz: sz, orig: o.orig, k: k, ph: r(), w: 0, h: 0, x: 0, y: 0, on: true, col: BRAND ? BR[k % 3][0] : PAL[k % PAL.length], it: it, kHit: .9, mg: -1, txt: o.t});
+      });
+      /* 10판: 「설계」에 합쳐질 꼬리표(SEOL_TAG)는 주황. 주황이 아니면 주황을 받은 꼬리표 하나와 색만 맞바꾼다(주황 개수 그대로) */
+      if (!BRAND) {
+        var tg_ = tags.filter(function (t) { return t.txt === SEOL_TAG; })[0];
+        if (tg_ && tg_.col !== ORANGE) {
+          var sw = tags.filter(function (t) { return t !== tg_ && t.col === ORANGE; })[0];
+          if (sw) { sw.col = tg_.col; sw.el.firstChild.style.background = sw.col; SWAPPED = sw.txt + ' ↔ ' + tg_.txt; }
+          box.dataset.swap = SWAPPED;   /* 검수용: 색을 맞바꾼 꼬리표 */
+          tg_.col = ORANGE; tg_.el.firstChild.style.background = ORANGE;
+        }
+        var tgk = tags.filter(function (t) { return t.txt === GUCHUK_TAG; })[0];
+        if (tgk) { tgk.col = GUCHUK_COL; tgk.el.firstChild.style.background = GUCHUK_COL; }
+      }
+    }
+    function cardRect0() {
+      var cw = W * (M ? .44 : .19), ch = cw / .82;
+      return {x: (W - cw) / 2, y: (Hh - ch) / 2, w: cw, h: ch};
+    }
+    /* 흩기: 후보 여럿 중 이미 놓인 꼬리표·가운데와 가장 멀리 떨어진 자리(겹침·제외 구역 금지) */
+    function place() {
+      var r = rng(M ? 23 : 17), pad = M ? 10 : 16, top = M ? 64 : 70, edge = M ? 10 : 18;
+      var c = cardRect0();
+      /* 비울 자리: 가운데 카드(+여백)와 첫 문장 덩어리(실제 크기, +여백) */
+      var hh = $('.f-h', s1), lb = $('.f-hd', s1);   /* 7판: 머리말(COMEL / is) 자리 + 네 줄 카피의 실제 크기 */
+      var sx0 = Math.min(hh.offsetLeft, lb.offsetLeft), sy0 = lb.offsetTop, sx1 = Math.max(hh.offsetLeft + hh.offsetWidth, lb.offsetLeft + lb.offsetWidth), sy1 = hh.offsetTop + hh.offsetHeight;
+      var sm_ = M ? 14 : 28;
+      var ex = [{x: c.x - (M ? 24 : 40), y: c.y - (M ? 24 : 30), w: c.w + (M ? 48 : 80), h: c.h + (M ? 48 : 60)},
+                {x: sx0 - sm_, y: sy0 - sm_, w: sx1 - sx0 + 2 * sm_, h: sy1 - sy0 + 2 * sm_}];
+      var placed = [];
+      function hit(a, b, p) { return a.x < b.x + b.w + p && b.x < a.x + a.w + p && a.y < b.y + b.h + p && b.y < a.y + a.h + p; }
+      /* 26판: 자리 잡는 순서 — 설계·구축에 합쳐질 꼬리표 → 낙타 원문 → 나머지(각각 긴 것부터). 낮은 화면에서 빠지는 것은 뒤쪽 초안 문구부터 */
+      var rank = function (t) { return t.txt === SEOL_TAG || t.txt === GUCHUK_TAG ? 0 : t.orig ? 1 : 2; };
+      var order = tags.slice().sort(function (a, b) { return rank(a) - rank(b) || b.w - a.w; });
+      order.forEach(function (t) {
+        var best = null, bestD = -1;
+        for (var i = 0; i < 260 && !(best && i > 60); i++) {
+          var cand = {x: edge + r() * (W - 2 * edge - t.w), y: top + r() * (Hh - top - edge - t.h), w: t.w, h: t.h};
+          if (cand.x < edge || cand.y < top) continue;
+          if (ex.some(function (e) { return hit(cand, e, 0); })) continue;
+          if (placed.some(function (q) { return hit(cand, q, pad); })) continue;
+          var cx = cand.x + t.w / 2, cy = cand.y + t.h / 2, d = 1e9;
+          placed.forEach(function (q) { var dx = (q.x + q.w / 2 - cx) / W, dy = (q.y + q.h / 2 - cy) / Hh; d = Math.min(d, dx * dx + dy * dy); });
+          if (d > bestD) { bestD = d; best = cand; }
+        }
+        t.on = !!best; t.el.style.display = best ? '' : 'none';
+        if (best) { placed.push(best); t.x = best.x; t.y = best.y; t.el.style.left = best.x.toFixed(1) + 'px'; t.el.style.top = best.y.toFixed(1) + 'px'; }
+      });
+    }
+    function fit() {
+      W = innerWidth; Hh = innerHeight; M = mob();
+      var key = (M ? 'm' : 'd');
+      if (made !== key) { build(M); made = key; if (scene.classList.contains('f-in')) { /* 다시 만든 꼬리표도 바로 보이게 */ } }
+      /* 26판: 다시 잴 때 앞선 흡수 모션이 남긴 인라인 값(상자 크기·위치·투명도)을 지운 뒤 잰다 — 같은 폭을 처음 연 것과 같은 결과 */
+      tags.forEach(function (t) { box.appendChild(t.el); var b = t.el.firstChild; t.el.style.display = ''; t.el.style.transform = ''; t.el.style.opacity = ''; t.el.style.visibility = ''; b.style.width = ''; b.style.height = ''; b.style.boxSizing = ''; b.style.overflow = ''; t.it.style.transform = ''; t.it.style.opacity = ''; t.mg = -1; t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; });
+      C0 = cardRect0();
+      /* 기록 문장·「우리는…」: 줄은 왼쪽 정렬, 덩어리는 가장 긴 줄 폭으로 가로 가운데(줄 나뉨은 6판과 같은 폭에서 정해진 그대로) */
+      [$('.f-p2', s2)].forEach(function (el) {
+        el.style.width = '';
+        var g = D.createRange(); g.selectNodeContents(el); var ln = {};
+        Array.prototype.forEach.call(g.getClientRects(), function (r) { var k = Math.round(r.top); ln[k] = ln[k] || [1e9, -1e9]; ln[k][0] = Math.min(ln[k][0], r.left); ln[k][1] = Math.max(ln[k][1], r.right); });
+        var mw = 0; Object.keys(ln).forEach(function (k) { mw = Math.max(mw, ln[k][1] - ln[k][0]); });
+        if (mw) el.style.width = Math.ceil(mw + 1) + 'px';
+      });
+      place(); fitRec(); last = -1;
+      var hd = $('.f-hd', s1);
+      HD = {x: hd.offsetLeft, y: hd.offsetTop};
+      /* 카피 덩어리(머리말 자리 + 네 줄) 영역 — 나머지 꼬리표는 여기에 닿기 전에 옅어진다 */
+      var keep = s1.style.transform; s1.style.transform = '';
+      var hh = $('.f-h', s1), m8 = M ? 8 : 14;
+      CA = {l: Math.min(hd.offsetLeft, hh.offsetLeft) - m8, t: hd.offsetTop - m8, r: Math.max(hd.offsetLeft + hd.offsetWidth, hh.offsetLeft + hh.offsetWidth) + m8, b: hh.offsetTop + hh.offsetHeight + m8};
+      var wr = mws.map(function (w) { var b = w.getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width, h: b.height}; });
+      var fr = mws.map(function (w) { var b = $('.mwb', w).getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width, h: b.height}; });   /* 최종 바탕 상자(카피가 제자리일 때) */
+      s1.style.transform = keep;
+      /* 합쳐질 꼬리표 고르기: 낱말마다 가까운 후보(대비 기준 통과·서로 다른 색) — 같은 폭이면 늘 같은 결과 */
+      MG = []; var used = {};
+      function darkOn(hex) { var a = lum(hex), b = lum('#0b0b0a'); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
+      mws.forEach(function (w) { var b = $('.mwb', w); b.style.visibility = 'hidden'; b.style.clipPath = ''; });
+      if (!MERGE_OFF) mws.forEach(function (w, j) {
+        var c = wr[j], cx = c.x + c.w / 2, cy = c.y + c.h / 2, best = null, bd = 1e9;
+        var forced = BRAND ? null : j === 1 ? tags.filter(function (t) { return t.on && t.txt === SEOL_TAG; })[0] : j === 2 ? tags.filter(function (t) { return t.on && t.txt === GUCHUK_TAG; })[0] : null;
+        if (forced) { best = forced; bd = 0; }
+        else tags.forEach(function (t) {
+          if (!t.on || t.mg >= 0 || (!BRAND && used[t.col]) || onWhite(t.col) < 1.08 || darkOn(t.col) < 3) return;
+          if (!BRAND && (t.col === ORANGE || t.col === GUCHUK_COL || t.col === LIME_LIKE || t.col === '#F7F05A' || t.txt === SEOL_TAG || t.txt === GUCHUK_TAG || t.txt === '광고비를 늘리기 전에')) return;   /* 「설계」「구축」 몫(꼬리표·색)은 남겨 두고, 「문제를 진단」은 라임·연두·노랑·주황이 아닌 색(라임과 구분되게) */
+          var dx = t.x + t.w / 2 - cx, dy = t.y + t.h / 2 - cy, d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; best = t; }
+        });
+        if (!best) return;
+        best.mg = j; used[best.col] = 1; box2.appendChild(best.el);
+        /* 닿는 쪽: 꼬리표가 출발하는 쪽에서 낱말 상자 가장자리에 맞닿는 자리 */
+        var px = best.x + best.w / 2, py = best.y + best.h / 2, dx = px - cx, dy = py - cy, hor = Math.abs(dx) / (c.w / 2 + best.w / 2) >= Math.abs(dy) / (c.h / 2 + best.h / 2);
+        var side = hor ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 't' : 'b');
+        var dock = hor ? {x: cx + (dx < 0 ? -1 : 1) * (c.w / 2 + best.w / 2), y: cy} : {x: cx, y: cy + (dy < 0 ? -1 : 1) * (c.h / 2 + best.h / 2)};
+        var bg = $('.mwb', w); bg.style.background = best.col;
+        MG.push({t: best, w: w, b: bg, r: c, f: fr[j], j: j, q0: .2 + j * .04, q1: .47 + j * .04, side: side, dock: dock, cx: cx, cy: cy, tov: .5});
+      });
+      /* 나머지 꼬리표: 가운데로 모이는 길에서 카피 영역에 처음 닿는 지점(k)을 미리 구해 그 전에 다 옅어지게 */
+      var depth = {s1: 1, s2: .72, s3: .5}, mx = W / 2, my = Hh / 2;
+      tags.forEach(function (t) {
+        t.kHit = .9; if (!t.on || t.mg >= 0) return;
+        var px = t.x + t.w / 2, py = t.y + t.h / 2;
+        for (var k = .02; k <= 1.001; k += .02) {
+          var f = .62 * k * depth[t.sz], sc = 1 - .18 * k, cx = px + (mx - px) * f, cy = py + (my - py) * f, hw = t.w * sc / 2, hh2 = t.h * sc / 2;
+          if (cx - hw < CA.r && cx + hw > CA.l && cy - hh2 < CA.b && cy + hh2 > CA.t) { t.kHit = Math.max(.08, Math.min(.9, (k - .02) * .9)); break; }
+        }
+      });
+      /* 닿는 시점(tov): 꼬리표가 제 크기로 다가오다 낱말 글자 상자에 처음 겹치는 순간(창 안 0~1) — 글은 그 전에 다 옅어지고, 거기서부터 상자가 낱말 바탕으로 수렴 */
+      MG.forEach(function (m) {
+        m.tov = .85;
+        for (var s_ = 0; s_ <= 1.0001; s_ += .01) {
+          var qq = m.q0 + (m.q1 - m.q0) * s_, sd = 14 * (1 - sm((qq - .2) / .1)), B = mgBox(m, qq, sd, true), ry = m.r.y + sd;   /* 카피가 아직 올라오는 중이면 낱말도 그만큼 아래 */
+          if (B.x < m.r.x + m.r.w + 4 && B.x + B.w > m.r.x - 4 && B.y < ry + m.r.h + 4 && B.y + B.h > ry - 4) { m.tov = Math.max(.3, Math.min(.85, s_)); break; }
+        }
+      });
+      if (REDUCE) {
+        setHeaderTone(0); MG.forEach(function (m) { m.b.style.visibility = 'visible'; m.t.el.style.display = 'none'; });
+        return;
+      }   /* 움직임 줄이기: 세 낱말에 바탕이 깔린 최종 상태 */
+      apply(cur());
+    }
+    function cur() { var r = heroWrap.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
+    var sm = function (t) { t = clamp(t); return t * t * (3 - 2 * t); };
+    var eo = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+    function tf(el, x, y, sx, sy) { el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (sx == null ? '' : ' scale(' + sx.toFixed(4) + ',' + (sy == null ? sx : sy).toFixed(4) + ')'); }
+    /* 합쳐지는 꼬리표 상자 하나의 위치·크기(화면 좌표). q: 1판 시간축, sdy: 카피의 세로 이동, noMorph: 크기 변화 없이(닿는 시점 계산용)
+       중심은 「다른 꼬리표와 같이 모이는 길」에서 「최종 바탕 중심」으로 감속하며 옮겨 가고(한 곡선),
+       크기는 닿은 뒤부터 같은 곡선의 끝 구간에서 꼬리표 크기 → 최종 바탕 크기로 수렴한다 */
+    function mgBox(m, q, sdy, noMorph) {
+      var t = m.t, depth = {s1: 1, s2: .72, s3: .5}, k = eo((q - (.24 + t.ph * .18)) / .26), f = .62 * k * depth[t.sz];
+      var px = t.x + t.w / 2, py = t.y + t.h / 2, cvx = px + (W / 2 - px) * f, cvy = py + (Hh / 2 - py) * f;
+      var s_ = clamp((q - m.q0) / (m.q1 - m.q0)), E = s_ * s_ * s_ * (s_ * (s_ * 6 - 15) + 10);   /* 부드러운 출발·감속 도착 */
+      var fx = m.f.x + m.f.w / 2, fy = m.f.y + m.f.h / 2 + sdy;
+      var cx = cvx + (fx - cvx) * E, cy = cvy + (fy - cvy) * E;
+      var S = noMorph ? 0 : sm((s_ - m.tov) / (1 - m.tov)), w = t.w + (m.f.w - t.w) * S, h = t.h + (m.f.h - t.h) * S;
+      return {x: cx - w / 2, y: cy - h / 2, w: w, h: h, s: s_};
+    }
+    function apply(P) {
+      /* 3판 시간축: u = 고정 구간 스크롤 위치(vh). 앞부분(카드·꼬리표·핵심 카피 등장)은 1판 곡선 그대로 — 1판의 q = u / 225(380vh 구간에서 q .8 = 180vh) */
+      var wrapH = heroWrap.offsetHeight / innerHeight, u = P * (wrapH - 1) * 100, q = u / 225;
+      /* 1) 카드가 네 방향으로 커져 화면을 덮는다 */
+      var g = sm(q / .25), c = C0;
+      var x0 = c.x * (1 - g) - 2 * g, y0 = c.y * (1 - g) - 2 * g, x1 = (c.x + c.w) * (1 - g) + (W + 2) * g, y1 = (c.y + c.h) * (1 - g) + (Hh + 2) * g;
+      tf(card, x0, y0, (x1 - x0) / 100, (y1 - y0) / 100);
+      var cx = [x0, x1, x0, x1], cy = [y0, y0, y1, y1], push = (M ? 10 : 18) * g;
+      sqs.forEach(function (e, i) { tf(e, cx[i] + (i % 2 ? push : -push), cy[i] + (i < 2 ? -push : push)); });
+      var ci = 1 - sm(q / .1);
+      ar.style.opacity = ci.toFixed(3); tf(ar, x0 + (M ? 12 : 14), y1 - (M ? 26 : 30));
+      /* 카드 안 「COMEL / is」는 사라지지 않고, 카드가 커지는 만큼(g) 카피 위 머리말 자리로 옮겨 간다.
+         「is」는 왼쪽 맞춤 → 「COMEL」 아래 가운데로. 도착한 뒤에는 카피와 같이 움직이고 같이 물러난다 */
+      var a1 = sm((q - .2) / .1), b1 = sm((u - 165) / 27), sdy = 14 * (1 - a1) - 24 * b1;
+      var hx = (x0 + (M ? 12 : 14)) * (1 - g) + HD.x * g, hy = (y0 + (M ? 11 : 13)) * (1 - g) + (HD.y + sdy) * g;
+      tf(cin, hx, hy);
+      if (scene.classList.contains('f-in')) { cin.style.opacity = (1 - b1).toFixed(3); cin.style.visibility = b1 > .997 ? 'hidden' : ''; }
+      cin.style.filter = b1 > .01 && b1 < 1 ? 'blur(' + (6 * b1).toFixed(2) + 'px)' : '';
+      /* 2) 꼬리표: 1판 그대로 — 핵심 카피가 나타나는 동안 가운데로 모이며(큰 것이 빠르게) 옅어져 q .56(약 126vh)까지 모두 사라진다 */
+      var depth = {s1: 1, s2: .72, s3: .5}, mx = W / 2, my = Hh / 2;
+      tags.forEach(function (t) {
+        if (!t.on) return;
+        var st = .24 + t.ph * .18, k = eo((q - st) / .26), d = depth[t.sz];
+        var px = t.x + t.w / 2, py = t.y + t.h / 2, f = .62 * k * d;
+        t.el.style.transform = k ? 'translate3d(' + ((mx - px) * f).toFixed(1) + 'px,' + ((my - py) * f).toFixed(1) + 'px,0) scale(' + (1 - .18 * k).toFixed(3) + ')' : '';
+        if (t.mg >= 0) return;
+        var o = 1 - sm(k / t.kHit); t.el.style.opacity = o.toFixed(3); t.el.style.visibility = o < .003 ? 'hidden' : '';
+      });
+      /* 합쳐지는 꼬리표(9판 보정): 상자는 처음부터 끝까지 하나 — 꼬리표 상자가 글자 뒤 층에서 다가와 닿은 뒤 네 변이 낱말 바탕의 네 변으로 수렴,
+         끝나는 순간 같은 자리·같은 크기·같은 색의 낱말 바탕(카피 층)으로 넘겨준다. 불투명도 1 유지, 꼬리표 글은 닿기 전에 옅어짐 */
+      var sdyM = 14 * (1 - sm((q - .2) / .1)) - 24 * sm((u - 165) / 27);
+      MG.forEach(function (m) {
+        var t = m.t, B = mgBox(m, q, sdyM, false), done = B.s >= 1;
+        if (done) { t.el.style.visibility = 'hidden'; m.b.style.visibility = 'visible'; m.b.style.clipPath = ''; return; }
+        m.b.style.visibility = 'hidden';
+        t.el.style.visibility = ''; t.el.style.opacity = '1';
+        t.el.style.transform = 'translate3d(' + (B.x - t.x).toFixed(2) + 'px,' + (B.y - t.y).toFixed(2) + 'px,0)';
+        var bb = t.el.firstChild, morph = B.w !== t.w || B.h !== t.h;
+        bb.style.boxSizing = morph ? 'border-box' : ''; bb.style.overflow = morph ? 'hidden' : '';
+        bb.style.width = morph ? B.w.toFixed(2) + 'px' : ''; bb.style.height = morph ? B.h.toFixed(2) + 'px' : '';
+        t.it.style.transform = ''; t.it.style.opacity = (1 - sm((B.s - (m.tov - .2)) / .16)).toFixed(3);   /* 닿기 직전(tov-.04)까지 다 옅어짐 */
+      });
+      /* 3) 핵심 카피: 등장은 1판 그대로(q .2~.3 = 45~67.5vh, 꼬리표와 함께) → 꼬리표가 다 사라진 약 124vh부터 165vh까지 혼자 머묾(약 40vh, 6판에서 76vh→40vh)
+            → 165~192vh 흐려지며 물러남 → 기록 문장(2판 방식·길이: 187.5~232.5vh 등장, 264vh까지 머묾, 264~291vh 물러남)
+            → 기록 장면·「우리는…」·CO:KIT은 아래 4) */
+      function stage(el, a, b) {
+        var v = a * (1 - b);
+        el.style.opacity = v.toFixed(3);
+        el.style.transform = 'translate3d(0,' + (14 * (1 - a) - 24 * b).toFixed(1) + 'px,0)';
+        el.style.filter = b > .01 && b < 1 ? 'blur(' + (6 * b).toFixed(2) + 'px)' : '';
+        el.style.visibility = v < .003 ? 'hidden' : '';
+      }
+      stage(s1, a1, b1);
+      /* 4) 기록 장면(20판): applyRec — 문장 187.5~, 카드 197.5~, 250~390 카드 안 목록 흐름, 390~417 퇴장
+            → 「우리는…」(408~435vh) → 460vh부터 CO:KIT 면(고정 구간 660vh) */
+      applyRec(u);
+      var a2 = sm((u - 408) / 27);   /* 435vh 다 나타난 뒤 약 52vh 머묾(21판: +25vh) → 460vh부터 CO:KIT 면 */
+      s2.style.opacity = a2.toFixed(3);
+      s2.style.transform = 'translate3d(0,' + (14 * (1 - a2)).toFixed(1) + 'px,0)';
+      /* 헤더: 흰 바탕이 헤더 줄을 덮으면 어두운 글자, CO:KIT 면이 헤더 줄까지 올라오면 다시 밝게 */
+      var onWhite = y0 < 44 && work.getBoundingClientRect().top > 44;
+      setHeaderTone(onWhite ? 0 : 1);
+    }
+    return {
+      fit: fit,
+      lists: function () { return {pc: TAGS_PC, mo: TAGS_MO, pal: PAL, seol: SEOL_TAG, guchuk: GUCHUK_TAG}; },   /* 28판: 끝 구간이 같은 꼬리표 재료를 쓴다 */
+      start: function () { scene.classList.add('f-in'); setTimeout(function () { scene.classList.add('f-done'); }, 700); },
+      tick: function (now) {
+        if (REDUCE) return;
+        driftRec(now || performance.now());
+        var r = heroWrap.getBoundingClientRect();
+        if (r.bottom < -innerHeight) return;
+        var P = cur(); if (Math.abs(P - last) < .0003) return; last = P; apply(P);
+      }
+    };
+  })();
+
+  /* ---------- 시작 화면 (v5 그대로): 흰 면 + comel → 워드마크 사라짐 → 아래가 원호인 흰 면이 위로 빠져나감 ---------- */
+  var pre = $('.pre'), tStart = performance.now(), left = false;
+  /* 흰 면이 완전히 걷힌 뒤 텍스트 모션 시작 */
+  function titleIn() { F.start(); }
+  function leave() {
+    if (left) return; left = true;
+    if (NOPRE || REDUCE) { pre.classList.add('is-gone'); titleIn(); return; }
+    setTimeout(lift, Math.max(0, 420 - (performance.now() - tStart)));   /* 10판: 로고가 머무는 최소 시간 700 → 420ms */
+  }
+  /* 흰 면: 워드마크가 흐려지며 사라지고(0.35초) → 아래가 원호인 흰 면이 위로 빠져나간다(1.05초) */
+  function lift() {
+    pre.classList.add('is-fade');
+    setTimeout(function () {
+      pre.classList.add('is-up');
+      setTimeout(function () { pre.classList.add('is-gone'); titleIn(); }, 690);   /* 10판: 1150 → 690ms(흰 면 .63s + 여유) */
+    }, 228);   /* 10판: 380 → 228ms(워드마크 사라짐 .21s + 여유) */
+  }
+  function live() { leave(); }
+  setTimeout(leave, 6000);
+
+  /* ---------- 고정 구간 스크롤 (v5 연출 + 긴 문장) ---------- */
+  /* 히어로 진행도 앞부분(0~.12): 락업·CTA가 물러나며 라임 면이 #050505로 어두워지고 빛무리도 꺼진다. 헤더 글자색도 함께 */
+  function setHeaderTone(t) {   /* t: 0 = 라임 위(어두운 글자), 1 = 검은 구간(밝은 글자) */
+    if (DARKV) return;
+    t = t < .5 ? 0 : 1;   /* 섞인 회색은 어느 바탕에서도 안 읽혀서, 바탕이 반쯤 어두워지는 순간 한 번에 바꾸고 CSS로 0.35초 전환 */
+    var c = Math.round(11 + (255 - 11) * t), k = Math.round(255 + (5 - 255) * t);
+    hdr.style.setProperty('--hc', 'rgb(' + c + ',' + c + ',' + Math.round(10 + 245 * t) + ')');
+    hdr.style.setProperty('--hk', 'rgb(' + k + ',' + k + ',' + k + ')');
+    hdr.style.setProperty('--pill', (1 - t).toFixed(3));
+  }
+
+  /* ======================================================================
+     22판 문장 「사업마다 성장하지 못하는 / 당연히 이유가 각자 다릅니다」 — 「우리는…」과 같은 방식:
+     글줄 가운데가 화면 아래 95% → 50%로 오는 동안 아래에서 14px 올라오며 나타나고, 화면 가운데에 붙어 머문 뒤
+     위로 떠나며 50% → 25% 사이에서 옅어진다(스크롤 진행도 기반, 역재생 가능)
+     ====================================================================== */
+  var Reason = (function () {
+    var el = $('.rsn'); if (!el || REDUCE) return {tick: function () {}, reset: function () {}};
+    var sm = function (t) { t = clamp(t); return t * t * (3 - 2 * t); }, last = '', GL = '#%@&$0X8B=+*KZ', ch = [], okW = false;
+    /* 글자 나누기: 줄(span)마다 글자 span, 띄어쓰기는 그대로 */
+    $$(':scope > span', el).forEach(function (line) {
+      var t = line.textContent; line.textContent = '';
+      Array.from(t).forEach(function (c) {
+        if (c === ' ') { line.appendChild(D.createTextNode(' ')); return; }
+        var sp = D.createElement('span'); sp.className = 'lm-c'; sp.textContent = c; line.appendChild(sp); ch.push({el: sp, c: c, st: 0, k: -1});
+      });
+    });
+    function fixWidths() {
+      ch.forEach(function (o) { o.el.textContent = o.c; o.el.style.width = ''; o.st = 0; o.el.classList.remove('is-s', 'is-d'); });
+      ch.forEach(function (o) { o.w = o.el.getBoundingClientRect().width; });
+      ch.forEach(function (o) { o.el.style.width = o.w + 'px'; });
+      okW = true;
+    }
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { okW = false; });
+    /* 28판 보정: 무작위 순서 — 재생이 시작되면 모든 글자가 잡음(암호 상태)이 되고, 고정 씨앗으로 섞은 순서대로 하나씩 제 글자로.
+       풀리는 시각은 0.2~1.85초에 고르게 퍼짐(두 줄 전체에 섞여 왼쪽·오른쪽 치우침 없음). 잡음 글자는 GL[(i×7 + tk) % 14], 55ms마다 바뀜 */
+    /* 30판: 부분부분 — 줄마다 붙은 글자 2~3자를 한 덩어리로 묶고(고정 씨앗), 덩어리 순서를 섞어 차례로 잠깐 잡음 → 밝은 제 글자.
+       덩어리 10개 안팎 × 150ms 간격, 한 덩어리 잡음 200ms → 동시에 잡음인 글자 최대 5자, 전체 약 1.6초 */
+    var T0 = null, GAP = 150, NOISE = 200, ORD = (function () {
+      var seed = 0x3c1, rr = function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      var groups = [], cur = [], need = 2 + Math.floor(rr() * 2), line = null;
+      ch.forEach(function (o, i) { var ln = o.el.parentNode; if (cur.length && (cur.length >= need || ln !== line)) { groups.push(cur); cur = []; need = 2 + Math.floor(rr() * 2); } line = ln; cur.push(i); });
+      if (cur.length) groups.push(cur);
+      for (var j = groups.length - 1; j > 0; j--) { var k = Math.floor(rr() * (j + 1)), x = groups[j]; groups[j] = groups[k]; groups[k] = x; }
+      for (var q = 0; q < groups.length - 1; q++) if (groups[q].length + groups[q + 1].length > 5) for (var z = q + 2; z < groups.length; z++) if (groups[z].length === 2) { var y = groups[q + 1]; groups[q + 1] = groups[z]; groups[z] = y; break; }   /* 잇달아 잡음이 되는 두 덩어리 합이 5자를 넘지 않게 */
+      var at = []; groups.forEach(function (g, rank) { g.forEach(function (ci) { at[ci] = 80 + rank * GAP; }); });
+      ch.forEach(function (o) { o.off = Math.floor(rr() * 14); });
+      return at; })();
+    function setSt(o, s2, g) {
+      if (s2 === 1) { if (o.k !== g) { o.k = g; o.el.textContent = GL[(o.off + g * 5) % GL.length]; } }   /* 글자마다 다른 출발 기호(고정 씨앗) — 이웃 글자가 같은 기호로 줄 서지 않게 */
+      else if (o.st !== s2) o.el.textContent = o.c;
+      if (o.st !== s2) { o.st = s2; o.el.classList.toggle('is-s', s2 === 1); o.el.classList.toggle('is-d', s2 === 2); }
+    }
+    ch.forEach(function (o, i) { o.i = i; });
+    return {reset: function () { okW = false; }, tick: function (now) {
+      now = now || performance.now();
+      var Hh = innerHeight, st = el.parentNode.getBoundingClientRect(), c = st.top + Hh / 2;
+      if (st.bottom < 0 || st.top > Hh) { if (T0 !== null) { T0 = null; ch.forEach(function (o) { setSt(o, 0, -1); }); } if (st.bottom < -Hh || st.top > Hh * 1.2) return; }
+      if (!okW) fixWidths();
+      var a = sm((Hh * .95 - c) / (Hh * .25)), b = sm((Hh * .5 - c) / (Hh * .25)), N = ch.length;   /* 30판: 등장 거리 45vh → 25vh(구간에 들어서자마자 읽힘) */
+      if (T0 === null && a * (1 - b) > .3) T0 = now;
+      var tk = Math.floor(now / 55);
+      ch.forEach(function (o, i) {
+        if (T0 === null) { setSt(o, 0, -1); return; }
+        var t = now - T0 - ORD[i]; setSt(o, t < 0 ? 0 : t < NOISE ? 1 : 2, tk);
+      });
+      var key = Math.round(a * 1000) + ',' + Math.round(b * 1000); if (key === last) return; last = key;
+      el.style.opacity = (a * (1 - b)).toFixed(3);
+      el.style.transform = 'translate3d(0,' + (14 * (1 - a) - 24 * b).toFixed(1) + 'px,0)';
+    }};
+  })();
+  /* 23판: 「이미 33,000명의 사람들이…」 — 줄마다 아래에서 14px 올라오며 나타나고, 버튼은 마지막(스크롤 진행도, 역재생 가능) */
+  /* 25판: 어긋남 폭(--ctaoff) = 2em, 화면 폭(좌우 여백 제외)에 안 들어가면 남는 만큼만 */
+  function fitCta() {
+    var t = $('.next-title'); if (!t) return; t.style.width = '';
+    var fs = parseFloat(getComputedStyle(t).fontSize), lines = [$('.nt1', t)].concat($$('.nt2 > span', t)), L = 0;
+    lines.forEach(function (l) { var g = D.createRange(); g.selectNodeContents(l); L = Math.max(L, g.getBoundingClientRect().width); });
+    var avail = t.parentNode.clientWidth - parseFloat(getComputedStyle(t.parentNode).paddingLeft) - parseFloat(getComputedStyle(t.parentNode).paddingRight);
+    var off = Math.max(0, Math.min(2 * fs, avail - L - 1));
+    t.style.setProperty('--ctaoff', off.toFixed(1) + 'px'); t.style.width = Math.ceil(L + off) + 'px';   /* 26판: 문장 폭 = 가장 긴 줄 + 어긋남 — 위 줄 왼끝·아래 줄 오른끝이 이 폭의 양 끝 */
+  }
+  fitCta(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitCta); addEventListener('resize', fitCta);
+  /* ======================================================================
+     29판 끝 구간 — 문장만 또렷하게. 「33,000명」은 꼬리표 하나(연초록 #BDF0C8 고정)가 히어로 흡수 규칙으로 다가와 바탕이 된다.
+     꼬리표 행렬(레퍼런스 뒷부분의 커서 추종): 선두가 목표(마우스 또는 여백 경로)를 스프링으로 따라가고, 뒤의 꼬리표는 바로 앞 꼬리표 아래
+     (조금씩 어긋난 x, 높이의 1.08배)를 목표로 따라간다 → 움직일 때는 비스듬한 줄, 멈추면 세로로 차곡차곡 쌓인 묶음.
+     구간 끝에 닿으면 행렬이 문장 아래 버튼 자리로 흘러가 차례로 한 점에 겹쳐 들어가고, 마지막이 들어가면 상자가 버튼 크기로 보간되며 라임 「코킷 구독하기 →」.
+     transform만, 전역 rAF 하나(tick), 구간이 화면 밖이면 정지. 역재생 가능, 움직임 줄이기는 버튼만 제자리
+     ====================================================================== */
+  var End = (function () {
+    var sec = $('.end'); if (!sec || END_MODE === 'old') return {tick: function () {}, fit: function () {}};
+    var stage = $('.end-stage', sec), tbox = $('.etags', sec), mgL = $('.emg', sec), inner = $('.einner', sec), eh = $('.eh', sec), ew = $('.ew', sec), ewb = $('.ewb', sec), btn = $('.ebtn', sec), bt = $('.bt', btn);
+    var sm = function (t) { t = clamp(t); return t * t * (3 - 2 * t); }, E5 = function (t) { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+    var MGCOL = '#BDF0C8', MGTXT = '브랜드를 리뉴얼하기 전에', AVOID = ['#DFF000', '#D6F27A', '#F7F05A', '#BDF0C8'];   /* 30판: 낙타가 본 28판 좁은 창(440)의 색 — 모든 폭 고정, 행렬에서는 뺌 */
+    var chain = [], MG = null, G = {}, made = '', ptr = {x: 0, y: 0, in: false, t: 0}, lastT = 0, formed = false, morph = null, echo = 0;
+    var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); var r = stage.getBoundingClientRect(); ptr.in = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= Math.max(0, r.top) && e.clientY <= Math.min(innerHeight, r.bottom); }, {passive: true});
+    D.addEventListener('pointerleave', function () { ptr.in = false; });
+    function mkTag(txt, col) {
+      var el = D.createElement('span'), b = D.createElement('b'), it = D.createElement('i'); el.className = 'tg'; it.textContent = txt; b.appendChild(it); b.style.background = col; el.appendChild(b);
+      return {el: el, b: b, it: it, txt: txt, col: col};
+    }
+    function fit() {
+      var W = innerWidth, Hh = innerHeight, M = W < 768, L = F.lists(), r = rng(M ? 41 : 37);
+      inner.style.transform = ''; eh.style.transform = ''; eh.style.opacity = '';
+      btn.classList.add('show'); btn.style.width = ''; btn.style.height = ''; bt.style.opacity = '';   /* 버튼 제자리 크기 재기 */
+      var iw = inner.offsetWidth, ih = inner.offsetHeight; inner.style.left = ((W - iw) / 2) + 'px'; inner.style.top = ((Hh - ih) / 2) + 'px';
+      var sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect(), tr = eh.getBoundingClientRect();
+      G.btn = {x: br.left, y: br.top - sr.top, w: br.width, h: br.height}; G.txt = {l: tr.left, t: tr.top - sr.top, r: tr.right, b: tr.bottom - sr.top};
+      btn.classList.remove('show'); formed = false; morph = null;
+      var key = M ? 'm' : 'd';
+      if (made !== key) {
+        made = key; tbox.textContent = ''; mgL.textContent = ''; chain = [];
+        var list = (M ? L.mo : L.pc).filter(function (t) { return t !== MGTXT; }).slice(), pal = L.pal.filter(function (c) { return AVOID.indexOf(c) < 0; }), n = M ? 10 : 12;
+        for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = list[i]; list[i] = list[j]; list[j] = x; }
+        list.slice(0, n).forEach(function (t, k) { var o = mkTag(t, pal[(k * 5) % pal.length]); o.dx = (r() - .5) * .3; tbox.appendChild(o.el); chain.push(o); });
+        MG = mkTag(MGTXT, MGCOL); mgL.appendChild(MG.el);
+      }
+      chain.forEach(function (o) { o.el.style.visibility = ''; o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; o.x = W + 40; o.y = 60; o.el.style.transform = 'translate3d(' + o.x + 'px,' + o.y + 'px,0)'; o.gone = false; });
+      /* 「33,000명」 바탕이 될 꼬리표 하나 — 문장 오른쪽 위 여백에서 출발 */
+      ewb.style.background = MGCOL; MG.el.style.visibility = ''; MG.b.style.width = ''; MG.b.style.height = ''; MG.b.style.boxSizing = ''; MG.b.style.overflow = ''; MG.it.style.opacity = '';
+      MG.w = MG.el.offsetWidth; MG.h = MG.el.offsetHeight;
+      var wr = ewb.getBoundingClientRect(); G.w = {x: wr.left, y: wr.top - sr.top, w: wr.width, h: wr.height};
+      MG.x = Math.min(W - MG.w - 18, G.txt.r - MG.w * .2); MG.y = Math.max(M ? 64 : 76, G.txt.t - MG.h - (M ? 40 : 70)); MG.el.style.left = MG.x + 'px'; MG.el.style.top = MG.y + 'px';
+      /* 행렬이 지나갈 여백 경로(마우스가 없을 때): 오른쪽 위 바깥 → 문장 오른쪽 여백을 따라 내려옴 → 문장 아래 버튼 자리 */
+      var hw = chain.length ? chain[0].w : 120, gx = M ? W - 26 : Math.min(W - hw - 24, G.txt.r + 48);
+      G.path = [{x: W + 40, y: M ? 70 : 90}, {x: gx, y: G.txt.t - 20}, {x: gx, y: G.btn.y - (M ? 4 : 10)}, {x: G.btn.x + G.btn.w * .5 - hw * .5, y: G.btn.y - (M ? 4 : 10)}];   /* 30판: 오른쪽 여백을 타고 내려와 바로 오른쪽 아래 버튼 자리로 */
+      ew.classList.remove('on'); lastT = 0;
+      if (REDUCE) { ew.classList.add('on'); MG.el.style.visibility = 'hidden'; btn.classList.add('show'); formed = true; return; }
+      tick(performance.now(), true);
+    }
+    function pathAt(t) {   /* 여백 경로 위 한 점(구간 길이 비례) */
+      var P = G.path, seg = [], tot = 0; for (var i = 1; i < P.length; i++) { var d = Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y); seg.push(d); tot += d; }
+      var dd = clamp(t) * tot; for (var k = 0; k < seg.length; k++) { if (dd <= seg[k] || k === seg.length - 1) { var u = seg[k] ? Math.min(1, dd / seg[k]) : 1; return {x: P[k].x + (P[k + 1].x - P[k].x) * u, y: P[k].y + (P[k + 1].y - P[k].y) * u}; } dd -= seg[k]; }
+    }
+    function tick(now, force) {
+      now = now || performance.now();
+      var Hh = innerHeight, sr = sec.getBoundingClientRect();
+      if (!force && (sr.bottom < -Hh * .2 || sr.top > Hh * 1.2)) { lastT = 0; return; }   /* 화면 밖이면 정지 */
+      var dt = lastT ? Math.min(.05, (now - lastT) / 1000) : .016; lastT = now;
+      var span = Math.max(1, sr.height - Hh), p = clamp(-sr.top / span), c = sr.top + Hh / 2, a = sm((Hh * .95 - c) / (Hh * .45)), stTop = sec.querySelector('.end-stage').getBoundingClientRect().top;
+      eh.style.opacity = a.toFixed(3); eh.style.transform = 'translate3d(0,' + (14 * (1 - a)).toFixed(1) + 'px,0)';
+      /* 「33,000명」 흡수(히어로 규칙): p .06 등장 · .1~.42 다가와 바탕이 됨 */
+      if (MG) {
+        var sM = clamp((p - .1) / .32), E = E5(sM), tov = .5, S = sm((sM - tov) / (1 - tov)), w = MG.w + (G.w.w - MG.w) * S, h = MG.h + (G.w.h - MG.h) * S;
+        var cx = (MG.x + MG.w / 2) + (G.w.x + G.w.w / 2 - MG.x - MG.w / 2) * E, cy = (MG.y + MG.h / 2) + (G.w.y + G.w.h / 2 - MG.y - MG.h / 2) * E;
+        MG.el.style.opacity = p > .04 ? 1 : 0;
+        if (sM >= 1) { MG.el.style.visibility = 'hidden'; ew.classList.add('on'); }
+        else { ew.classList.remove('on'); MG.el.style.visibility = ''; MG.el.style.transform = sM > 0 ? 'translate3d(' + (cx - w / 2 - MG.x).toFixed(2) + 'px,' + (cy - h / 2 - MG.y).toFixed(2) + 'px,0)' : '';
+          var mo = S > 0; MG.b.style.boxSizing = mo ? 'border-box' : ''; MG.b.style.overflow = mo ? 'hidden' : ''; MG.b.style.width = mo ? w.toFixed(2) + 'px' : ''; MG.b.style.height = mo ? h.toFixed(2) + 'px' : ''; MG.it.style.opacity = (1 - sm((sM - (tov - .2)) / .16)).toFixed(3); }
+      }
+      /* 행렬 */
+      var n = chain.length, fF = clamp((p - .5) / .26), useP = FINE && ptr.in && p < .5 && now - ptr.t < 6000, near = false;
+      var bc = {x: G.btn.x + G.btn.w / 2, y: G.btn.y + G.btn.h / 2};
+      var head = p < .015 ? {x: innerWidth + 60, y: G.path[0].y} : fF > 0 ? {x: bc.x - (chain[0] ? chain[0].w / 2 : 0), y: bc.y - 10} : useP ? {x: ptr.x + 14, y: ptr.y - stTop + 8} : pathAt(clamp((p - .015) / .45));
+      var done = fF >= 1, kH = 1 - Math.exp(-dt * 16), kF = 1 - Math.exp(-dt * 11), kA = 1 - Math.exp(-dt * 13);
+      if (done && FINE && ptr.in) { var dxp = ptr.x - bc.x, dyp = (ptr.y - stTop) - bc.y; near = Math.hypot(dxp, dyp) < 140; }
+      echo = done && near ? 3 : 0;   /* 버튼이 된 뒤 마우스가 가까이 오면 꼬리표 세 개가 살짝 풀려 따라옴 */
+      var prev = null;
+      chain.forEach(function (o, i) {
+        var absorbed = done ? i >= echo : fF > (i + 1) / (n + 1);   /* 선두부터 차례로 버튼 자리로 들어감 */
+        var tx, ty, k;
+        if (absorbed) { tx = bc.x - o.w / 2; ty = bc.y - o.h / 2; k = kA; }
+        else if (echo && i === 0) { tx = ptr.x + 14; ty = ptr.y - stTop + 8; k = kH; }
+        else if (!prev || (prev.absorbed && !echo)) { tx = head.x; ty = head.y; k = kH; }   /* 선두(또는 앞이 들어간 뒤 새 선두) */
+        else { tx = prev.x + o.dx * o.w + (chain[0].x - prev.x) * .35; ty = prev.y + prev.h * 1.08; k = kF; }   /* 바로 앞 꼬리표 아래, 조금 어긋나게(선두 줄에서 멀리 벗어나지 않게 당김) */
+        o.x += (tx - o.x) * k; o.y += (ty - o.y) * k; o.absorbed = absorbed;
+        o.gone = absorbed && Math.hypot(o.x - tx, o.y - ty) < 3;
+        o.el.style.visibility = o.gone ? 'hidden' : '';
+        o.el.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px,0)';
+        prev = o;
+      });
+      /* 버튼 형성: 마지막 꼬리표가 들어가면 그 상자가 버튼 크기로 보간(크기 튀지 않음), 색은 라임, 글은 「코킷 구독하기 →」 */
+      var allIn = done && chain.every(function (o, i) { return i < echo || o.gone; });
+      if (allIn && !formed) { formed = true; morph = {t: now, w0: chain[n - 1].w, h0: chain[n - 1].h}; }
+      if (!done && formed) { formed = false; morph = null; btn.classList.remove('show', 'nudge'); }
+      if (formed) {
+        var mk = clamp((now - morph.t) / 260), e2 = sm(mk);
+        btn.classList.add('show');
+        if (mk < 1) { btn.style.width = (morph.w0 + (G.btn.w - morph.w0) * e2).toFixed(1) + 'px'; btn.style.height = (morph.h0 + (G.btn.h - morph.h0) * e2).toFixed(1) + 'px'; btn.style.overflow = 'hidden'; bt.style.opacity = sm((mk - .5) / .5).toFixed(3); btn.style.transform = 'translate3d(' + ((G.btn.w - parseFloat(btn.style.width)) / 2).toFixed(1) + 'px,' + ((G.btn.h - parseFloat(btn.style.height)) / 2).toFixed(1) + 'px,0)'; }
+        else if (btn.style.width) { btn.style.width = ''; btn.style.height = ''; btn.style.overflow = ''; btn.style.transform = ''; bt.style.opacity = ''; void btn.offsetWidth; btn.classList.add('nudge'); }
+      }
+    }
+    return {fit: fit, tick: function () { if (REDUCE) return; tick(performance.now()); }};
+  })();
+  var countKick = function () {};
+  var Cta = (function () {
+    var sec = $('.next'); if (!sec || REDUCE || END_MODE !== 'old') return {tick: function () {}};
+    var mk = $('.mark', sec), btn = $('.btn-move', sec), parts = [$('.nt1', sec)].concat($$('.nt2 > span', sec)).filter(Boolean), sm = function (t) { t = clamp(t); return t * t * (3 - 2 * t); }, last = '', mkAt = null, landed = false;
+    var E5 = function (s_) { s_ = clamp(s_); return s_ * s_ * s_ * (s_ * (s_ * 6 - 15) + 10); };   /* 히어로 흡수 모션과 같은 곡선(부드러운 출발·감속 도착) */
+    return {tick: function () {
+      var Hh = innerHeight, now = performance.now(), r = sec.getBoundingClientRect(); if (r.top < Hh) countKick(); if (r.bottom < -Hh * .2 || r.top > Hh * 1.2) return;
+      /* 기준은 제목 첫 줄의 윗변 하나 — 줄마다 화면 높이의 6%씩 늦게 */
+      var t0 = parts[0].getBoundingClientRect().top - (parts[0].style.transform ? parseFloat(parts[0].style.transform.split(',')[1]) || 0 : 0);
+      var vals = parts.map(function (e, i) { return sm((Hh * .9 - t0 - i * Hh * .06) / (Hh * .2)); });
+      /* 라임 채움: 숫자가 33,000에 닿은 뒤(0.6초에 걸쳐) + 첫 줄이 다 올라온 뒤 */
+      var mkv = 0;
+      if (mk) { var dn = mk.querySelector('[data-count]').getAttribute('data-done'), tr = dn === null ? 0 : clamp((now - +dn) / 600); mkv = Math.min(sm((Hh * .72 - t0) / (Hh * .2)), sm(tr)); }
+      if (mkv >= .999) { if (mkAt === null) mkAt = now; } else mkAt = null;
+      /* 27판 버튼: 채움이 끝난 뒤 화면 오른쪽 아래 바깥에서 떠 와 제자리에 앉는다 — 스크롤 진행도(제목 윗변 .54H→.34H)에 묶고, 채움이 끝나기 전에는 출발하지 않음 */
+      var sB = Math.min(clamp((Hh * .54 - t0) / (Hh * .2)), mkAt === null ? 0 : clamp((now - mkAt - 120) / 700));
+      var key = vals.map(function (v) { return Math.round(v * 500); }).join(',') + ',' + Math.round(mkv * 1000) + ',' + Math.round(sB * 1000) + ',' + Math.round(t0);
+      if (key === last) return; last = key;
+      parts.forEach(function (e, i) { e.style.opacity = vals[i].toFixed(3); e.style.transform = 'translate3d(0,' + (14 * (1 - vals[i])).toFixed(1) + 'px,0)'; });
+      if (mk) mk.style.setProperty('--mk', mkv.toFixed(3));
+      if (btn) {
+        var br = btn.getBoundingClientRect(), cur = btn._t || [0, 0], bx = br.left - cur[0], by = br.top - cur[1];
+        var dx0 = innerWidth - bx + 24, dy0 = Hh * .32;   /* 출발: 화면 오른쪽 바깥 24px, 아래로 화면 높이의 32% */
+        var ex = E5(sB), ey = E5(Math.min(1, sB * 1.25));   /* 세로가 조금 먼저 도착해 비스듬한 곡선 */
+        var tx = dx0 * (1 - ex), ty = dy0 * (1 - ey); btn._t = [tx, ty];
+        btn.style.transform = sB >= .999 ? '' : 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+        if (sB >= .999 && !landed) { landed = true; btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); }   /* 앉은 직후 화살표가 한 번 오른쪽으로 */
+        if (sB < .999 && landed) { landed = false; btn.classList.remove('nudge'); }
+      }
+    }};
+  })();
+
+  /* ======================================================================
+     comel / comel works. · 푸터 — 들어올 때 한 번 (lemma 이징)
+     ====================================================================== */
+  $$('.duo, .ft').forEach(function (el) { io.observe(el); });
+
+  /* ---------- 하단 구간: 숫자가 0 → 33,000으로 한 번 올라간다 ---------- */
+  (function countUp() {
+    var box = $('[data-count]'); if (!box || END_MODE !== 'old') return;
+    var el = $('.mt-v', box), to = +box.getAttribute('data-count'), fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    if (REDUCE) { el.textContent = fmt(to); box.setAttribute('data-done', '0'); return; }
+    el.textContent = '0';
+    var started = false;
+    function go() {
+      if (started) return; started = true; ob.disconnect();
+      var t0 = performance.now(), dur = 1500;
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        el.textContent = fmt(to * e);
+        if (k < 1) requestAnimationFrame(step); else box.setAttribute('data-done', String(performance.now()));   /* 25판: 다 센 시각 — 라임 채움은 이 뒤에 */
+      })(t0);
+    }
+    var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) go(); }, {threshold: .5});
+    ob.observe(box);
+    /* 27판: 한 번에 지나쳐 화면 위로 넘어가도(관찰자는 경계를 넘을 때만 알림) 세기 시작 — 숫자 → 채움 → 버튼 도착이 이어지게 */
+    countKick = function () { if (!started && box.getBoundingClientRect().top < innerHeight * .5) go(); };
+  })();
+
+  /* ---------- 푸터 워드마크: 폭을 거의 채우게 ---------- */
+  var ftMark = $('.ft-mark');
+  function fitMark() {
+    if (!ftMark) return;
+    var sp = ftMark.firstChild, avail = ftMark.clientWidth;
+    ftMark.style.fontSize = '100px';
+    var w = sp.getBoundingClientRect().width;
+    if (w) ftMark.style.fontSize = (100 * avail / w * .995) + 'px';
+  }
+
+  /* ---------- 헤더 「CO:KIT」 → 코킷 모션 구간 ---------- */
+  var kitsLink = $('.hdr-nav .hdr-link');
+  if (kitsLink) kitsLink.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    var tgt = $('#kits'); if (!tgt) return;
+    ev.preventDefault();
+    if (lenis) lenis.scrollTo(tgt, {duration: 1.2}); else tgt.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth'});
+  });
+
+  /* ======================================================================
+     헤더 워드마크 — 스크롤 방향으로 살짝 기울었다가 정면으로 돌아온다 (원본 3D 로고의 회전을 아주 작게)
+     ====================================================================== */
+  var word = $('.hdr-word'), L = {vel: 0, ang: 0, lastY: null};
+  function logoTick(dt) {
+    if (REDUCE) return;
+    var y = lenis ? lenis.scroll : scrollY;
+    if (L.lastY === null) L.lastY = y;
+    var dy = y - L.lastY; L.lastY = y;
+    if (Math.abs(dy) < innerHeight) L.vel = clamp(L.vel + dy * .012, -1, 1);
+    L.vel *= Math.pow(.86, dt / 16.7);
+    L.ang += (L.vel - L.ang) * Math.min(1, .16 * dt / 16.7);
+    if (Math.abs(L.ang) < .001 && Math.abs(L.vel) < .001) { if (word.style.transform) word.style.transform = ''; return; }
+    word.style.transform = 'rotateY(' + (L.ang * 28).toFixed(2) + 'deg) rotate(' + (L.ang * -5).toFixed(2) + 'deg)';
+  }
+
+  /* ---------- 부팅: 글꼴이 준비되면 하나의 rAF 루프 ---------- */
+  var lenis = null;
+  function boot() {
+    if (window.Lenis && !REDUCE && !/[?&]nolenis\b/.test(location.search)) { try { lenis = new Lenis({lerp: .1, smoothWheel: true}); } catch (err) { lenis = null; } }
+    tStart = performance.now();   /* 흰 면+comel이 글꼴 준비 뒤 최소 0.7초는 보이게 */
+    F.fit(); End.fit(); fitMark();
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { End.fit(); });
+    requestAnimationFrame(function () { requestAnimationFrame(live); });
+    var last = performance.now();
+    (function loop(now) {
+      var dt = Math.min(64, now - last); last = now;
+      if (lenis) lenis.raf(now);
+      F.tick(now); Reason.tick(now); Cta.tick(); End.tick(); logoTick(dt);
+      requestAnimationFrame(loop);
+    })(last);
+    var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { F.fit(); Reason.reset(); End.fit(); fitMark(); }, 200); });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+  function go() {
+    var fonts = D.fonts ? D.fonts.ready : Promise.resolve();
+    var once = false, run = function () { if (once) return; once = true; boot(); };
+    fonts.then(run, run); setTimeout(run, 2500);
+  }
+  addEventListener('load', function () { setTimeout(leave, 3500); }, {once: true});
+  addEventListener('pageshow', function (ev) { if (ev.persisted) pre.classList.add('is-gone'); });
+})();
+</script>
+<script>
+/* 코킷 모션 — main-d(v5) 포스터 격자 스크립트를 그대로 옮김. 바뀐 것: 시안 띠 높이 0, esc가 HTML을 이스케이프. */
+(function(){
+'use strict';
+/* ───────── 원본 영상(1080×1350 · 60fps · 240프레임)에서 잰 값 ───────── */
+const FRAMES = 240, FPS = 60;
+const CARD_H = 595, PITCH = 651;            // 카드 높이, 카드+간격(56)
+const LOOP_DIST = PITCH * 4;                // 한 바퀴에 4줄 = 2604
+/* 4열 배치: 네 열이 모두 틀 안에 온전히 보이게. 무대 폭 = 좌우 여백 + 열 수×420 + (열 수-1)×56 단위 */
+const CARD_W = 420, GAP_X = PITCH - CARD_H, SIDE = 56;   // 가로 간격 = 세로 간격(56)
+const COL_X = [0, 1, 2, 3].map(c => SIDE + c * (CARD_W + GAP_X));   // [56, 532, 1008, 1484]
+const TOP0 = 377 - PITCH;                   // 0프레임에서 첫 카드 윗변(-274)
+// 세 열 궤적 720점에 맞춘 값(평균 오차 1.15px): 같은 곡선, 열마다 6프레임씩 늦게 출발, 같은 시점에 도착
+const EASE = [0.5055, 0.0002, 0.0051, 0.9892];
+const COL_DELAY = [-0.02, 6.05, 12.07, 18.115];     // 프레임(넷째 열은 원본 세 열의 간격으로 이음)
+const COL_DUR = [235.79, 229.54, 223.60, 217.505];   // 프레임
+
+// 글자 카드가 다음 글자로 넘어가는 프레임(44~71은 카드가 화면 밖이라 5프레임 간격으로 메움)
+const GLYPH_AT = [2,5,14,21,28,36,43, 48,53,58,63,68,
+  72,77,79,84,89,91,96,100,105,108,112,117,122,124,129,134,136,141,146,151,153,158,163,165,170,
+  182,187,192,196,208,211,227,232,237];
+const GLYPHS = ["C","Ç","Ċ","D","E","É","Ė","Ě", "Ę","F","G","Ĝ","Ǧ",
+  "G","Ğ","Ǧ","Ģ","Ġ","H","Ħ","I","Í","Î","Ĭ","Ï","İ","Ì","Ī","Į","Ĩ","J","Ĵ","K","Ķ","L","Ĺ","Ļ","Ł",
+  "M","N","Ñ","Ŋ","O","Ó","Ő","Ö","O"];
+
+// 타이핑 포스터: 글자 수가 바뀌는 프레임. τ 0~239는 아래에서 올라오는 카드, 240~은 위에서 빠져나가는 카드.
+const WORD_A = "NEWSLETTER", WORD_B = "ARCHIVE";
+const B_TYPE = [33,34.5,36,37.5,39,40.5,42];
+const B_DEL  = [70,82,83,85,86,86.5,87];
+const A_TYPE = [118,136,143,146,149,152,154,155,156,158];
+const A_DEL  = [16,17,18,20,22,24,26,32,35,38].map(f => f + 240);
+const ACCENT = [79, 83];                    // 「살아남는」이 잠깐 보이는 구간
+const BL_TYPE = [162,165,168];              // 왼쪽 아래 줄에 붙는 글자
+const BR_TYPE = [153,156,165];              // 오른쪽 아래 줄에 붙는 글자
+const GLITCH = [12, 44];                    // 로고가 조각나 밀리는 구간
+
+/* ───────── 카드 배열(위→아래, 4장이 반복) — 4열 16장. 글자 카드 다섯 장은 한 열에 몰리거나 가로로 나란히 붙지 않게,
+   photo:N은 가로줄 순서(위 줄 왼쪽→오른쪽)로 최신 표지를 채운다. 모바일(2열)은 왼쪽 두 열을 쓴다. ───────── */
+const LAYOUT = [
+  ["letter",  "photo:2", "photo:5", "photo:8"],
+  ["photo:0", "photo:3", "red",     "photo:9"],
+  ["type",    "photo:4", "photo:6", "photo:10"],
+  ["photo:1", "logo",    "photo:7", "lines"],
+];
+
+const stage = document.getElementById("pwStage");
+if (!stage) return;
+const frame = stage.parentNode;
+const cols = [].slice.call(stage.querySelectorAll(".pw-col"));
+const mqNarrow = matchMedia("(max-width: 640px)");
+let NC = 4;                                  // 지금 쓰는 열 수
+const S = window.SIAN || { esc: s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]), LIVE: "https://refeeel.com" };
+const esc = S.esc, LIVE = S.LIVE || "https://refeeel.com";
+const ALL_URL = LIVE + "/REcontent";
+const q = new URLSearchParams(location.search);
+const FREEZE = q.has("pf") ? parseFloat(q.get("pf")) : null;   // ?pf=60 이면 그 프레임에서 멈춤
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* 사진 카드 → 최신 CO:KIT 표지(115·117은 빨간·타이핑 카드가 맡으므로 뺀다).
+   23판: 첫 바퀴(LAYOUT 4×4)에 11장, 바퀴가 돌 때마다 열마다 다음 표지로 이어 가 서로 다른 편이 PC 33개(사진 28 + 글자 카드 5)·모바일 31개 */
+const COVER = (window.EPISODES || []).filter(e => typeof e.n === "number" && e.img && e.n !== 117 && e.n !== 115)
+  .sort((a, b) => b.n - a.n).slice(0, 32);
+
+const live = { glyph: [], type: [], logo: [] };
+
+function cardHTML(kind){
+  if (kind.startsWith("photo:")) {
+    const e = COVER[+kind.slice(6)];
+    if (!e) return { cls: "pw-photo", href: ALL_URL, label: "CO:KIT 전체 보기", html: "" };
+    return { cls: "pw-photo", href: LIVE + e.l, bg: e.img, html:
+      `<span class="pw-ov"><span class="pw-no">NO.${esc(e.n)}</span><span class="pw-tt">${esc(e.t)}</span></span>` };
+  }
+  if (kind === "letter") return { cls: "pw-letter", href: ALL_URL, label: "CO:KIT 전체 보기", html: "<span>C</span>" };
+  if (kind === "red") return { cls: "pw-red", href: LIVE + "/rekit115", label: "CO:KIT 115 — 브랜딩이 없어서 마케팅을 해야", html:
+    `<div class="pw-mark">CO:KIT</div>
+     <div class="pw-row" style="top:calc(113*var(--u))">브랜딩이</div>
+     <div class="pw-row" style="top:calc(230*var(--u))">없어서<i></i></div>
+     <div class="pw-tiny">115<br>COMEL<br>2026</div>
+     <div class="pw-row" style="top:calc(347*var(--u))">마케팅을</div>
+     <div class="pw-row" style="top:calc(464*var(--u));border-bottom:calc(1*var(--u)) solid rgba(255,255,255,.28)">해야</div>` };
+  if (kind === "logo") return { cls: "pw-logo", href: ALL_URL, label: "CO:KIT 전체 보기", html:
+    `<div class="pw-mk">${[0,1,2,3,4].map(()=>"<b>CO:KIT</b>").join("")}</div>` };
+  if (kind === "type") return { cls: "pw-type", href: LIVE + "/rekit117", label: "CO:KIT 117 — 하루가 아니라 장기적으로 살아남는 법", html:
+    `<div class="pw-t1">하루가 아니라<br>장기적으로</div>
+     <div class="pw-acc">살아남는</div><div class="pw-arr">→ 법</div>
+     <div class="pw-mid">CO:KIT<br><span class="pw-w"></span></div>
+     <div class="pw-tiny">Every week, one letter</div>
+     <div class="pw-bl">COMEL<span class="pw-x"></span></div>
+     <div class="pw-br">EVERY<br><span class="pw-y">W</span></div>
+     <div class="pw-tiny2">Written by<br>Nakta</div>` };
+  if (kind === "lines") return { cls: "pw-lines", href: ALL_URL, label: "CO:KIT 전체 보기", html:
+    `<svg viewBox="0 0 420 595" fill="none" stroke="#111" stroke-width="1.1">
+       <path d="M0 52 H22 A138 114 0 0 1 160 166 M0 96 H22 A90 70 0 0 1 112 166 H160"/>
+       <path d="M0 214 L68 228 A150 150 0 0 1 218 378 M0 268 L44 274 A104 104 0 0 1 148 378"/>
+       <path d="M420 172 A70 86 0 0 0 350 258 H420 M420 300 A112 112 0 0 0 308 412 M420 352 A60 60 0 0 0 360 412"/>
+       <path d="M0 470 H60 A120 120 0 0 1 180 590 M300 595 A120 110 0 0 1 420 486"/>
+       <g fill="#111" stroke="none">
+         ${[[19,49],[19,93],[109,163],[157,163],[65,225],[41,271],[347,255],[305,409],[357,409],[57,467]]
+           .map(([x,y])=>`<rect x="${x}" y="${y}" width="6" height="6"/>`).join("")}
+       </g>
+     </svg><div class="pw-cap">40PX</div>` };
+}
+
+function barH(){ return 0; }   /* main-e에는 시안 띠가 없다 */
+let lastW = 0, lastH = 0;
+/* 열마다 이어지는 카드 순서: 첫 바퀴는 LAYOUT 그 열, 그 뒤로 화면에 쓰이지 않은 표지를 보이는 열에 번갈아 나눠 붙인다.
+   열마다 길이가 달라(PC 9·8·8·8장, 모바일 16·15장) 바퀴가 돌수록 열끼리 어긋나고, 한 편은 한 열에만 있어 한 화면에 두 번 보이지 않는다.
+   바퀴(4줄)가 끝나 처음 자리로 돌아갈 때 카드 i에 「4×바퀴 + i」번째 순서를 넣으면 바로 앞 화면과 이음매 없이 이어진다 */
+let SEQ = [], PAGE = -1, NEED = 0;
+const preloaded = new Set();
+/* 24판: 그래픽 카드(글자·빨간·타이핑·로고·선)를 표지 사이사이에 고르게. 모든 열이 같은 길이라 줄이 맞물리고,
+   연속 5줄(한 화면보다 넉넉히) 안에 같은 그래픽이 두 번 나오지 않으며, 연속 3줄 안에는 그래픽이 꼭 하나 이상 걸린다(배치는 미리 전수 검사해 고정).
+   PC 4열: 첫 4줄은 LAYOUT 그대로, 이어서 6줄 중 3줄에 그래픽 — 10줄 주기, 표지 32 + 그래픽 5 = 37편.
+   모바일 2열: 두 줄마다 그래픽 하나(열을 번갈아), 다섯 종류를 차례로 — 20줄 주기, 표지 30 + 그래픽 5 = 35편 */
+const GRID_PC_TAIL = [
+  ["p", "p", "p",      "p"],
+  ["p", "p", "letter", "p"],
+  ["p", "p", "p",      "p"],
+  ["p", "type", "p",   "p"],
+  ["p", "p", "p",      "logo"],
+  ["p", "p", "p",      "p"],
+];
+const GKINDS = ["letter", "red", "type", "logo", "lines"];
+function buildSeq(){
+  let grid, k;
+  if (NC === 4) { grid = LAYOUT.map(r => r.slice()).concat(GRID_PC_TAIL.map(r => r.slice())); k = 11; }
+  else {
+    grid = []; k = 0;
+    for (let r = 0; r < 20; r++) { const row = ["p", "p"]; if (r % 2 === 0) row[(r / 2) % 2] = GKINDS[(r / 2) % 5]; grid.push(row); }
+  }
+  grid.forEach(row => row.forEach((x, c) => { if (x === "p") row[c] = "photo:" + (k++); }));
+  SEQ = []; for (let c = 0; c < NC; c++) SEQ.push(grid.map(row => row[c]));
+}
+const kindAt = (c, p, i) => SEQ[c][(4 * p + i) % SEQ[c].length];
+function fill(p){
+  PAGE = p;
+  live.glyph = []; live.type = []; live.logo = [];
+  for (let c = 0; c < NC; c++) {
+    const cards = cols[c].children;
+    for (let i = 0; i < cards.length; i++) {
+      const el = cards[i], kind = kindAt(c, p, i), d = cardHTML(kind);
+      el.className = "pw-card " + d.cls;
+      el.href = d.href;
+      el.style.backgroundImage = d.bg ? 'url("' + d.bg + '")' : "";
+      if (d.label) el.setAttribute("aria-label", d.label); else el.removeAttribute("aria-label");
+      el.innerHTML = d.html;
+      const lap = Math.floor(i / 4);          // 0 = 처음부터 화면에 있던 장, 1 = 아래에서 올라오는 장
+      if (kind === "letter") live.glyph.push(el.firstChild);
+      if (kind === "type") live.type.push({ lap, w: el.querySelector(".pw-w"), x: el.querySelector(".pw-x"),
+        y: el.querySelector(".pw-y"), acc: el.querySelector(".pw-acc") });
+      if (kind === "logo") live.logo.push({ lap, parts: [...el.querySelectorAll("b")] });
+    }
+  }
+  preload(p + 1); preload(p + 2);
+}
+/* 다음 두 바퀴의 표지를 미리 불러 둔다(바퀴가 바뀌는 순간 빈 카드가 보이지 않게) */
+function preload(p){
+  for (let c = 0; c < NC; c++) for (let i = 0; i < NEED; i++) {
+    const k = kindAt(c, p, i); if (!k.startsWith("photo:")) continue;
+    const e = COVER[+k.slice(6)]; if (!e || preloaded.has(e.img)) continue;
+    preloaded.add(e.img); const im = new Image(); im.decoding = "async"; im.src = e.img;
+  }
+}
+function build(){
+  /* 폭 기준 --u(원본 ?fill 방식). 높이는 화면 높이(시안 띠 제외), 넘치는 아래는 잘린다. */
+  NC = mqNarrow.matches ? 2 : 4;
+  const w = frame.clientWidth;
+  const h = innerHeight - barH();
+  const u = w / (SIDE * 2 + NC * CARD_W + (NC - 1) * GAP_X);
+  lastW = w; lastH = h;
+  stage.style.width = w + "px"; stage.style.height = h + "px";
+  stage.style.setProperty("--u", u + "px");
+  stage._u = u;
+  /* 코킷 모션 카드의 좌우 끝 — CO:KIT 제목줄·comel/works 구간이 이 선에 맞춘다 */
+  document.documentElement.style.setProperty('--pw-edge', (frame.getBoundingClientRect().left + COL_X[0] * u) + 'px');
+  const need = Math.ceil((h / u - TOP0 + LOOP_DIST) / PITCH) + 1;
+  NEED = need; buildSeq();
+  cols.forEach((col, c) => {
+    col.innerHTML = "";
+    col.hidden = c >= NC;
+    if (c >= NC) return;
+    col.style.left = (COL_X[c] * u) + "px";
+    for (let i = 0; i < need; i++) {
+      const el = document.createElement("a");
+      el.style.cssText = `top:calc(${TOP0 + PITCH * i}*var(--u));`;
+      if (i >= 4) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); }   // 아래에서 올라오는 장(키보드 순서에서 뺌)
+      col.appendChild(el);
+    }
+  });
+  fill(PAGE < 0 ? 0 : PAGE);
+}
+
+/* cubic-bezier(x1,y1,x2,y2)의 y값 */
+function bez(x){
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  const [x1,y1,x2,y2] = EASE;
+  let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 30; i++) {
+    t = (lo + hi) / 2;
+    const xt = 3*(1-t)*(1-t)*t*x1 + 3*(1-t)*t*t*x2 + t*t*t;
+    if (xt < x) lo = t; else hi = t;
+  }
+  return 3*(1-t)*(1-t)*t*y1 + 3*(1-t)*t*t*y2 + t*t*t;
+}
+const scrollAt = (c, f) => LOOP_DIST * bez((f - COL_DELAY[c]) / COL_DUR[c]);
+const countLE = (arr, v) => { let n = 0; for (const a of arr) if (a <= v) n++; return n; };
+
+const SLICE = [[0,22,-26],[22,41,15],[41,58,-9],[58,79,21],[79,100,-14]];  // 위%·아래%·밀리는 거리
+
+const pageNow = () => FREEZE !== null || reduced ? 0 : Math.floor(elapsed / 1000 * FPS / FRAMES);
+function render(f){
+  const u = stage._u;
+  const pg = pageNow(); if (pg !== PAGE) fill(pg);
+  for (let c = 0; c < NC; c++)
+    cols[c].style.transform = `translate3d(0,${-scrollAt(c, f) * u}px,0)`;
+
+  const g = GLYPHS[countLE(GLYPH_AT, f)];
+  for (const el of live.glyph) if (el.textContent !== g) el.textContent = g;
+
+  for (const t of live.type) {
+    const tau = t.lap === 0 ? f + 240 : t.lap === 1 ? f : 0;
+    const nb = Math.max(0, countLE(B_TYPE, tau) - countLE(B_DEL, tau));
+    const na = Math.max(0, countLE(A_TYPE, tau) - countLE(A_DEL, tau));
+    const word = nb > 0 ? WORD_B.slice(0, nb) : WORD_A.slice(0, na);
+    if (t.w.textContent !== word) t.w.textContent = word;
+    const x = " 117".slice(0, [0,2,3,4][countLE(BL_TYPE, tau)]);
+    if (t.x.textContent !== x) t.x.textContent = x;
+    const y = "WEEK".slice(0, 1 + countLE(BR_TYPE, tau));
+    if (t.y.textContent !== y) t.y.textContent = y;
+    t.acc.style.visibility = (tau >= ACCENT[0] && tau < ACCENT[1]) ? "visible" : "hidden";
+  }
+
+  for (const l of live.logo) {
+    let k = 0;
+    if (l.lap === 0 && f > GLITCH[0] && f < GLITCH[1])
+      k = Math.sin(Math.PI * (f - GLITCH[0]) / (GLITCH[1] - GLITCH[0]));
+    l.parts.forEach((p, i) => {
+      const [a, b, dx] = SLICE[i];
+      p.style.clipPath = `inset(${a}% 0 ${100 - b}% 0)`;
+      p.style.transform = `translate3d(${dx * k * u}px,${(i - 2) * 2.5 * k * u}px,0) skewX(${dx * k * -0.5}deg)`;
+      p.style.opacity = 1 - 0.38 * k;
+    });
+  }
+}
+
+/* 재생: 원본과 같은 f = 경과초 × FPS mod FRAMES. 멈췄다 다시 켜도 이어지도록 경과 시간을 누적한다. */
+let elapsed = 0, last = null, raf = 0, inView = false;
+const curF = () => FREEZE !== null ? FREEZE : reduced ? 0 : (elapsed / 1000 * FPS) % FRAMES;
+function tick(now){
+  if (last !== null) elapsed += Math.min(100, now - last);
+  last = now;
+  render(curF());
+  raf = requestAnimationFrame(tick);
+}
+function run(){
+  const on = inView && !document.hidden && FREEZE === null && !reduced;
+  if (on && !raf) { last = null; raf = requestAnimationFrame(tick); }
+  else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+}
+function start(){
+  build();
+  render(curF());
+}
+start();
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }, { threshold: 0 }).observe(stage);
+} else { inView = true; run(); }
+document.addEventListener("visibilitychange", run);
+let rzT = 0;
+addEventListener("resize", () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    const h = innerHeight - barH();
+    if (frame.clientWidth !== lastW || h !== lastH || (mqNarrow.matches ? 2 : 4) !== NC) start();
+  }, 120);
+}, { passive: true });
+})();
+
+</script>
+</body>
+</html>
