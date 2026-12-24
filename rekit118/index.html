@@ -365,6 +365,43 @@
  .rk118.fx-on .dg:not(.is-in) .g11__dots i.on{background:#ededed}
  .rk118.fx-on .dg:not(.is-in) .g11__ln{transform:none}
 }
+
+/* ── 비교판 ?em=1 (기본 화면 영향 없음) ── */
+.rk118 .emdg{display:none}
+.rk118.em-1 .emdg{display:block}
+.rk118.em-1 .em-c{background:var(--lime);color:var(--ink);font-weight:600;padding:0 .08em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rk118 .dg.emdg{margin:112px 0 120px}
+/* H: 단계마다 줄어드는 선 + 그 단계의 사람(500) + 그 사람의 질문(800). 세 줄 위→아래, 선 길이 100%·62%·30% */
+.rk118 .emh__grid{display:flex;flex-direction:column;gap:34px;width:min(100%,440px);margin:0 auto}
+.rk118 .emh__row{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.rk118 .emh__ln{display:block;width:calc(100% * var(--w));height:3px;background:#ededed;transform-origin:0 50%;transition:transform .8s cubic-bezier(.65,0,.35,1) var(--d)}
+.rk118 .emh__lab,.rk118 .emh__q{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:-.01em;color:#ededed;word-break:keep-all;transition:opacity .6s ease var(--d)}
+.rk118 .emh__q{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin-top:-4px}
+/* I: 세 질문을 왼쪽 세로선 하나로 묶고, 선 끝에서 꺾여 「브랜드 전략」(800) */
+.rk118 .emi__box{position:relative;width:min(100%,440px);margin:0 auto;padding-left:26px}
+.rk118 .emi__v{position:absolute;left:0;top:.35em;bottom:calc(19px * .6);width:1px;background:#ededed;transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.65,0,.35,1) .15s}
+.rk118 .emi__list{display:flex;flex-direction:column;gap:18px}
+.rk118 .emi__it{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:-.01em;color:#ededed;word-break:keep-all;transition:opacity .6s ease var(--d)}
+.rk118 .emi__end{position:relative;display:flex;align-items:center;margin-top:34px}
+.rk118 .emi__h{position:absolute;left:-26px;top:50%;width:18px;height:1px;background:#ededed;transform-origin:0 50%;transition:transform .4s ease 1.5s}
+.rk118 .emi__p{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#ededed;transition:opacity .6s ease 1.85s}
+.rk118.fx-on .dg:not(.is-in) .emh__ln{transform:scaleX(0)}
+.rk118.fx-on .dg:not(.is-in) .emh__lab,.rk118.fx-on .dg:not(.is-in) .emh__q,.rk118.fx-on .dg:not(.is-in) .emi__it,.rk118.fx-on .dg:not(.is-in) .emi__p{opacity:0}
+.rk118.fx-on .dg:not(.is-in) .emi__v{transform:scaleY(0)}
+.rk118.fx-on .dg:not(.is-in) .emi__h{transform:scaleX(0)}
+@media (max-width:767px){
+ .rk118 .dg.emdg{margin:80px 0 88px}
+ .rk118 .emh__grid{gap:28px}
+ .rk118 .emh__lab,.rk118 .emi__it{font-size:13.5px}
+ .rk118 .emh__q,.rk118 .emi__p{font-size:16px}
+ .rk118 .emi__box{padding-left:22px}
+ .rk118 .emi__h{left:-22px;width:14px}
+ .rk118 .emi__list{gap:14px}
+ .rk118 .emi__end{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rk118.fx-on .dg:not(.is-in) .emh__ln,.rk118.fx-on .dg:not(.is-in) .emi__v,.rk118.fx-on .dg:not(.is-in) .emi__h{transform:none!important}
+}
 </style>
 </head>
 <body style="margin:0;background:#050505">
@@ -395,7 +432,7 @@
 
         <div class="msg"><svg class="msg__av" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rk118av1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a9b3"/><stop offset="1" stop-color="#868a93"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#rk118av1)"/><circle cx="20" cy="15.5" r="6.6" fill="#fff"/><path d="M7.6 33.2c2.3-5.6 7.1-8.4 12.4-8.4s10.1 2.8 12.4 8.4A19.9 19.9 0 0 1 20 40a19.9 19.9 0 0 1-12.4-6.8z" fill="#fff"/></svg><span class="msg__typing" aria-hidden="true"><i></i><i></i><i></i></span><p class="msg__b">컨설팅받고 확 달라진 사람들은, 방법이 뭐였어요?</p></div>
         <p>얼마 전 국내에서 가장 큰 강의 플랫폼의 대표를 만났을 때 받은 질문입니다. 제게 무언가 확실한 답을 원하는 듯했죠. 그래야 강의로 만들어서 팔 수 있을 테니까요.</p>
-        <p>그러나 저는 대답을 하지 못했습니다. 그리고 이 질문은 컨설팅을 문의하는 사람들에게도, DM으로도 자주 듣는 질문이기도 하죠. 하지만 이 경우에도 ‘이거다’라는 답을 하지 못합니다. 각자가 모두 달랐기 때문입니다.</p>
+        <p>그러나 저는 대답을 하지 못했습니다. 그리고 이 질문은 컨설팅을 문의하는 사람들에게도, DM으로도 자주 듣는 질문이기도 하죠. 하지만 이 경우에도 ‘이거다’라는 답을 하지 못합니다. <span class="em-c">각자가 모두 달랐기 때문입니다.</span></p>
         <p class="art-note">제 코킷을 보는 분들이라면 상황에 맞지 않는 조언이 상황을 더 악화시킨다는 사례들을 수없이 봤을 거예요. 저는 코킷을 통해 제 사업과 다양한 고객들의 상황과 문제, 해결 방식에 대해 기록하고 있습니다.</p>
         <p>누구는 인스타 프로필에 걸어둔 링크를 바꿨습니다. 누구는 그 링크를 누르면 나오는 목록의 순서를 바꿨고, 누구는 랜딩페이지(광고나 링크를 누른 사람이 도착하는 페이지)를 바꿨어요. 누구는 광고를 시작했고, 누구는 당근을, 누구는 자사몰을 손봤습니다. 상품을 바꾼 사람도 있고, 회사를 바꾼 사람도 있고, 인스타 릴스 하나로 달라진 사람도 있어요.</p>
         <p>그 외 시딩을 주력으로 브랜드로 키우던 사람에게는 정리하는 스킬을, 하루에 20개가 넘는 제품을 공구하는 사람에게는 대시보드를, 매일 경쟁사 리서치를 자동화해서 광고 카피를 만들 수 있게 도와줬죠.</p>
@@ -413,7 +450,7 @@
         <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">02</span><i class="art-sec__sq"></i></div>
         <p><span class="art-lead">온라인에서 교육을 파는</span> 한 사람은 요즘 매출이 줄었다면서 인스타 계정과 콘텐츠 방향에 대한 고민을 털어놨습니다. 그리고 제가 제안한 건 하나였어요. 프로필의 링크요.</p>
         <p>인스타 프로필이든 홈페이지든, 링크를 누르면 전부 카카오톡 채널 상담으로 이어졌습니다. 예전에 받은 컨설팅에서 그렇게 들었다고 해요. 교육 상품은 금액대가 높으니 일단 상담으로 들어오게 하고, 그 뒤에 설득하면 된다고요. 1:1로 문의를 해야 설득할 기회가 생긴다고.</p>
-        <p>틀린 말은 아닙니다. 그렇게 하면 문의한 사람 중에 결제하는 사람의 비율은 늘 수 있어요. 그런데 문의하는 사람 자체가 줄어든다면요?</p>
+        <p>틀린 말은 아닙니다. 그렇게 하면 문의한 사람 중에 결제하는 사람의 비율은 늘 수 있어요. <span class="em-c">그런데 문의하는 사람 자체가 줄어든다면요?</span></p>
         <!--dg:1--><figure class="dg g11 g11--end" aria-label="문의 3명은 결제율 100%, 문의 10명은 결제율 50%이지만 결제한 사람은 3명과 5명"><div class="dg__vis g11__grid" aria-hidden="true"><span class="g11__dots"><i class="on" style="--d:0.00s;--f:0.08s"></i><i class="on" style="--d:0.10s;--f:0.18s"></i><i class="on" style="--d:0.20s;--f:0.28s"></i></span><span class="g11__q" style="--d:0.45s">문의 3명</span><span class="g11__ln" style="--d:0.57s"></span><span class="g11__p" style="--d:0.75s">100%</span><span class="g11__dots"><i class="on" style="--d:1.05s;--f:1.60s"></i><i class="on" style="--d:1.10s;--f:1.67s"></i><i class="on" style="--d:1.15s;--f:1.74s"></i><i class="on" style="--d:1.20s;--f:1.81s"></i><i class="on" style="--d:1.25s;--f:1.88s"></i><i class="" style="--d:1.30s;--f:1.95s"></i><i class="" style="--d:1.35s;--f:2.02s"></i><i class="" style="--d:1.40s;--f:2.09s"></i><i class="" style="--d:1.45s;--f:2.16s"></i><i class="" style="--d:1.50s;--f:2.23s"></i></span><span class="g11__q" style="--d:2.05s">문의 10명</span><span class="g11__ln" style="--d:2.17s"></span><span class="g11__p" style="--d:2.35s">50%</span></div><div class="sr"><table><thead><tr><th scope="col"></th><th scope="col">결제율</th><th scope="col">결제</th></tr></thead><tbody><tr><th scope="row">문의 3명</th><td>100%</td><td>3명</td></tr><tr><th scope="row">문의 10명</th><td>50%</td><td>5명</td></tr></tbody></table></div></figure><!--/dg:1-->
         <p>요즘 사람들은 방문 상담은커녕 전화하는 것도, 카톡으로 문의하는 것도 귀찮아합니다. 묻기 전에 내가 궁금한 모든 질문과 고민의 답을 먼저 알고 싶어 해요. 알아볼 인내심은 없고, 다른 선택지는 너무나 많습니다.</p>
         <figure class="art-ill" style="--wash-orig:rgb(250, 236, 188)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_2_wash.png);mask-image:url(ill_2_wash.png)"></span><img class="art-ill__line" src="ill_2_line.png" alt="닫힌 문 앞에서 턱을 괴고 망설이다 발걸음을 돌리는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_2_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h2"><circle cx="973" cy="343" r="68"/></clipPath></defs><circle cx="973" cy="343" r="67" fill="#050505"/><g class="fx-look"><g clip-path="url(#rk118h2)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm2)"/><image href="ill_2_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.2s;animation-delay:0.3s"><circle cx="932" cy="328" r="7" fill="#050505"/><path d="M925.5,328 Q932,330.4 938.5,328" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="985" cy="345" r="7" fill="#050505"/><path d="M978.5,345 Q985,347.4 991.5,345" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><ellipse class="fx-step" style="animation-delay:0.0s" cx="768" cy="704" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.45s" cx="814" cy="716" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.9s" cx="860" cy="705" rx="20" ry="12" fill="#050505"/></svg></span></figure>
@@ -422,18 +459,20 @@
         <p class="art-punch">왜냐하면 당신에게는 브랜드가 없으니까요.</p>
         <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">03</span><i class="art-sec__sq"></i></div>
         <p><span class="art-lead">릴스를 터뜨리고</span>, 인스타 계정을 키우고, 시딩 제안을 하고, 메타 광고를 하고, 네이버에 배너 광고를 거는 일. 우리가 온 힘을 기울이는 이 일들은 결국 하나를 위한 것입니다. 사람을 우리의 판매 페이지로 데려와서, 거기서 설득하고, 사게 하는 것이요. 누군가 우리를 처음 알게 된 순간부터 사기까지 이어지는 이 길을 마케팅에서는 퍼널이라고 부릅니다.</p>
-        <p>퍼널은 형식을 넘어, 고객의 질문이 달라지는 과정이에요. 릴스를 본 사람이 궁금한 것과, 프로필 링크를 누른 사람이 궁금한 것과, 결제 버튼 앞에 선 사람이 궁금한 것은 다릅니다.</p>
+        <p><span class="em-c">퍼널은 형식을 넘어, 고객의 질문이 달라지는 과정이에요.</span> 릴스를 본 사람이 궁금한 것과, 프로필 링크를 누른 사람이 궁금한 것과, 결제 버튼 앞에 선 사람이 궁금한 것은 다릅니다.</p>
+        <figure class="dg emdg emh" aria-label="단계가 내려갈수록 사람은 줄고, 단계마다 묻는 것이 다르다"><div class="dg__vis emh__grid" aria-hidden="true"><span class="emh__row"><span class="emh__ln" style="--w:1.0;--d:0.00s"></span><span class="emh__lab" style="--d:0.35s">릴스를 본 사람</span><span class="emh__q" style="--d:0.55s">이 사람은 누구지?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.62;--d:0.90s"></span><span class="emh__lab" style="--d:1.25s">프로필 링크를 누른 사람</span><span class="emh__q" style="--d:1.45s">나한테 맞는 걸까?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.3;--d:1.80s"></span><span class="emh__lab" style="--d:2.15s">결제 버튼 앞에 선 사람</span><span class="emh__q" style="--d:2.35s">왜 지금 이걸 사야 하지?</span></span></div><div class="sr"><ul><li>릴스를 본 사람: 이 사람은 누구지?</li><li>프로필 링크를 누른 사람: 나한테 맞는 걸까?</li><li>결제 버튼 앞에 선 사람: 왜 지금 이걸 사야 하지?</li></ul></div></figure>
         <p>그 단계에 도착한 사람은 무엇을 궁금해할까. 어떻게 해야 사기로 마음먹을까. 단계마다 그 답이 준비되어 있어야 합니다.</p>
         <p>퍼널을 제대로 갖춰야 하는 가장 강한 이유가 이겁니다.  당신에게 브랜드가 없어서요. 브랜드가 있는 사람에게는 사람들이 알아서 찾아오고 알아서 묻습니다. 브랜드가 없는 사람은 묻기 전에 준비하고 레드카펫을 깔아두고 극진히 대접해야 하죠. 어디서 불편해할까? 를 초조하게 지켜보고 캐치하면서요. (사람들이 어디에서 이탈하는가, CTR은 높은데 왜 ROAS는 이 모양이지? = 사람들이 일단 가게에 들어오긴 하는데... 왜 아무것도 안 사고 나가지?)</p>
         <p>앞에서 말한 사람들이 바꾼 것도 결국 이것이었습니다. 누구는 프로필 링크에서, 누구는 랜딩페이지에서, 누구는 자사몰에서 그 답이 비어 있었어요.</p>
         <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">04</span><i class="art-sec__sq"></i></div>
         <p><span class="art-lead">그런데 단계마다</span> 답을 준비하려면 먼저 정해져 있어야 하는 것들이 있습니다. 당신이 누구이고, 왜 이걸 만들었는지. 당신의 타겟 고객은 누구이며 그 고객의 문제는 무엇인지. 수많은 대안 중에 왜 이걸 사야 하는지.</p>
-        <p>그게 주로 제가 하는 브랜드 전략이라는 일입니다.</p>
+        <figure class="dg emdg emi" aria-label="세 질문의 답이 모인 것이 브랜드 전략이다"><div class="dg__vis emi__box" aria-hidden="true"><span class="emi__v"></span><span class="emi__list"><span class="emi__it" style="--d:0.25s">나는 누구이고, 왜 이걸 만들었나</span><span class="emi__it" style="--d:0.70s">고객은 누구이고, 그 고객의 문제는 무엇인가</span><span class="emi__it" style="--d:1.15s">수많은 대안 중에 왜 이걸 사야 하나</span></span><span class="emi__end"><span class="emi__h"></span><span class="emi__p">브랜드 전략</span></span></div><div class="sr"><ul><li>나는 누구이고, 왜 이걸 만들었나</li><li>고객은 누구이고, 그 고객의 문제는 무엇인가</li><li>수많은 대안 중에 왜 이걸 사야 하나</li></ul><p>세 답이 모인 것이 브랜드 전략</p></div></figure>
+        <p><span class="em-c">그게 주로 제가 하는 브랜드 전략이라는 일입니다.</span></p>
         <p>그리고 이걸 갖춰가는 것이 당신이 브랜드가 되어가는 과정, 브랜딩이에요. 당신이 브랜딩이라고 알고 있는 건 대다수가 디자인이고, 바이럴(입소문이 난 것처럼 퍼뜨리는 홍보)이고, SNS 계정 세팅입니다. 그 셋은 고객의 어떤 질문에도 답하지 않아요.</p>
         <p>그날 제가 대답하지 못한 이유도 같습니다. 이 답은 사업마다 다르고, 비어 있는 자리도 사업마다 다르니까요.</p>
         <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">05</span><i class="art-sec__sq"></i></div>
         <p><span class="art-lead">그리고 비어 있는</span> 자리가 하나뿐인 사업은 없습니다. 실제 컨설팅을 하다보면 고칠 곳이 다섯 개, 여섯 개씩 보여요. 그리고 화면 너머에서 혼란스러운 표정을 늘 보죠. 그러나 비행기 전체에 철판을 덧댈 수 없듯이 전부를 한 번에 고칠 수는 없습니다. 일단 당장 출격해야 하니, 가장 핵심 문제부터 이야기해줍니다.</p>
-        <p>그리고 2차 세계대전의 폭격기처럼, 우리가 가장 먼저 들여다봐야 할 곳은 눈에 보이지 않아요. 정말 그렇더라구요.</p>
+        <p>그리고 2차 세계대전의 폭격기처럼, <span class="em-c">우리가 가장 먼저 들여다봐야 할 곳은 눈에 보이지 않아요.</span> 정말 그렇더라구요.</p>
         <p>다음 코킷에서는 릴스가 60만 회 가까이 나오고 광고에 석 달 동안 5,400만 원을 쓰고도, 정작 엔진은 보지 못했던 한 브랜드의 이야기를 하려고 합니다.</p>
         <figure class="art-ill" style="--wash-orig:rgb(212, 221, 199)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_3_wash.png);mask-image:url(ill_3_wash.png)"></span><img class="art-ill__line" src="ill_3_line.png" alt="철판 한 장을 들고 비행기 엔진에 대려는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm3" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_3_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h3"><circle cx="677" cy="328" r="69"/></clipPath><clipPath id="rk118pl"><polygon points="838,353 933,350 890,492 800,488"/></clipPath><linearGradient id="rk118gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="677" cy="328" r="68" fill="#050505"/><g class="fx-nod"><g clip-path="url(#rk118h3)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm3)"/><image href="ill_3_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.6s;animation-delay:0.9s"><circle cx="698" cy="330" r="6" fill="#050505"/><path d="M692,330 Q698,332.4 704,330" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="740" cy="327" r="6" fill="#050505"/><path d="M734,327 Q740,329.4 746,327" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><g clip-path="url(#rk118pl)"><rect class="fx-glint" x="820" y="340" width="70" height="170" fill="url(#rk118gl)" transform="skewX(-14)"/></g></svg></span></figure>
         <p>당신의 엔진은 무엇인가요?</p>
@@ -495,5 +534,6 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 <script>(function(){var b=document.querySelector(".rk118 .btn-move");if(!b)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){b.classList.add("tg-on");return}var t=null,on=false;function step(){on=!on;b.classList.toggle("tg-on",on);t=setTimeout(step,on?2600:900)}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(t===null){on=false;b.classList.remove("tg-on");t=setTimeout(step,500)}}else{clearTimeout(t);t=null}},{threshold:.6});o.observe(b)})();</script>
 <script>(function(){var m=/[?&]lead=([12])/.exec(location.search);if(m){var r=document.querySelector(".rk118");if(r)r.classList.add("lead-"+m[1])}})();</script>
 <script>(function(){var e=document.querySelector(".rk118 .end");if(!e)return;var on=null;function bg(){var r=e.getBoundingClientRect();var v=r.top<innerHeight*.5;if(v===on)return;on=v;var c=v?"#f5f6f7":"#050505";document.documentElement.style.background=c;document.body.style.background=c}bg();addEventListener("scroll",bg,{passive:true});addEventListener("resize",bg)})();</script>
+<script>(function(){if(/[?&]em=1\b/.test(location.search)){var r=document.querySelector(".rk118");if(r)r.classList.add("em-1")}})();</script>
 </body>
 </html>
