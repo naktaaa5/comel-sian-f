@@ -494,5 +494,6 @@ ms.forEach(function(m){io.observe(m)})})();</script>
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})});f.forEach(function(e){io.observe(e)})})();</script><!--/ill-js-->
 <script>(function(){var b=document.querySelector(".rk118 .btn-move");if(!b)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){b.classList.add("tg-on");return}var t=null,on=false;function step(){on=!on;b.classList.toggle("tg-on",on);t=setTimeout(step,on?2600:900)}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(t===null){on=false;b.classList.remove("tg-on");t=setTimeout(step,500)}}else{clearTimeout(t);t=null}},{threshold:.6});o.observe(b)})();</script>
 <script>(function(){var m=/[?&]lead=([12])/.exec(location.search);if(m){var r=document.querySelector(".rk118");if(r)r.classList.add("lead-"+m[1])}})();</script>
+<script>(function(){var e=document.querySelector(".rk118 .end");if(!e)return;var on=null;function bg(){var r=e.getBoundingClientRect();var v=r.top<innerHeight*.5;if(v===on)return;on=v;var c=v?"#f5f6f7":"#050505";document.documentElement.style.background=c;document.body.style.background=c}bg();addEventListener("scroll",bg,{passive:true});addEventListener("resize",bg)})();</script>
 </body>
 </html>
