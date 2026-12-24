@@ -403,17 +403,25 @@
 }
 
 /*ck-edit*/
-/* ── 편집 모드(?edit=1, 로컬에서만) ── */
-.rk118.is-edit [data-ep]{cursor:text;border-radius:6px;transition:background-color .2s,box-shadow .2s}
-.rk118.is-edit [data-ep]:focus{outline:none;background-color:rgba(237,237,237,.045);box-shadow:0 0 0 10px rgba(237,237,237,.045)}
-.ck-bar{position:fixed;left:50%;bottom:24px;z-index:2147483000;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:#1d1d1f;box-shadow:0 0 0 1px rgba(255,255,255,.08);font-family:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
-.ck-bar button{height:34px;padding:0 15px;border:0;border-radius:99px;background:none;color:#ededed;font:600 13px/1 inherit;font-family:inherit;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s,opacity .2s}
-.ck-bar button:hover:not(:disabled){background:#2a2a2c}
+/* ── 편집기(?edit=1, 로컬에서만) ── */
+.rk118.is-edit article.art-col{outline:none;caret-color:#DFF000}
+.rk118.is-edit article.art-col [data-ep]{border-radius:6px;transition:background-color .2s,box-shadow .2s}
+.rk118.is-edit article.art-col [data-ep].ck-cur{background-color:rgba(237,237,237,.045);box-shadow:0 0 0 10px rgba(237,237,237,.045)}
+.rk118.is-edit article.art-col .ck-fig{outline:1px solid rgba(223,240,0,.55);outline-offset:10px;border-radius:4px}
+.rk118.is-edit article.art-col p:empty::before{content:'\200b'}
+.ck-bar{position:fixed;left:50%;bottom:24px;z-index:2147483000;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:#1d1d1f;box-shadow:0 0 0 1px rgba(255,255,255,.08);font-family:'SUIT Variable','SUIT',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;user-select:none;-webkit-user-select:none}
+.ck-bar .ck-g{display:flex;gap:2px}
+.ck-bar .ck-g[hidden]{display:none}
+.ck-bar .ck-sep{width:1px;height:18px;margin:0 4px;background:#3a3a3c}
+.ck-bar .ck-sep[hidden]{display:none}
+.ck-bar button{height:34px;padding:0 14px;border:0;border-radius:99px;background:none;color:#a3a3a6;font-family:inherit;font-size:13px;line-height:1;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+.ck-bar button:hover:not(:disabled){background:#2a2a2c;color:#ededed}
+.ck-bar button[aria-pressed="true"]{background:#3a3a3c;color:#fff}
 .ck-bar button:disabled{opacity:.32;cursor:default}
-.ck-bar .ck-save{margin-left:4px}
+.ck-bar .ck-save{color:#ededed}
 .ck-bar .ck-save:not(:disabled){background:#DFF000;color:#0b0b0a}
-.ck-bar .ck-save:not(:disabled):hover{background:#e8f53a}
-.ck-bar .ck-msg{max-width:340px;padding:0 10px 0 6px;color:#ff8a80;font:500 12.5px/1.3 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-bar .ck-save:not(:disabled):hover{background:#e8f53a;color:#0b0b0a}
+.ck-bar .ck-msg{max-width:360px;padding:0 10px 0 6px;color:#ff8a80;font-size:12.5px;line-height:1.3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ck-bar .ck-msg:empty{display:none}
 /*ck-edit-end*/
 </style>
@@ -443,55 +451,52 @@
   <main class="sheet">
     <div class="inner">
       <article class="art-col" id="artCol">
-
-        <div class="msg"><svg class="msg__av" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rk118av1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a9b3"/><stop offset="1" stop-color="#868a93"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#rk118av1)"/><circle cx="20" cy="15.5" r="6.6" fill="#fff"/><path d="M7.6 33.2c2.3-5.6 7.1-8.4 12.4-8.4s10.1 2.8 12.4 8.4A19.9 19.9 0 0 1 20 40a19.9 19.9 0 0 1-12.4-6.8z" fill="#fff"/></svg><span class="msg__typing" aria-hidden="true"><i></i><i></i><i></i></span><p class="msg__b" data-ep="0">컨설팅받고 확 달라진 사람들은, 방법이 뭐였어요?</p></div>
-        <p data-ep="1">얼마 전 국내에서 가장 큰 강의 플랫폼의 대표를 만났을 때 받은 질문입니다. 제게 무언가 확실한 답을 원하는 듯했죠. 그래야 강의로 만들어서 팔 수 있을 테니까요.</p>
-        <p data-ep="2">그러나 저는 대답을 하지 못했습니다. 그리고 이 질문은 컨설팅을 문의하는 사람들에게도, DM으로도 자주 듣는 질문이기도 하죠. 하지만 이 경우에도 ‘이거다’라는 답을 하지 못합니다. <strong>각자가 모두 달랐기 때문입니다.</strong></p>
-        <p class="art-note" data-ep="3">제 코킷을 보는 분들이라면 상황에 맞지 않는 조언이 상황을 더 악화시킨다는 사례들을 수없이 봤을 거예요. 저는 코킷을 통해 제 사업과 다양한 고객들의 상황과 문제, 해결 방식에 대해 기록하고 있습니다.</p>
-        <p data-ep="4">누구는 인스타 프로필에 걸어둔 링크를 바꿨습니다. 누구는 그 링크를 누르면 나오는 목록의 순서를 바꿨고, 누구는 랜딩페이지(광고나 링크를 누른 사람이 도착하는 페이지)를 바꿨어요. 누구는 광고를 시작했고, 누구는 당근을, 누구는 자사몰을 손봤습니다. 상품을 바꾼 사람도 있고, 회사를 바꾼 사람도 있고, 인스타 릴스 하나로 달라진 사람도 있어요.</p>
-        <p data-ep="5">그 외 시딩을 주력으로 브랜드로 키우던 사람에게는 정리하는 스킬을, 하루에 20개가 넘는 제품을 공구하는 사람에게는 대시보드를, 매일 경쟁사 리서치를 자동화해서 광고 카피를 만들 수 있게 도와줬죠.</p>
-        <p data-ep="6">복잡해 보이던 문제가 아주 단순하게 풀린 경우들입니다. 그러나 이 중에서도 인스타 프로필 링크를 바꿔서 매출이 달라진 사람은, 링크가 문제였던 사람뿐입니다. 하지만 대개 우리는 내 사업에서 어디가 문제인지는 잘 보이지 않아요. (저도 마찬가지)</p>
-        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">01</span><i class="art-sec__sq"></i></div>
-        <p data-ep="7"><span class="art-lead">2차 세계대전에서</span> 미국은 폭격기로 독일의 공장을 부수려 했습니다. 폭격기 한 대에는 열 명이 탔어요. 한 대가 돌아오지 못하면 비행기 한 대와 함께 훈련된 사람 열 명을 잃는 겁니다.</p>
-        <p data-ep="8">1943년 10월 14일 하루에만 291대가 출격해서 60대가 돌아오지 못했습니다. 600명이 넘는 승무원이 죽거나 포로가 됐어요. 이런 날이 이어지면 비행기를 만드는 속도도, 사람을 훈련시키는 속도도 잃는 속도를 따라갈 수 없습니다. 전쟁을 이어갈 수 있느냐가 걸린 문제였어요.</p>
-        <p data-ep="9">그래서 돌아온 비행기의 총탄 자국을 조사했습니다. 격추되는 비행기를 줄이려면 철판을 덧대야 하는데, 어디에 대야 할지 알아내려던 거예요.</p>
-        <p data-ep="10">전부 다 덧대면 좋겠지만, 그러면 비행기가 무거워져서 제대로 날지 못합니다. 꼭 필요한 곳을 골라야 했어요.</p>
-        <p data-ep="11">돌아온 비행기들을 보니 날개와 동체에는 총탄 자국이 많았고, 엔진 쪽에는 드물었습니다. 그렇다면 가장 많이 맞는 날개와 동체에 철판을 대는 게 당연해 보이죠.</p>
-        <figure class="art-ill" style="--wash-orig:rgb(214, 224, 233)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_1_wash.png);mask-image:url(ill_1_wash.png)"></span><img class="art-ill__line" src="ill_1_line.png" alt="날개와 꼬리에는 총알 자국이 가득하지만 엔진에는 자국이 없는 폭격기와, 자국을 세는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_1_wash.png" width="1600" height="900"/></mask><clipPath id="rk118p0"><rect x="563" y="240" width="66" height="28"/><rect x="657" y="240" width="66" height="28"/></clipPath><clipPath id="rk118p1"><rect x="857" y="240" width="66" height="28"/><rect x="951" y="240" width="66" height="28"/></clipPath><clipPath id="rk118h1"><circle cx="1346" cy="343" r="31"/></clipPath></defs><rect x="563" y="240" width="66" height="28" fill="#050505"/><rect x="657" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:643px 253px;animation-delay:0.0s"><g clip-path="url(#rk118p0)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><rect x="857" y="240" width="66" height="28" fill="#050505"/><rect x="951" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:937px 253px;animation-delay:0.07s"><g clip-path="url(#rk118p1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><circle cx="1346" cy="343" r="30" fill="#050505"/><g class="fx-count"><g clip-path="url(#rk118h1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.4s;animation-delay:0.6s"><circle cx="1334" cy="344" r="3.5" fill="#050505"/><path d="M1330.5,344 Q1334,346.4 1337.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="1342" cy="344" r="3.5" fill="#050505"/><path d="M1338.5,344 Q1342,346.4 1345.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g></svg></span></figure>
-        <p data-ep="12">통계학자 에이브러햄 왈드가 주목한 건 <strong>조사할 수 없었던 비행기</strong>였습니다. 엔진에 맞은 비행기는 기지까지 돌아오지 못했고, 그러니 돌아온 비행기를 아무리 많이 살펴봐도 엔진에 난 총탄 자국은 좀처럼 볼 수 없었던 겁니다.</p>
-        <p data-ep="13"><mark class="hl-orange">보강해야 할 곳은 총알 자국이 없던 엔진이었습니다.</mark></p>
-        <p data-ep="14">이렇듯 가장 중요한 문제는 우리 눈에 보이지 않는 경우가 많습니다. 그리고 그 문제를 알아차릴 때쯤에는 이미 수많은 비행기를 잃은 뒤일 거예요.</p>
-        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">02</span><i class="art-sec__sq"></i></div>
-        <p data-ep="15"><span class="art-lead">온라인에서 교육을 파는</span> 한 사람은 요즘 매출이 줄었다면서 인스타 계정과 콘텐츠 방향에 대한 고민을 털어놨습니다. 그리고 제가 제안한 건 하나였어요. 프로필의 링크요.</p>
-        <p data-ep="16">인스타 프로필이든 홈페이지든, 링크를 누르면 전부 카카오톡 채널 상담으로 이어졌습니다. 예전에 받은 컨설팅에서 그렇게 들었다고 해요. 교육 상품은 금액대가 높으니 일단 상담으로 들어오게 하고, 그 뒤에 설득하면 된다고요. 1:1로 문의를 해야 설득할 기회가 생긴다고.</p>
-        <p data-ep="17">틀린 말은 아닙니다. 그렇게 하면 문의한 사람 중에 결제하는 사람의 비율은 늘 수 있어요. <strong>그런데 문의하는 사람 자체가 줄어든다면요?</strong></p>
-        <!--dg:1--><figure class="dg g11 g11--end" aria-label="문의 3명은 결제율 100%, 문의 10명은 결제율 50%이지만 결제한 사람은 3명과 5명"><div class="dg__vis g11__grid" aria-hidden="true"><span class="g11__dots"><i class="on" style="--d:0.00s;--f:0.08s"></i><i class="on" style="--d:0.10s;--f:0.18s"></i><i class="on" style="--d:0.20s;--f:0.28s"></i></span><span class="g11__q" style="--d:0.45s">문의 3명</span><span class="g11__ln" style="--d:0.57s"></span><span class="g11__p" style="--d:0.75s">100%</span><span class="g11__dots"><i class="on" style="--d:1.05s;--f:1.60s"></i><i class="on" style="--d:1.10s;--f:1.67s"></i><i class="on" style="--d:1.15s;--f:1.74s"></i><i class="on" style="--d:1.20s;--f:1.81s"></i><i class="on" style="--d:1.25s;--f:1.88s"></i><i class="" style="--d:1.30s;--f:1.95s"></i><i class="" style="--d:1.35s;--f:2.02s"></i><i class="" style="--d:1.40s;--f:2.09s"></i><i class="" style="--d:1.45s;--f:2.16s"></i><i class="" style="--d:1.50s;--f:2.23s"></i></span><span class="g11__q" style="--d:2.05s">문의 10명</span><span class="g11__ln" style="--d:2.17s"></span><span class="g11__p" style="--d:2.35s">50%</span></div><div class="sr"><table><thead><tr><th scope="col"></th><th scope="col">결제율</th><th scope="col">결제</th></tr></thead><tbody><tr><th scope="row">문의 3명</th><td>100%</td><td>3명</td></tr><tr><th scope="row">문의 10명</th><td>50%</td><td>5명</td></tr></tbody></table></div></figure><!--/dg:1-->
-        <p data-ep="18">요즘 사람들은 방문 상담은커녕 전화하는 것도, 카톡으로 문의하는 것도 귀찮아합니다. 묻기 전에 내가 궁금한 모든 질문과 고민의 답을 먼저 알고 싶어 해요. 알아볼 인내심은 없고, 다른 선택지는 너무나 많습니다.</p>
-        <figure class="art-ill" style="--wash-orig:rgb(250, 236, 188)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_2_wash.png);mask-image:url(ill_2_wash.png)"></span><img class="art-ill__line" src="ill_2_line.png" alt="닫힌 문 앞에서 턱을 괴고 망설이다 발걸음을 돌리는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_2_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h2"><circle cx="973" cy="343" r="68"/></clipPath></defs><circle cx="973" cy="343" r="67" fill="#050505"/><g class="fx-look"><g clip-path="url(#rk118h2)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm2)"/><image href="ill_2_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.2s;animation-delay:0.3s"><circle cx="932" cy="328" r="7" fill="#050505"/><path d="M925.5,328 Q932,330.4 938.5,328" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="985" cy="345" r="7" fill="#050505"/><path d="M978.5,345 Q985,347.4 991.5,345" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><ellipse class="fx-step" style="animation-delay:0.0s" cx="768" cy="704" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.45s" cx="814" cy="716" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.9s" cx="860" cy="705" rx="20" ry="12" fill="#050505"/></svg></span></figure>
-        <p data-ep="19">문의한 사람이 결제하는 비율은 그대로인데 매출이 줄었다면, 문의까지 온 사람이 줄어든 겁니다. 이걸 보지 않고 ‘요즘 조회수가 떨어져서 그런가 보다’ 하면 비행기의 엉뚱한 곳에 철판을 덧대는 꼴이 되는 거겠죠. 비행기는 무거워져서 더 날지 못하고, 돌아오지 않는 비행기를 보며 도대체 왜!!!! 냐고 답답해하게 됩니다.</p>
-        <p data-ep="20">그럼 그 문의는 왜 그렇게 귀찮을까요? 그 수고를 들일 만큼 당신을 알지 못해서입니다. 이름난 강사라면 사람들은 카톡 문의라도 해요.</p>
-        <p class="art-punch" data-ep="21">왜냐하면 당신에게는 브랜드가 없으니까요.</p>
-        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">03</span><i class="art-sec__sq"></i></div>
-        <p data-ep="22"><span class="art-lead">릴스를 터뜨리고</span>, 인스타 계정을 키우고, 시딩 제안을 하고, 메타 광고를 하고, 네이버에 배너 광고를 거는 일. 우리가 온 힘을 기울이는 이 일들은 결국 하나를 위한 것입니다. 사람을 우리의 판매 페이지로 데려와서, 거기서 설득하고, 사게 하는 것이요. 누군가 우리를 처음 알게 된 순간부터 사기까지 이어지는 이 길을 마케팅에서는 <strong>퍼널</strong>이라고 부릅니다.</p>
-        <p data-ep="23"><mark class="hl-orange">퍼널은 형식을 넘어, 고객의 질문이 달라지는 과정이에요.</mark> 릴스를 본 사람이 궁금한 것과, 프로필 링크를 누른 사람이 궁금한 것과, 결제 버튼 앞에 선 사람이 궁금한 것은 다릅니다.</p>
-        <figure class="dg emdg emh" aria-label="단계가 내려갈수록 사람은 줄고, 단계마다 묻는 것이 다르다"><div class="dg__vis emh__grid" aria-hidden="true"><span class="emh__row"><span class="emh__ln" style="--w:1.0;--d:0.00s"></span><span class="emh__lab" style="--d:0.35s">릴스를 본 사람</span><span class="emh__q" style="--d:0.55s">이 사람은 누구지?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.62;--d:0.90s"></span><span class="emh__lab" style="--d:1.25s">프로필 링크를 누른 사람</span><span class="emh__q" style="--d:1.45s">나한테 맞는 걸까?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.3;--d:1.80s"></span><span class="emh__lab" style="--d:2.15s">결제 버튼 앞에 선 사람</span><span class="emh__q" style="--d:2.35s">왜 지금 이걸 사야 하지?</span></span></div><div class="sr"><ul><li>릴스를 본 사람: 이 사람은 누구지?</li><li>프로필 링크를 누른 사람: 나한테 맞는 걸까?</li><li>결제 버튼 앞에 선 사람: 왜 지금 이걸 사야 하지?</li></ul></div></figure>
-        <p data-ep="24">그 단계에 도착한 사람은 무엇을 궁금해할까. 어떻게 해야 사기로 마음먹을까. 단계마다 그 답이 준비되어 있어야 합니다.</p>
-        <p data-ep="25">퍼널을 제대로 갖춰야 하는 가장 강한 이유가 이겁니다.  당신에게 브랜드가 없어서요. 브랜드가 있는 사람에게는 사람들이 알아서 찾아오고 알아서 묻습니다. 브랜드가 없는 사람은 묻기 전에 준비하고 레드카펫을 깔아두고 극진히 대접해야 하죠. 어디서 불편해할까? 를 초조하게 지켜보고 캐치하면서요. (사람들이 어디에서 이탈하는가, CTR은 높은데 왜 ROAS는 이 모양이지? = 사람들이 일단 가게에 들어오긴 하는데... 왜 아무것도 안 사고 나가지?)</p>
-        <p data-ep="26">앞에서 말한 사람들이 바꾼 것도 결국 이것이었습니다. 누구는 프로필 링크에서, 누구는 랜딩페이지에서, 누구는 자사몰에서 그 답이 비어 있었어요.</p>
-        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">04</span><i class="art-sec__sq"></i></div>
-        <p data-ep="27"><span class="art-lead">그런데 단계마다</span> 답을 준비하려면 먼저 정해져 있어야 하는 것들이 있습니다. 당신이 누구이고, 왜 이걸 만들었는지. 당신의 타겟 고객은 누구이며 그 고객의 문제는 무엇인지. 수많은 대안 중에 왜 이걸 사야 하는지.</p>
-        <figure class="dg emdg emi" aria-label="세 질문의 답이 모인 것이 브랜드 전략이다"><div class="dg__vis emi__box" aria-hidden="true"><span class="emi__v"></span><span class="emi__list"><span class="emi__it" style="--d:0.25s">나는 누구이고, 왜 이걸 만들었나</span><span class="emi__it" style="--d:0.70s">고객은 누구이고, 그 고객의 문제는 무엇인가</span><span class="emi__it" style="--d:1.15s">수많은 대안 중에 왜 이걸 사야 하나</span></span><span class="emi__end"><span class="emi__h"></span><span class="emi__p">브랜드 전략</span></span></div><div class="sr"><ul><li>나는 누구이고, 왜 이걸 만들었나</li><li>고객은 누구이고, 그 고객의 문제는 무엇인가</li><li>수많은 대안 중에 왜 이걸 사야 하나</li></ul><p>세 답이 모인 것이 브랜드 전략</p></div></figure>
-        <p data-ep="28"><strong>그게 주로 제가 하는 브랜드 전략이라는 일입니다.</strong></p>
-        <p data-ep="29">그리고 이걸 갖춰가는 것이 당신이 브랜드가 되어가는 과정, <strong>브랜딩</strong>이에요. 당신이 브랜딩이라고 알고 있는 건 대다수가 디자인이고, 바이럴(입소문이 난 것처럼 퍼뜨리는 홍보)이고, SNS 계정 세팅입니다. 그 셋은 고객의 어떤 질문에도 답하지 않아요.</p>
-        <p data-ep="30">그날 제가 대답하지 못한 이유도 같습니다. 이 답은 사업마다 다르고, 비어 있는 자리도 사업마다 다르니까요.</p>
-        <div class="art-sec" aria-hidden="true" data-nv><span class="art-sec__num">05</span><i class="art-sec__sq"></i></div>
-        <p data-ep="31"><span class="art-lead">그리고 비어 있는</span> 자리가 하나뿐인 사업은 없습니다. 실제 컨설팅을 하다보면 고칠 곳이 다섯 개, 여섯 개씩 보여요. 그리고 화면 너머에서 혼란스러운 표정을 늘 보죠. 그러나 비행기 전체에 철판을 덧댈 수 없듯이 전부를 한 번에 고칠 수는 없습니다. 일단 당장 출격해야 하니, 가장 핵심 문제부터 이야기해줍니다.</p>
-        <p data-ep="32">그리고 2차 세계대전의 폭격기처럼, <strong>우리가 가장 먼저 들여다봐야 할 곳은 눈에 보이지 않아요.</strong> 정말 그렇더라구요.</p>
-        <p data-ep="33">다음 코킷에서는 릴스가 60만 회 가까이 나오고 광고에 석 달 동안 5,400만 원을 쓰고도, 정작 엔진은 보지 못했던 한 브랜드의 이야기를 하려고 합니다.</p>
-        <figure class="art-ill" style="--wash-orig:rgb(212, 221, 199)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_3_wash.png);mask-image:url(ill_3_wash.png)"></span><img class="art-ill__line" src="ill_3_line.png" alt="철판 한 장을 들고 비행기 엔진에 대려는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm3" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_3_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h3"><circle cx="677" cy="328" r="69"/></clipPath><clipPath id="rk118pl"><polygon points="838,353 933,350 890,492 800,488"/></clipPath><linearGradient id="rk118gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="677" cy="328" r="68" fill="#050505"/><g class="fx-nod"><g clip-path="url(#rk118h3)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm3)"/><image href="ill_3_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.6s;animation-delay:0.9s"><circle cx="698" cy="330" r="6" fill="#050505"/><path d="M692,330 Q698,332.4 704,330" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="740" cy="327" r="6" fill="#050505"/><path d="M734,327 Q740,329.4 746,327" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><g clip-path="url(#rk118pl)"><rect class="fx-glint" x="820" y="340" width="70" height="170" fill="url(#rk118gl)" transform="skewX(-14)"/></g></svg></span></figure>
-        <p data-ep="34">당신의 엔진은 무엇인가요?</p>
-
-
+        <div class="msg"><svg class="msg__av" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rk118av1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a9b3"/><stop offset="1" stop-color="#868a93"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#rk118av1)"/><circle cx="20" cy="15.5" r="6.6" fill="#fff"/><path d="M7.6 33.2c2.3-5.6 7.1-8.4 12.4-8.4s10.1 2.8 12.4 8.4A19.9 19.9 0 0 1 20 40a19.9 19.9 0 0 1-12.4-6.8z" fill="#fff"/></svg><span class="msg__typing" aria-hidden="true"><i></i><i></i><i></i></span><p class="msg__b" data-src="0" data-ep="0">컨설팅받고 확 달라진 사람들은, 방법이 뭐였어요?</p></div>
+        <p data-src="1" data-ep="1">얼마 전 국내에서 가장 큰 강의 플랫폼의 대표를 만났을 때 받은 질문입니다. 제게 무언가 확실한 답을 원하는 듯했죠. 그래야 강의로 만들어서 팔 수 있을 테니까요.</p>
+        <p data-src="2" data-ep="2">그러나 저는 대답을 하지 못했습니다. 그리고 이 질문은 컨설팅을 문의하는 사람들에게도, DM으로도 자주 듣는 질문이기도 하죠. 하지만 이 경우에도 ‘이거다’라는 답을 하지 못합니다. <strong>각자가 모두 달랐기 때문입니다.</strong></p>
+        <p class="art-note" data-src="3" data-ep="3">제 코킷을 보는 분들이라면 상황에 맞지 않는 조언이 상황을 더 악화시킨다는 사례들을 수없이 봤을 거예요. 저는 코킷을 통해 제 사업과 다양한 고객들의 상황과 문제, 해결 방식에 대해 기록하고 있습니다.</p>
+        <p data-src="4" data-ep="4">누구는 인스타 프로필에 걸어둔 링크를 바꿨습니다. 누구는 그 링크를 누르면 나오는 목록의 순서를 바꿨고, 누구는 랜딩페이지(광고나 링크를 누른 사람이 도착하는 페이지)를 바꿨어요. 누구는 광고를 시작했고, 누구는 당근을, 누구는 자사몰을 손봤습니다. 상품을 바꾼 사람도 있고, 회사를 바꾼 사람도 있고, 인스타 릴스 하나로 달라진 사람도 있어요.</p>
+        <p data-src="5" data-ep="5">그 외 시딩을 주력으로 브랜드로 키우던 사람에게는 정리하는 스킬을, 하루에 20개가 넘는 제품을 공구하는 사람에게는 대시보드를, 매일 경쟁사 리서치를 자동화해서 광고 카피를 만들 수 있게 도와줬죠.</p>
+        <p data-src="6" data-ep="6">복잡해 보이던 문제가 아주 단순하게 풀린 경우들입니다. 그러나 이 중에서도 인스타 프로필 링크를 바꿔서 매출이 달라진 사람은, 링크가 문제였던 사람뿐입니다. 하지만 대개 우리는 내 사업에서 어디가 문제인지는 잘 보이지 않아요. (저도 마찬가지)</p>
+        <div class="art-sec" aria-hidden="true" data-nv data-src="7"><span class="art-sec__num">01</span><i class="art-sec__sq"></i></div>
+        <p data-src="8" data-ep="7"><span class="art-lead">2차 세계대전에서</span> 미국은 폭격기로 독일의 공장을 부수려 했습니다. 폭격기 한 대에는 열 명이 탔어요. 한 대가 돌아오지 못하면 비행기 한 대와 함께 훈련된 사람 열 명을 잃는 겁니다.</p>
+        <p data-src="9" data-ep="8">1943년 10월 14일 하루에만 291대가 출격해서 60대가 돌아오지 못했습니다. 600명이 넘는 승무원이 죽거나 포로가 됐어요. 이런 날이 이어지면 비행기를 만드는 속도도, 사람을 훈련시키는 속도도 잃는 속도를 따라갈 수 없습니다. 전쟁을 이어갈 수 있느냐가 걸린 문제였어요.</p>
+        <p data-src="10" data-ep="9">그래서 돌아온 비행기의 총탄 자국을 조사했습니다. 격추되는 비행기를 줄이려면 철판을 덧대야 하는데, 어디에 대야 할지 알아내려던 거예요.</p>
+        <p data-src="11" data-ep="10">전부 다 덧대면 좋겠지만, 그러면 비행기가 무거워져서 제대로 날지 못합니다. 꼭 필요한 곳을 골라야 했어요.</p>
+        <p data-src="12" data-ep="11">돌아온 비행기들을 보니 날개와 동체에는 총탄 자국이 많았고, 엔진 쪽에는 드물었습니다. 그렇다면 가장 많이 맞는 날개와 동체에 철판을 대는 게 당연해 보이죠.</p>
+        <figure data-src="13" class="art-ill" style="--wash-orig:rgb(214, 224, 233)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_1_wash.png);mask-image:url(ill_1_wash.png)"></span><img class="art-ill__line" src="ill_1_line.png" alt="날개와 꼬리에는 총알 자국이 가득하지만 엔진에는 자국이 없는 폭격기와, 자국을 세는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_1_wash.png" width="1600" height="900"/></mask><clipPath id="rk118p0"><rect x="563" y="240" width="66" height="28"/><rect x="657" y="240" width="66" height="28"/></clipPath><clipPath id="rk118p1"><rect x="857" y="240" width="66" height="28"/><rect x="951" y="240" width="66" height="28"/></clipPath><clipPath id="rk118h1"><circle cx="1346" cy="343" r="31"/></clipPath></defs><rect x="563" y="240" width="66" height="28" fill="#050505"/><rect x="657" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:643px 253px;animation-delay:0.0s"><g clip-path="url(#rk118p0)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><rect x="857" y="240" width="66" height="28" fill="#050505"/><rect x="951" y="240" width="66" height="28" fill="#050505"/><g class="fx-prop" style="transform-origin:937px 253px;animation-delay:0.07s"><g clip-path="url(#rk118p1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g></g><circle cx="1346" cy="343" r="30" fill="#050505"/><g class="fx-count"><g clip-path="url(#rk118h1)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm1)"/><image href="ill_1_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.4s;animation-delay:0.6s"><circle cx="1334" cy="344" r="3.5" fill="#050505"/><path d="M1330.5,344 Q1334,346.4 1337.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="1342" cy="344" r="3.5" fill="#050505"/><path d="M1338.5,344 Q1342,346.4 1345.5,344" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g></svg></span></figure>
+        <p data-src="14" data-ep="12">통계학자 에이브러햄 왈드가 주목한 건 <strong>조사할 수 없었던 비행기</strong>였습니다. 엔진에 맞은 비행기는 기지까지 돌아오지 못했고, 그러니 돌아온 비행기를 아무리 많이 살펴봐도 엔진에 난 총탄 자국은 좀처럼 볼 수 없었던 겁니다.</p>
+        <p data-src="15" data-ep="13"><mark class="hl-orange">보강해야 할 곳은 총알 자국이 없던 엔진이었습니다.</mark></p>
+        <p data-src="16" data-ep="14">이렇듯 가장 중요한 문제는 우리 눈에 보이지 않는 경우가 많습니다. 그리고 그 문제를 알아차릴 때쯤에는 이미 수많은 비행기를 잃은 뒤일 거예요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv data-src="17"><span class="art-sec__num">02</span><i class="art-sec__sq"></i></div>
+        <p data-src="18" data-ep="15"><span class="art-lead">온라인에서 교육을 파는</span> 한 사람은 요즘 매출이 줄었다면서 인스타 계정과 콘텐츠 방향에 대한 고민을 털어놨습니다. 그리고 제가 제안한 건 하나였어요. 프로필의 링크요.</p>
+        <p data-src="19" data-ep="16">인스타 프로필이든 홈페이지든, 링크를 누르면 전부 카카오톡 채널 상담으로 이어졌습니다. 예전에 받은 컨설팅에서 그렇게 들었다고 해요. 교육 상품은 금액대가 높으니 일단 상담으로 들어오게 하고, 그 뒤에 설득하면 된다고요. 1:1로 문의를 해야 설득할 기회가 생긴다고.</p>
+        <p data-src="20" data-ep="17">틀린 말은 아닙니다. 그렇게 하면 문의한 사람 중에 결제하는 사람의 비율은 늘 수 있어요. <strong>그런데 문의하는 사람 자체가 줄어든다면요?</strong></p>
+        <!--dg:1--><figure data-src="22" class="dg g11 g11--end" aria-label="문의 3명은 결제율 100%, 문의 10명은 결제율 50%이지만 결제한 사람은 3명과 5명"><div class="dg__vis g11__grid" aria-hidden="true"><span class="g11__dots"><i class="on" style="--d:0.00s;--f:0.08s"></i><i class="on" style="--d:0.10s;--f:0.18s"></i><i class="on" style="--d:0.20s;--f:0.28s"></i></span><span class="g11__q" style="--d:0.45s">문의 3명</span><span class="g11__ln" style="--d:0.57s"></span><span class="g11__p" style="--d:0.75s">100%</span><span class="g11__dots"><i class="on" style="--d:1.05s;--f:1.60s"></i><i class="on" style="--d:1.10s;--f:1.67s"></i><i class="on" style="--d:1.15s;--f:1.74s"></i><i class="on" style="--d:1.20s;--f:1.81s"></i><i class="on" style="--d:1.25s;--f:1.88s"></i><i class="" style="--d:1.30s;--f:1.95s"></i><i class="" style="--d:1.35s;--f:2.02s"></i><i class="" style="--d:1.40s;--f:2.09s"></i><i class="" style="--d:1.45s;--f:2.16s"></i><i class="" style="--d:1.50s;--f:2.23s"></i></span><span class="g11__q" style="--d:2.05s">문의 10명</span><span class="g11__ln" style="--d:2.17s"></span><span class="g11__p" style="--d:2.35s">50%</span></div><div class="sr"><table><thead><tr><th scope="col"></th><th scope="col">결제율</th><th scope="col">결제</th></tr></thead><tbody><tr><th scope="row">문의 3명</th><td>100%</td><td>3명</td></tr><tr><th scope="row">문의 10명</th><td>50%</td><td>5명</td></tr></tbody></table></div></figure><!--/dg:1-->
+        <p data-src="23" data-ep="18">요즘 사람들은 방문 상담은커녕 전화하는 것도, 카톡으로 문의하는 것도 귀찮아합니다. 묻기 전에 내가 궁금한 모든 질문과 고민의 답을 먼저 알고 싶어 해요. 알아볼 인내심은 없고, 다른 선택지는 너무나 많습니다.</p>
+        <figure data-src="24" class="art-ill" style="--wash-orig:rgb(250, 236, 188)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_2_wash.png);mask-image:url(ill_2_wash.png)"></span><img class="art-ill__line" src="ill_2_line.png" alt="닫힌 문 앞에서 턱을 괴고 망설이다 발걸음을 돌리는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_2_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h2"><circle cx="973" cy="343" r="68"/></clipPath></defs><circle cx="973" cy="343" r="67" fill="#050505"/><g class="fx-look"><g clip-path="url(#rk118h2)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm2)"/><image href="ill_2_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.2s;animation-delay:0.3s"><circle cx="932" cy="328" r="7" fill="#050505"/><path d="M925.5,328 Q932,330.4 938.5,328" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="985" cy="345" r="7" fill="#050505"/><path d="M978.5,345 Q985,347.4 991.5,345" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><ellipse class="fx-step" style="animation-delay:0.0s" cx="768" cy="704" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.45s" cx="814" cy="716" rx="20" ry="12" fill="#050505"/><ellipse class="fx-step" style="animation-delay:0.9s" cx="860" cy="705" rx="20" ry="12" fill="#050505"/></svg></span></figure>
+        <p data-src="25" data-ep="19">문의한 사람이 결제하는 비율은 그대로인데 매출이 줄었다면, 문의까지 온 사람이 줄어든 겁니다. 이걸 보지 않고 ‘요즘 조회수가 떨어져서 그런가 보다’ 하면 비행기의 엉뚱한 곳에 철판을 덧대는 꼴이 되는 거겠죠. 비행기는 무거워져서 더 날지 못하고, 돌아오지 않는 비행기를 보며 도대체 왜!!!! 냐고 답답해하게 됩니다.</p>
+        <p data-src="26" data-ep="20">그럼 그 문의는 왜 그렇게 귀찮을까요? 그 수고를 들일 만큼 당신을 알지 못해서입니다. 이름난 강사라면 사람들은 카톡 문의라도 해요.</p>
+        <p class="art-punch" data-src="27" data-ep="21">왜냐하면 당신에게는 브랜드가 없으니까요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv data-src="28"><span class="art-sec__num">03</span><i class="art-sec__sq"></i></div>
+        <p data-src="29" data-ep="22"><span class="art-lead">릴스를 터뜨리고</span>, 인스타 계정을 키우고, 시딩 제안을 하고, 메타 광고를 하고, 네이버에 배너 광고를 거는 일. 우리가 온 힘을 기울이는 이 일들은 결국 하나를 위한 것입니다. 사람을 우리의 판매 페이지로 데려와서, 거기서 설득하고, 사게 하는 것이요. 누군가 우리를 처음 알게 된 순간부터 사기까지 이어지는 이 길을 마케팅에서는 <strong>퍼널</strong>이라고 부릅니다.</p>
+        <p data-src="30" data-ep="23"><mark class="hl-orange">퍼널은 형식을 넘어, 고객의 질문이 달라지는 과정이에요.</mark> 릴스를 본 사람이 궁금한 것과, 프로필 링크를 누른 사람이 궁금한 것과, 결제 버튼 앞에 선 사람이 궁금한 것은 다릅니다.</p>
+        <figure data-src="31" class="dg emdg emh" aria-label="단계가 내려갈수록 사람은 줄고, 단계마다 묻는 것이 다르다"><div class="dg__vis emh__grid" aria-hidden="true"><span class="emh__row"><span class="emh__ln" style="--w:1.0;--d:0.00s"></span><span class="emh__lab" style="--d:0.35s">릴스를 본 사람</span><span class="emh__q" style="--d:0.55s">이 사람은 누구지?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.62;--d:0.90s"></span><span class="emh__lab" style="--d:1.25s">프로필 링크를 누른 사람</span><span class="emh__q" style="--d:1.45s">나한테 맞는 걸까?</span></span><span class="emh__row"><span class="emh__ln" style="--w:0.3;--d:1.80s"></span><span class="emh__lab" style="--d:2.15s">결제 버튼 앞에 선 사람</span><span class="emh__q" style="--d:2.35s">왜 지금 이걸 사야 하지?</span></span></div><div class="sr"><ul><li>릴스를 본 사람: 이 사람은 누구지?</li><li>프로필 링크를 누른 사람: 나한테 맞는 걸까?</li><li>결제 버튼 앞에 선 사람: 왜 지금 이걸 사야 하지?</li></ul></div></figure>
+        <p data-src="32" data-ep="24">그 단계에 도착한 사람은 무엇을 궁금해할까. 어떻게 해야 사기로 마음먹을까. 단계마다 그 답이 준비되어 있어야 합니다.</p>
+        <p data-src="33" data-ep="25">퍼널을 제대로 갖춰야 하는 가장 강한 이유가 이겁니다.  당신에게 브랜드가 없어서요. 브랜드가 있는 사람에게는 사람들이 알아서 찾아오고 알아서 묻습니다. 브랜드가 없는 사람은 묻기 전에 준비하고 레드카펫을 깔아두고 극진히 대접해야 하죠. 어디서 불편해할까? 를 초조하게 지켜보고 캐치하면서요. (사람들이 어디에서 이탈하는가, CTR은 높은데 왜 ROAS는 이 모양이지? = 사람들이 일단 가게에 들어오긴 하는데... 왜 아무것도 안 사고 나가지?)</p>
+        <p data-src="34" data-ep="26">앞에서 말한 사람들이 바꾼 것도 결국 이것이었습니다. 누구는 프로필 링크에서, 누구는 랜딩페이지에서, 누구는 자사몰에서 그 답이 비어 있었어요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv data-src="35"><span class="art-sec__num">04</span><i class="art-sec__sq"></i></div>
+        <p data-src="36" data-ep="27"><span class="art-lead">그런데 단계마다</span> 답을 준비하려면 먼저 정해져 있어야 하는 것들이 있습니다. 당신이 누구이고, 왜 이걸 만들었는지. 당신의 타겟 고객은 누구이며 그 고객의 문제는 무엇인지. 수많은 대안 중에 왜 이걸 사야 하는지.</p>
+        <figure data-src="37" class="dg emdg emi" aria-label="세 질문의 답이 모인 것이 브랜드 전략이다"><div class="dg__vis emi__box" aria-hidden="true"><span class="emi__v"></span><span class="emi__list"><span class="emi__it" style="--d:0.25s">나는 누구이고, 왜 이걸 만들었나</span><span class="emi__it" style="--d:0.70s">고객은 누구이고, 그 고객의 문제는 무엇인가</span><span class="emi__it" style="--d:1.15s">수많은 대안 중에 왜 이걸 사야 하나</span></span><span class="emi__end"><span class="emi__h"></span><span class="emi__p">브랜드 전략</span></span></div><div class="sr"><ul><li>나는 누구이고, 왜 이걸 만들었나</li><li>고객은 누구이고, 그 고객의 문제는 무엇인가</li><li>수많은 대안 중에 왜 이걸 사야 하나</li></ul><p>세 답이 모인 것이 브랜드 전략</p></div></figure>
+        <p data-src="38" data-ep="28"><strong>그게 주로 제가 하는 브랜드 전략이라는 일입니다.</strong></p>
+        <p data-src="39" data-ep="29">그리고 이걸 갖춰가는 것이 당신이 브랜드가 되어가는 과정, <strong>브랜딩</strong>이에요. 당신이 브랜딩이라고 알고 있는 건 대다수가 디자인이고, 바이럴(입소문이 난 것처럼 퍼뜨리는 홍보)이고, SNS 계정 세팅입니다. 그 셋은 고객의 어떤 질문에도 답하지 않아요.</p>
+        <p data-src="40" data-ep="30">그날 제가 대답하지 못한 이유도 같습니다. 이 답은 사업마다 다르고, 비어 있는 자리도 사업마다 다르니까요.</p>
+        <div class="art-sec" aria-hidden="true" data-nv data-src="41"><span class="art-sec__num">05</span><i class="art-sec__sq"></i></div>
+        <p data-src="42" data-ep="31"><span class="art-lead">그리고 비어 있는</span> 자리가 하나뿐인 사업은 없습니다. 실제 컨설팅을 하다보면 고칠 곳이 다섯 개, 여섯 개씩 보여요. 그리고 화면 너머에서 혼란스러운 표정을 늘 보죠. 그러나 비행기 전체에 철판을 덧댈 수 없듯이 전부를 한 번에 고칠 수는 없습니다. 일단 당장 출격해야 하니, 가장 핵심 문제부터 이야기해줍니다.</p>
+        <p data-src="43" data-ep="32">그리고 2차 세계대전의 폭격기처럼, <strong>우리가 가장 먼저 들여다봐야 할 곳은 눈에 보이지 않아요.</strong> 정말 그렇더라구요.</p>
+        <p data-src="44" data-ep="33">다음 코킷에서는 릴스가 60만 회 가까이 나오고 광고에 석 달 동안 5,400만 원을 쓰고도, 정작 엔진은 보지 못했던 한 브랜드의 이야기를 하려고 합니다.</p>
+        <figure data-src="45" class="art-ill" style="--wash-orig:rgb(212, 221, 199)"><span class="art-ill__in"><span class="art-ill__wash" style="-webkit-mask-image:url(ill_3_wash.png);mask-image:url(ill_3_wash.png)"></span><img class="art-ill__line" src="ill_3_line.png" alt="철판 한 장을 들고 비행기 엔진에 대려는 사람" loading="lazy"><svg class="art-ill__fx" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="rk118wm3" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="ill_3_wash.png" width="1600" height="900"/></mask><clipPath id="rk118h3"><circle cx="677" cy="328" r="69"/></clipPath><clipPath id="rk118pl"><polygon points="838,353 933,350 890,492 800,488"/></clipPath><linearGradient id="rk118gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="677" cy="328" r="68" fill="#050505"/><g class="fx-nod"><g clip-path="url(#rk118h3)"><rect class="fx-wash" width="1600" height="900" mask="url(#rk118wm3)"/><image href="ill_3_line.png" x="0" y="0" width="1600" height="900"/></g><g class="fx-blink" style="animation-duration:2.6s;animation-delay:0.9s"><circle cx="698" cy="330" r="6" fill="#050505"/><path d="M692,330 Q698,332.4 704,330" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/><circle cx="740" cy="327" r="6" fill="#050505"/><path d="M734,327 Q740,329.4 746,327" fill="none" stroke="#ededed" stroke-width="2.6" stroke-linecap="round"/></g></g><g clip-path="url(#rk118pl)"><rect class="fx-glint" x="820" y="340" width="70" height="170" fill="url(#rk118gl)" transform="skewX(-14)"/></g></svg></span></figure>
+        <p data-src="46" data-ep="34">당신의 엔진은 무엇인가요?</p>
       </article>
     </div>
   </main>
@@ -552,41 +557,155 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 <!--ck-edit--><script>(function(){
 if(!/[?&]edit=1(&|$)/.test(location.search))return;
 if(['localhost','127.0.0.1'].indexOf(location.hostname)<0)return;
-var root=document.querySelector('.rk118');if(!root)return;
-var eps=[].slice.call(root.querySelectorAll('[data-ep]'));if(!eps.length)return;
+var NS='rk118',SAVE='/__save118';
+var root=document.querySelector('.'+NS);if(!root)return;
+var art=root.querySelector('article.art-col');if(!art)return;
 root.classList.add('is-edit');
+/* ── 블록 ── */
+var bubTpl=null;(function(){var m=art.querySelector('.msg');if(m){bubTpl=m.cloneNode(true);bubTpl.classList.remove('is-wait','is-typing');var p=bubTpl.querySelector('p.msg__b');p.innerHTML='';p.removeAttribute('data-src');p.removeAttribute('data-ep');p.removeAttribute('style')}})();
+var epN=1000;
+function isTextP(n){return n&&n.nodeType===1&&n.tagName==='P'&&n.hasAttribute('data-ep')}
+function blockOf(p){return p.parentNode&&p.parentNode.classList&&p.parentNode.classList.contains('msg')?p.parentNode:p}
+function textOf(b){if(!b||b.nodeType!==1)return null;if(isTextP(b))return b;if(b.classList.contains('msg'))return b.querySelector('p.msg__b');return null}
+function blocks(){return [].filter.call(art.children,function(e){return isTextP(e)||e.classList.contains('msg')||e.classList.contains('art-sec')||e.tagName==='FIGURE'})}
+function texts(){return blocks().map(textOf).filter(Boolean)}
+function isSec(b){return b&&b.classList&&b.classList.contains('art-sec')}
+function isFig(b){return b&&b.tagName==='FIGURE'}
+function prevB(b){var e=b.previousElementSibling;while(e&&!(textOf(e)||isSec(e)||isFig(e)))e=e.previousElementSibling;return e}
+function nextB(b){var e=b.nextElementSibling;while(e&&!(textOf(e)||isSec(e)||isFig(e)))e=e.nextElementSibling;return e}
+function kindOf(p){return p.classList.contains('msg__b')?'bubble':p.classList.contains('art-punch')?'punch':p.classList.contains('art-note')?'note':'body'}
+function lock(){blocks().forEach(function(b){if(isSec(b)||isFig(b))b.setAttribute('contenteditable','false')});[].forEach.call(art.querySelectorAll('.msg__av,.msg__typing'),function(e){e.setAttribute('contenteditable','false')});[].forEach.call(art.querySelectorAll('.art-sec,.art-punch'),function(e){e.classList.add('is-in')})}
+function renum(){var n=0;blocks().forEach(function(b){if(isSec(b)){n++;var s=b.querySelector('.art-sec__num');if(s)s.textContent=(n<10?'0':'')+n}})}
+function fresh(kind){var p;if(kind==='bubble'&&bubTpl){var m=bubTpl.cloneNode(true);p=m.querySelector('p.msg__b');p.dataset.ep=String(epN++);return{block:m,p:p}}p=document.createElement('p');p.dataset.ep=String(epN++);if(kind==='punch')p.className='art-punch is-in';if(kind==='note')p.className='art-note';return{block:p,p:p}}
+function fill(p){if(!p.firstChild)p.appendChild(document.createElement('br'))}
+function unfill(p){[].slice.call(p.querySelectorAll('br')).forEach(function(b){b.remove()})}
+/* ── 글 ↔ md 표기 ── */
 function ser(n){var s='';n.childNodes.forEach(function(c){if(c.nodeType===3){s+=c.nodeValue;return}if(c.nodeType!==1||c.tagName==='BR')return;var t=ser(c);if(!t)return;if(c.tagName==='STRONG'||c.tagName==='B')s+='**'+t+'**';else if(c.tagName==='MARK')s+='=='+t+'==';else s+=t});return s}
-function clean(s){s=s.replace(/[\r\n]+/g,' ');var p;do{p=s;s=s.replace(/\*\*\*\*/g,'').replace(/====/g,'')}while(s!==p);return s.trim()}
-function txt(el){return clean(ser(el))}
-var orig={};eps.forEach(function(el){orig[el.dataset.ep]=txt(el);el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false')});
-window.__ck118={serialize:function(){var o={};eps.forEach(function(el){o[el.dataset.ep]=txt(el)});return o},orig:orig};
+function clean(s){s=s.replace(/[\r\n]+/g,' ');var q;do{q=s;s=s.replace(/\*\*\*\*/g,'').replace(/====/g,'')}while(s!==q);return s.trim()}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function mdToHtml(t){return esc(t).replace(/==(.+?)==/g,'<mark class="hl-orange">$1</mark>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+function model(){return blocks().map(function(b){var p=textOf(b);if(p)return{src:p.dataset.src==null?null:+p.dataset.src,kind:kindOf(p),text:clean(ser(p))};return{src:b.dataset.src==null?null:+b.dataset.src,kind:isSec(b)?'sec':'fig'}})}
+function saveModel(){return model().filter(function(x){return x.kind==='sec'||x.kind==='fig'||x.text})}
+/* ── 커서 ── */
+function len(p){var n=0,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);while(w.nextNode())n+=w.currentNode.nodeValue.length;return n}
+function offIn(p,node,o){var r=document.createRange();r.selectNodeContents(p);try{r.setEnd(node,o)}catch(_){return 0}return r.toString().length}
+function point(p,off){var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),last=null;while(w.nextNode()){var t=w.currentNode,l=t.nodeValue.length;if(off<=l)return[t,off];off-=l;last=t}return last?[last,last.nodeValue.length]:[p,0]}
+function caret(p,off){art.focus({preventScroll:true});var a=point(p,off),r=document.createRange();r.setStart(a[0],a[1]);r.collapse(true);var s=getSelection();s.removeAllRanges();s.addRange(r);var b=blockOf(p);var rc=p.getBoundingClientRect();if(rc.bottom>innerHeight-90||rc.top<0)p.scrollIntoView({block:'center'})}
+function pOf(n){while(n&&n!==art){if(isTextP(n))return n;n=n.parentNode}return null}
+function sel(){var s=getSelection();if(!s.rangeCount)return null;var r=s.getRangeAt(0);if(!art.contains(r.commonAncestorContainer)&&r.commonAncestorContainer!==art)return null;var a=pOf(r.startContainer),b=pOf(r.endContainer);return{r:r,a:a,b:b,col:r.collapsed,ao:a?offIn(a,r.startContainer,r.startOffset):0,bo:b?offIn(b,r.endContainer,r.endOffset):0}}
+function cross(S){if(!S||S.col)return false;if(S.a&&S.a===S.b)return false;return true}
+/* ── 되돌리기 ── */
+var undo=[],redo=[],lastT=0,lastKind='';
+function snap(){var S=sel(),T=texts(),st=null;if(S&&S.a){st={i:T.indexOf(S.a),o:S.ao}}return{h:art.innerHTML,s:st,n:epN}}
+function push(kind){var now=Date.now();if(kind==='type'&&lastKind==='type'&&now-lastT<1200){lastT=now;return}undo.push(snap());if(undo.length>300)undo.shift();redo=[];lastT=now;lastKind=kind}
+function restore(x){art.innerHTML=x.h;epN=Math.max(epN,x.n);lock();renum();if(x.s&&x.s.i>=0){var p=texts()[x.s.i];if(p)caret(p,x.s.o)}lastKind='';after()}
+function doUndo(){if(!undo.length)return;redo.push(snap());restore(undo.pop())}
+function doRedo(){if(!redo.length)return;undo.push(snap());restore(redo.pop())}
+/* ── 구조 편집 ── */
+function cutAt(p,off){var a=point(p,off),r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(p,p.childNodes.length);return r.extractContents()}
+function split(p,off,noPush){if(!noPush)push('struct');unfill(p);var rest=cutAt(p,off);var n=fresh('body');n.p.appendChild(rest);fill(p);fill(n.p);var b=blockOf(p);b.parentNode.insertBefore(n.block,b.nextSibling);caret(n.p,0);after();return n.p}
+function joinInto(a,b){var o=len(a);unfill(a);unfill(b);var ta=a.textContent,tb=b.textContent;if(ta&&tb&&!/\s$/.test(ta)&&!/^\s/.test(tb)){a.appendChild(document.createTextNode(' '))}while(b.firstChild)a.appendChild(b.firstChild);blockOf(b).remove();a.normalize();fill(a);caret(a,o)}
+function removeP(p,toPrev){var b=blockOf(p),pv=prevB(b),nx=nextB(b);b.remove();var t=toPrev?(textOf(pv)||textOf(nx)):(textOf(nx)||textOf(pv));if(t)caret(t,toPrev&&t===textOf(pv)?len(t):0)}
+function backAt(p){var b=blockOf(p),pv=prevB(b);if(isSec(pv)){push('struct');pv.remove();renum();caret(p,0);after();return}
+ var pt=textOf(pv);if(pt){push('struct');joinInto(pt,p);after();return}
+ if(!len(p)&&texts().length>1){push('struct');removeP(p,true);after()}}
+function fwdAt(p){var b=blockOf(p),nx=nextB(b),nt=textOf(nx);if(nt){push('struct');joinInto(p,nt);after();return}
+ if(!len(p)&&texts().length>1){push('struct');removeP(p,false);after()}}
+function delCross(S){var T=texts(),hit=T.filter(function(p){return S.r.intersectsNode(p)});if(!hit.length){return null}
+ var f=hit[0],l=hit[hit.length-1];var fo=(S.a===f)?S.ao:0;var lo=(S.b===l)?S.bo:len(l);
+ if(f===l){var a1=point(f,fo),a2=point(f,lo),r=document.createRange();r.setStart(a1[0],a1[1]);r.setEnd(a2[0],a2[1]);r.deleteContents();fill(f);caret(f,fo);return f}
+ var between=false;for(var e=nextB(blockOf(f));e&&e!==blockOf(l);e=nextB(e)){if(isSec(e)||isFig(e))between=true}
+ unfill(f);cutAt(f,fo);var a=point(l,lo),r2=document.createRange();r2.setStart(l,0);r2.setEnd(a[0],a[1]);r2.deleteContents();
+ hit.slice(1,-1).forEach(function(p){blockOf(p).remove()});
+ if(!between){joinInto(f,l);caret(f,fo)}else{fill(f);fill(l);if(!len(l)){blockOf(l).remove()}caret(f,fo)}
+ renum();return f}
+function insText(p,off,html){var a=point(p,off),r=document.createRange();r.setStart(a[0],a[1]);r.collapse(true);unfill(p);var t=document.createElement('template');t.innerHTML=html;var c=t.content,n=c.textContent.length;r.insertNode(c);p.normalize();fill(p);caret(p,off+n)}
+function clip(S){var T=texts(),hit=S.col?[]:T.filter(function(p){return S.r.intersectsNode(p)}),out=[];
+ hit.forEach(function(p){var fo=p===S.a?S.ao:0,lo=p===S.b?S.bo:len(p);var a1=point(p,fo),a2=point(p,lo),r=document.createRange();r.setStart(a1[0],a1[1]);r.setEnd(a2[0],a2[1]);var d=document.createElement('div');d.appendChild(r.cloneContents());out.push({kind:(fo===0&&lo===len(p))?kindOf(p):'body',text:clean(ser(d))})});
+ return out.filter(function(x){return x.text})}
+function paste(items){var S=sel();if(!S)return;push('struct');var p,off;if(cross(S)||(!S.col&&S.a)){p=delCross(S);var s2=sel();if(s2&&s2.a){p=s2.a;off=s2.ao}else off=0}else{p=S.a;off=S.ao}
+ if(!p){var T=texts();p=T[T.length-1];off=len(p)}
+ if(items.length===1&&(items[0].kind==='body'||len(p)>0&&off>0&&off<len(p))){insText(p,off,mdToHtml(items[0].text));after();return}
+ var L=len(p),b=blockOf(p),anchor,lastP;
+ if(off===0&&L>0){anchor=b;items.forEach(function(it){var n=fresh(it.kind);n.p.innerHTML=mdToHtml(it.text);fill(n.p);anchor.parentNode.insertBefore(n.block,anchor);lastP=n.p});caret(lastP,len(lastP))}
+ else if(off>=L){var ins=b.nextSibling;if(L===0){unfill(p);p.innerHTML=mdToHtml(items[0].text);fill(p);items=items.slice(1);lastP=p}items.forEach(function(it){var n=fresh(it.kind);n.p.innerHTML=mdToHtml(it.text);fill(n.p);b.parentNode.insertBefore(n.block,ins);lastP=n.p});caret(lastP,len(lastP))}
+ else{unfill(p);var rest=cutAt(p,off);var tail=fresh('body');tail.p.appendChild(rest);fill(tail.p);var t0=document.createElement('template');t0.innerHTML=mdToHtml(items[0].text);p.appendChild(t0.content);p.normalize();fill(p);var ins2=b.nextSibling;items.slice(1).forEach(function(it){var n=fresh(it.kind);n.p.innerHTML=mdToHtml(it.text);fill(n.p);b.parentNode.insertBefore(n.block,ins2)});b.parentNode.insertBefore(tail.block,ins2);caret(tail.p,0)}
+ after()}
+function setKind(p,kind){if(kindOf(p)===kind)return;if(kind==='bubble'&&!bubTpl)return;push('struct');var o=sel()&&sel().a===p?sel().ao:0;var n=fresh(kind);if(p.dataset.src!=null)n.p.dataset.src=p.dataset.src;n.p.dataset.ep=p.dataset.ep;while(p.firstChild)n.p.appendChild(p.firstChild);fill(n.p);var b=blockOf(p);b.parentNode.replaceChild(n.block,b);caret(n.p,o);after()}
+function addSec(p){var b=blockOf(p);if(isSec(prevB(b)))return;push('struct');var d=document.createElement('div');d.className='art-sec is-in';d.setAttribute('aria-hidden','true');d.setAttribute('data-nv','');d.setAttribute('contenteditable','false');d.innerHTML='<span class="art-sec__num">00</span><i class="art-sec__sq"></i>';b.parentNode.insertBefore(d,b);renum();caret(p,0);after()}
+/* ── 서식(한 문단 안 선택) ── */
+function unwrap(el){var q=el.parentNode;while(el.firstChild)q.insertBefore(el.firstChild,el);q.removeChild(el)}
+function wrap(tag){var S=sel();if(!S||S.col||!S.a||S.a!==S.b)return;push('struct');var f=S.r.extractContents();[].slice.call(f.querySelectorAll(tag==='mark'?'mark':'strong,b')).forEach(unwrap);var el=document.createElement(tag);if(tag==='mark')el.className='hl-orange';el.appendChild(f);S.r.insertNode(el);var a=el.parentNode;while(a&&a!==S.a){if(a.nodeType===1&&(tag==='mark'?a.tagName==='MARK':(a.tagName==='STRONG'||a.tagName==='B'))){unwrap(el);break}a=a.parentNode}S.a.normalize();getSelection().removeAllRanges();after()}
+function unfmt(){var S=sel();if(!S||S.col||!S.a||S.a!==S.b)return;push('struct');[].slice.call(S.a.querySelectorAll('strong,b,mark')).filter(function(e){return S.r.intersectsNode(e)}).forEach(unwrap);S.a.normalize();getSelection().removeAllRanges();after()}
+/* ── 막대 ── */
 var bar=document.createElement('div');bar.className='ck-bar';bar.setAttribute('role','toolbar');
-function mk(lab,cls){var b=document.createElement('button');b.type='button';b.textContent=lab;if(cls)b.className=cls;b.disabled=true;b.addEventListener('mousedown',function(e){e.preventDefault()});bar.appendChild(b);return b}
-var bB=mk('굵게'),bL=mk('라임'),bX=mk('지우기'),bS=mk('저장','ck-save');var msg=document.createElement('span');msg.className='ck-msg';bar.appendChild(msg);document.body.appendChild(bar);
-function changes(){var c={},n=0;eps.forEach(function(el){var t=txt(el);if(t!==orig[el.dataset.ep]){c[el.dataset.ep]=t;n++}});return n?c:null}
-function hostOf(node){while(node&&node!==document){if(node.nodeType===1&&node.hasAttribute('data-ep'))return node;node=node.parentNode}return null}
-function curRange(){var s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;var r=s.getRangeAt(0);var h=hostOf(r.startContainer);if(!h||h!==hostOf(r.endContainer))return null;return{r:r,h:h}}
-function sync(){var c=curRange();bB.disabled=bL.disabled=bX.disabled=!c;bS.disabled=busy||!changes()}
-var busy=false;
-function unwrap(el){var p=el.parentNode;while(el.firstChild)p.insertBefore(el.firstChild,el);p.removeChild(el)}
-function wrap(tag){var c=curRange();if(!c)return;var f=c.r.extractContents();[].slice.call(f.querySelectorAll(tag==='mark'?'mark':'strong,b')).forEach(unwrap);var el=document.createElement(tag);if(tag==='mark')el.className='hl-orange';el.appendChild(f);c.r.insertNode(el);var a=el.parentNode;while(a&&a!==c.h){if(a.nodeType===1&&(tag==='mark'?a.tagName==='MARK':(a.tagName==='STRONG'||a.tagName==='B'))){unwrap(el);break}a=a.parentNode}c.h.normalize();getSelection().removeAllRanges();msg.textContent='';sync()}
-function clear(){var c=curRange();if(!c)return;[].slice.call(c.h.querySelectorAll('strong,b,mark')).filter(function(e){return c.r.intersectsNode(e)}).forEach(unwrap);c.h.normalize();getSelection().removeAllRanges();msg.textContent='';sync()}
-bB.addEventListener('click',function(){wrap('strong')});bL.addEventListener('click',function(){wrap('mark')});bX.addEventListener('click',clear);
-eps.forEach(function(el){
- el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault()}});
- el.addEventListener('paste',function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text/plain')||'';t=t.replace(/[\r\n]+/g,' ');document.execCommand('insertText',false,t)});
- el.addEventListener('drop',function(e){e.preventDefault()});
- el.addEventListener('input',function(){msg.textContent='';sync()});
+function grp(){var g=document.createElement('span');g.className='ck-g';bar.appendChild(g);return g}
+function btn(g,lab,fn,cls){var b=document.createElement('button');b.type='button';b.textContent=lab;if(cls)b.className=cls;b.addEventListener('mousedown',function(e){e.preventDefault()});b.addEventListener('click',fn);g.appendChild(b);return b}
+var gF=grp(),gK=grp(),sep=document.createElement('span');sep.className='ck-sep';bar.appendChild(sep);var gS=grp();
+var bB=btn(gF,'굵게',function(){wrap('strong')}),bL=btn(gF,'라임',function(){wrap('mark')}),bX=btn(gF,'지우기',unfmt);
+var KB={};[['body','본문'],['punch','큰 문장'],['note','주석'],['bubble','말풍선']].forEach(function(k){KB[k[0]]=btn(gK,k[1],function(){var S=sel();if(S&&S.a)setKind(S.a,k[0])})});
+var bSec=btn(gK,'구분선',function(){var S=sel();if(S&&S.a)addSec(S.a)});
+var bS=btn(gS,'저장',save,'ck-save');var msg=document.createElement('span');msg.className='ck-msg';bar.appendChild(msg);
+document.body.appendChild(bar);
+var base=JSON.stringify(saveModel()),busy=false,figSel=null;
+function dirty(){return JSON.stringify(saveModel())!==base}
+function ui(){var S=sel(),cur=S&&S.a;[].forEach.call(art.querySelectorAll('.ck-cur'),function(e){if(e!==cur)e.classList.remove('ck-cur')});if(cur&&!figSel)cur.classList.add('ck-cur');
+ var fmt=S&&!S.col&&S.a&&S.a===S.b,crossSel=S&&cross(S),caretIn=S&&S.col&&S.a&&!figSel;
+ gF.hidden=!(fmt||crossSel);[bB,bL,bX].forEach(function(b){b.disabled=!fmt});
+ gK.hidden=!caretIn;if(caretIn){var k=kindOf(S.a);Object.keys(KB).forEach(function(x){KB[x].setAttribute('aria-pressed',x===k?'true':'false')});KB.bubble.disabled=!bubTpl;bSec.disabled=isSec(prevB(blockOf(S.a)))}
+ sep.hidden=gF.hidden&&gK.hidden;bS.disabled=busy||!dirty()}
+function after(){msg.textContent='';ui()}
+/* ── 입력 가로채기 ── */
+var composing=false,pendEnter=false,lastSplit=0;
+function doEnter(){var now=Date.now();if(now-lastSplit<40)return;lastSplit=now;if(figSel){var f=figSel;selFig(null);push('struct');var n=fresh('body');fill(n.p);f.parentNode.insertBefore(n.block,f.nextSibling);caret(n.p,0);after();return}
+ var S=sel();if(!S)return;
+ if(cross(S)||(!S.col&&S.a)){push('struct');var p0=delCross(S);var s2=sel();if(p0&&s2&&s2.a)split(s2.a,s2.ao,true);return}
+ if(S.a)split(S.a,S.ao)}
+art.addEventListener('compositionstart',function(){var S=sel();if(cross(S)){push('struct');delCross(S)}else push('type');composing=true});
+art.addEventListener('compositionend',function(){composing=false;if(pendEnter){pendEnter=false;setTimeout(doEnter,0)}after()});
+art.addEventListener('beforeinput',function(e){var t=e.inputType,S=sel();
+ if(t==='historyUndo'){e.preventDefault();doUndo();return}if(t==='historyRedo'){e.preventDefault();doRedo();return}
+ if(t==='insertParagraph'){e.preventDefault();if(composing||e.isComposing){pendEnter=true;return}doEnter();return}
+ if(t==='insertLineBreak'||t.indexOf('format')===0||t==='insertFromDrop'||t==='deleteByDrag'){e.preventDefault();return}
+ if(t==='insertFromPaste'||t==='deleteByCut'){return}   /* paste·cut 이벤트에서 처리 */
+ if(!S)return;
+ if(figSel){e.preventDefault();return}
+ if(t.indexOf('delete')===0){
+  if(cross(S)){e.preventDefault();push('struct');delCross(S);after();return}
+  if(S.col&&S.a){var back=t.indexOf('Backward')>0;if(back&&S.ao===0){e.preventDefault();backAt(S.a);return}if(!back&&S.ao>=len(S.a)){e.preventDefault();fwdAt(S.a);return}}
+  if(!S.a){e.preventDefault();return}
+  push('type');return}
+ if(t==='insertText'||t==='insertReplacementText'){
+  if(cross(S)){e.preventDefault();push('struct');var p=delCross(S);var s2=sel();if(s2&&s2.a&&e.data)insText(s2.a,s2.ao,esc(e.data));after();return}
+  if(!S.a){e.preventDefault();return}
+  push('type');return}
 });
-document.addEventListener('selectionchange',sync);
-addEventListener('beforeunload',function(e){if(!busy&&changes()){e.preventDefault();e.returnValue=''}});
-bS.addEventListener('click',function(){var c=changes();if(!c||busy)return;busy=true;sync();msg.textContent='';
- fetch('/__save118',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes:c})}).then(function(r){return r.json().catch(function(){return{ok:false,error:'서버 응답을 읽지 못함 ('+r.status+')'}})}).then(function(j){
-  if(j&&j.ok){try{sessionStorage.setItem('ck118y',String(scrollY))}catch(_){}location.reload();return}
-  busy=false;msg.textContent=(j&&j.error)||'저장 실패';sync()
- }).catch(function(){busy=false;msg.textContent='저장 서버에 연결하지 못함';sync()})});
-try{var y=sessionStorage.getItem('ck118y');if(y!==null){sessionStorage.removeItem('ck118y');var Y=+y;var go=function(){scrollTo(0,Y)};go();addEventListener('load',function(){go();setTimeout(go,300)})}}catch(_){}
-sync();
+art.addEventListener('input',function(){texts().forEach(function(p){if(!p.firstChild)fill(p)});
+ [].slice.call(art.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim()){var f=fresh('body');n.parentNode.insertBefore(f.block,n);f.p.appendChild(n);caret(f.p,len(f.p))}else if(n.nodeType===1&&!textOf(n)&&!isSec(n)&&!isFig(n)){if(n.textContent.trim()){var g=fresh('body');n.parentNode.insertBefore(g.block,n);g.p.textContent=n.textContent;caret(g.p,len(g.p))}n.remove()}});
+ after()});
+document.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;var m=e.metaKey||e.ctrlKey,k=(e.key||'').toLowerCase();
+ if(m&&k==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo();return}if(m&&k==='y'){e.preventDefault();doRedo();return}
+ if(m&&k==='b'){e.preventDefault();wrap('strong');return}if(m&&(k==='i'||k==='u')){e.preventDefault();return}
+ if(figSel&&e.key==='Enter'){e.preventDefault();doEnter();return}
+ if(figSel&&(e.key==='Backspace'||e.key==='Delete')){e.preventDefault();return}},true);
+art.addEventListener('copy',function(e){var S=sel();if(!S||S.col)return;var it=clip(S);if(!it.length)return;e.preventDefault();e.clipboardData.setData('text/plain',it.map(function(x){return x.text.replace(/\*\*|==/g,'')}).join('\n\n'));e.clipboardData.setData('application/x-cokit',JSON.stringify(it))});
+art.addEventListener('cut',function(e){var S=sel();if(!S||S.col)return;var it=clip(S);e.preventDefault();e.clipboardData.setData('text/plain',it.map(function(x){return x.text.replace(/\*\*|==/g,'')}).join('\n\n'));e.clipboardData.setData('application/x-cokit',JSON.stringify(it));push('struct');if(cross(S))delCross(S);else if(S.a){S.r.deleteContents();fill(S.a)}after()});
+art.addEventListener('paste',function(e){e.preventDefault();var j=e.clipboardData.getData('application/x-cokit'),items=null;if(j){try{items=JSON.parse(j)}catch(_){}}
+ if(!items){var t=(e.clipboardData.getData('text/plain')||'').replace(/\r/g,'');items=t.split(/\n\s*\n/).map(function(x){return{kind:'body',text:x.replace(/\s*\n\s*/g,' ').trim()}}).filter(function(x){return x.text})}
+ if(items.length)paste(items)});
+art.addEventListener('drop',function(e){e.preventDefault()});
+function selFig(f){if(figSel)figSel.classList.remove('ck-fig');figSel=f;if(f){f.classList.add('ck-fig');getSelection().removeAllRanges()}ui()}
+art.addEventListener('mousedown',function(e){var f=e.target.closest&&e.target.closest('figure');if(f&&art.contains(f)){e.preventDefault();selFig(f);return}if(figSel)selFig(null)});
+document.addEventListener('selectionchange',function(){if(figSel&&getSelection().rangeCount&&!getSelection().isCollapsed)selFig(null);ui()});
+addEventListener('beforeunload',function(e){if(!busy&&dirty()){e.preventDefault();e.returnValue=''}});
+function save(){if(busy||!dirty())return;busy=true;ui();msg.textContent='';
+ fetch(SAVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blocks:saveModel()})}).then(function(r){return r.json().catch(function(){return{ok:false,error:'서버 응답을 읽지 못함 ('+r.status+')'}})}).then(function(j){
+  if(j&&j.ok){try{sessionStorage.setItem('ck-y-'+NS,String(scrollY))}catch(_){}location.reload();return}
+  busy=false;msg.textContent=(j&&j.error)||'저장 실패';ui()}).catch(function(){busy=false;msg.textContent='저장 서버에 연결하지 못함';ui()})}
+window.__ckEdit={base:function(){return base},model:model,saveModel:saveModel,undo:doUndo,redo:doRedo,dirty:dirty,depth:function(){return[undo.length,redo.length]}};
+art.setAttribute('contenteditable','true');art.setAttribute('spellcheck','false');lock();texts().forEach(fill);
+try{var y=sessionStorage.getItem('ck-y-'+NS);if(y!==null){sessionStorage.removeItem('ck-y-'+NS);var Y=+y,go=function(){scrollTo(0,Y)};go();addEventListener('load',function(){go();setTimeout(go,300)})}}catch(_){}
+ui();
 })();</script><!--/ck-edit-->
 </body>
 </html>
